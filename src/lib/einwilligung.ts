@@ -16,6 +16,8 @@
  * Kein "use client": Geteilt zwischen Banner, Messung und Datenschutzseite.
  */
 
+import { hinterDemLoch } from "./pause";
+
 export type Kategorie = "statistik" | "marketing";
 
 export type Einwilligung = {
@@ -107,7 +109,9 @@ export function mussFragen(e: Einwilligung | null): boolean {
 const INTERN = /^\/(?:en\/)?(?:backoffice|kasse|einlass|crew|garderobe|plan|styleguide|partner)(?:\/|$)/;
 
 export function istInternerPfad(pfad: string): boolean {
-  return INTERN.test(pfad);
+  // Hinter dem schwarzen Loch (pause.ts) kein Banner: Es zerstörte die
+  // Stimmung, und gezählt wird dort ohnehin nichts.
+  return INTERN.test(pfad) || hinterDemLoch(pfad);
 }
 
 /**

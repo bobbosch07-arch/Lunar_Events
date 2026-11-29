@@ -1,7 +1,8 @@
 import createMiddleware from "next-intl/middleware";
 import { createServerClient } from "@supabase/ssr";
-import type { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
+import { hinterDemLoch, LOCH_PFAD } from "./lib/pause";
 import { SUPABASE_URL, SUPABASE_OEFFENTLICH } from "./lib/supabase/umgebung";
 
 const sprache = createMiddleware(routing);
@@ -18,8 +19,28 @@ const sprache = createMiddleware(routing);
  * aufgefrischten Cookies hineinschreiben. Andersherum gingen sie
  * verloren.
  */
-export default async function proxy(anfrage: NextRequest) {
-  const antwort = sprache(anfrage);
+export default async function proxy(eingang: NextRequest) {
+  // „See you next year“ (pause.ts): Öffentliche Seiten zeigen das schwarze
+  // Loch. Umgeschrieben, nicht umgeleitet — die Adresse im Browser bleibt,
+  // und nach dem Abschalten führt jeder alte Link wieder dorthin.
+  let anfrage = eingang;
+  if (hinterDemLoch(eingang.nextUrl.pathname)) {
+    const ziel = eingang.nextUrl.clone();
+    ziel.pathname = (/^\/en(?:\/|$)/.test(eingang.nextUrl.pathname) ? "/en" : "") + LOCH_PFAD;
+    anfrage = new NextRequest(ziel, eingang);
+  }
+
+  let antwort = sprache(anfrage);
+  // Bei /en/… schreibt next-intl nicht um, sondern lässt durch — dann gälte
+  // wieder der ursprüngliche Pfad. In dem Fall selbst umschreiben und die
+  // Kopfzeilen von next-intl (Sprache) mitnehmen.
+  if (anfrage !== eingang && !antwort.headers.has("x-middleware-rewrite") && !antwort.headers.has("location")) {
+    const umgeschrieben = NextResponse.rewrite(anfrage.nextUrl);
+    antwort.headers.forEach((wert, name) => {
+      if (name !== "x-middleware-next") umgeschrieben.headers.set(name, wert);
+    });
+    antwort = umgeschrieben;
+  }
 
   const url = SUPABASE_URL;
   const schluessel = SUPABASE_OEFFENTLICH;

@@ -159,6 +159,30 @@ Runden davor in `docs/redesign-boards*.html`.
   auf `:root` wird dort aufgelöst und wechselt auf Gelb nicht mit.
   Komponenten benutzen deshalb `var(--signal)` direkt.
 
+### „See you next year“ — die Seite hinter dem schwarzen Loch (seit 29.11.2026)
+
+Nach THE OPENING zeigt **jede öffentliche Seite** nur noch `/see-you`: ein
+schwarzes Loch, das der Mond ist. Schalter `SCHWARZES_LOCH` in
+`src/lib/pause.ts`, **fest im Code** (entschieden 29.11.) — zurück heißt
+`false` und deployen. Der Proxy schreibt um, statt umzuleiten: Die Adresse
+im Browser bleibt, alte Links führen nach dem Abschalten wieder richtig.
+Bei `/en/…` lässt next-intl die Anfrage nur durch statt umzuschreiben —
+dann schreibt der Proxy selbst um (sonst sähe Englisch die alte Seite).
+- **Offen bleiben** (Liste `OFFEN` in `pause.ts`): Tickets, Konto,
+  Anmeldung, alle Werkzeuge des Personals, Promoter, Newsletter-Links und
+  **Impressum/Datenschutz/AGB — Pflicht**, sie stehen klein am Rand.
+- **Mond = Loch** (`SchwarzesLoch.tsx`, Canvas): am 12.11.2026 ganz schwarz,
+  bis zum 15.01.2027 (Vollmond) wächst die Sichel nach dem Datum des
+  Betrachters (`mondFuellung`). Je voller, desto schwächer Scheibe und
+  Photonenring. Akkretionsscheibe als Schweife, hintere Hälfte vor, vordere
+  nach dem Mond; der Mond wird **deckend** gezeichnet (im Modus `lighter`
+  verdeckte Schwarz nichts). Bei „Bewegung reduzieren“ ein Standbild.
+- Darunter „SEE YOU NEXT YEAR“ (paarweise umbrechend) und der Newsletter
+  mit Bestätigungsmail. Kein Cookie-Banner hinter dem Loch
+  (`istInternerPfad`), dort wird nichts gezählt.
+- Zum Prüfen im Vorschaufenster: Es zeigt im Hintergrund nur das erste Bild
+  der Animation — für ein echtes Bild vorübergehend `ruhig` erzwingen.
+
 ### Klassisch — nur noch für die Werkzeuge des Personals
 
 Backoffice, Einlass, Abendkasse, Garderobe und Schichtplan behalten den

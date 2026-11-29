@@ -1,0 +1,224 @@
+/* „See you next year“ — nur diese Seite, deshalb eigenes Modul. */
+
+.buehne {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #020106;
+  color: #f7f0ff;
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.inhalt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 62%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 0 16px;
+  text-align: center;
+}
+
+.satz {
+  margin: 0;
+  font-family: var(--font-unbounded), "Arial Black", sans-serif;
+  font-weight: 900;
+  font-size: clamp(22px, 5.2vw, 56px);
+  letter-spacing: 0.18em;
+  line-height: 1.1;
+  /* Der Abstand nach dem letzten Buchstaben gleicht die Spationierung aus. */
+  margin-right: -0.18em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.6em;
+}
+
+.wort {
+  white-space: nowrap;
+}
+
+.zeichen {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(0.25em) scale(1.2);
+  animation:
+    auftauchen 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) forwards,
+    flackern 9s steps(1) 6s infinite;
+  text-shadow:
+    0 0 18px rgba(255, 143, 214, 0.55),
+    0 0 42px rgba(132, 103, 201, 0.5);
+}
+
+@keyframes auftauchen {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+/* Selten, kurz: als würde das Loch am Licht der Schrift ziehen. */
+@keyframes flackern {
+  0%,
+  92%,
+  100% {
+    opacity: 1;
+    text-shadow:
+      0 0 18px rgba(255, 143, 214, 0.55),
+      0 0 42px rgba(132, 103, 201, 0.5);
+  }
+  93% {
+    opacity: 0.55;
+    text-shadow:
+      -3px 0 0 rgba(255, 143, 214, 0.8),
+      3px 0 0 rgba(132, 103, 201, 0.8);
+  }
+  95% {
+    opacity: 1;
+  }
+}
+
+.formular {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(420px, 100%);
+  opacity: 0;
+  animation: einblenden 1.6s ease 4.6s forwards;
+}
+
+@keyframes einblenden {
+  to {
+    opacity: 1;
+  }
+}
+
+.zeile {
+  display: flex;
+  width: 100%;
+  border: 1px solid rgba(247, 240, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(10, 4, 24, 0.55);
+  backdrop-filter: blur(6px);
+  transition: border-color 200ms ease;
+}
+
+.zeile:focus-within {
+  border-color: rgba(255, 225, 74, 0.7);
+}
+
+.feld {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 16px;
+  color: #f7f0ff;
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+.feld::placeholder {
+  color: rgba(247, 240, 255, 0.45);
+}
+
+.knopf {
+  flex: none;
+  min-height: 46px;
+  padding: 0 20px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #220a4f;
+  background: #ffe14a;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.knopf:hover {
+  background: #fff08a;
+}
+
+.knopf:active {
+  transform: scale(0.97);
+}
+
+.knopf:disabled {
+  opacity: 0.6;
+}
+
+.klein,
+.fehler,
+.danke {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(247, 240, 255, 0.5);
+}
+
+.klein a {
+  color: inherit;
+}
+
+.fehler {
+  color: #ff9db0;
+}
+
+.danke {
+  font-size: 14px;
+  color: rgba(247, 240, 255, 0.75);
+  max-width: 34ch;
+}
+
+.rand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 0 16px;
+  font-size: 11px;
+  opacity: 0;
+  animation: einblenden 1.6s ease 5.2s forwards;
+}
+
+.rand a {
+  color: rgba(247, 240, 255, 0.38);
+  text-decoration: none;
+}
+
+.rand a:hover,
+.rand a:focus-visible {
+  color: rgba(247, 240, 255, 0.8);
+}
+
+@media (max-width: 640px) {
+  .inhalt {
+    top: 66%;
+    gap: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zeichen,
+  .formular,
+  .rand {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
