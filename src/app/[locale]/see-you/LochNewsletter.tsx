@@ -60,7 +60,8 @@ export function LochNewsletter() {
         </p>
       ) : (
         <p className={css.klein}>
-          Nur Ankündigungen von Lunar Events, jederzeit abbestellbar. <Link href="/datenschutz">Datenschutz</Link>
+          Das ist nur der Newsletter — keine Tickets, keine Anmeldung. Wir melden uns, sobald es weitergeht,
+          jederzeit abbestellbar. <Link href="/datenschutz">Datenschutz</Link>
         </p>
       )}
     </form>
