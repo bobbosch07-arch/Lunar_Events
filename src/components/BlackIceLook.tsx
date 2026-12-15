@@ -23,6 +23,11 @@ export function BlackIceLook() {
         <div className="eis-nebel eis-nebel--zwei" />
         <div className="eis-schnee" />
         <div className="eis-schnee eis-schnee--fern" />
+        {/* eslint-disable @next/next/no-img-element -- reine Deko, fest positioniert */}
+        <img src="/blackice/scherbe-1.webp" alt="" className="eis-scherbe eis-scherbe--eins" />
+        <img src="/blackice/scherbe-3.webp" alt="" className="eis-scherbe eis-scherbe--zwei" />
+        <img src="/blackice/scherbe-6.webp" alt="" className="eis-scherbe eis-scherbe--drei" />
+        {/* eslint-enable @next/next/no-img-element */}
       </div>
     </>
   );

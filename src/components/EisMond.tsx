@@ -1,14 +1,18 @@
 /**
  * Der gefrorene Mond (Black Ice, 15.12.2026): das Motiv vom Plakat für die
  * Startseite, wo in Violett-Nacht die Sichel steht. Gelber Vollmond mit
- * Raureif, eisigem Lichtring und Zapfen an der Unterkante. Reines SVG,
+ * Raureif, eisigem Lichtring und echten Zapfen an der Unterkante. SVG,
  * keine Bewegung — im Teaser bewegt er sich (`SchwarzesLochEis`), hier
  * steht er hinter Text und soll nicht ablenken.
  */
 
+// Echte Zapfengruppen (public/blackice/zapfen-gruppe-N.webp) entlang der
+// Unterkante: x-Mitte, Gruppe, Breite. Seitenverhältnis je Bild.
 const ZAPFEN = [
-  [-48, 0.7, 16], [-38, 0.9, 26], [-28, 0.75, 18], [-18, 1, 34], [-8, 0.8, 22],
-  [2, 1, 40], [12, 0.85, 24], [22, 1, 32], [32, 0.8, 20], [42, 0.9, 28], [52, 0.7, 15],
+  [-58, 1, 30, 568 / 392],
+  [-24, 2, 38, 548 / 496],
+  [12, 3, 30, 600 / 378],
+  [46, 4, 32, 600 / 458],
 ] as const;
 
 const REIF = Array.from({ length: 46 }, (_, i) => {
@@ -26,10 +30,6 @@ export function EisMond({ className }: { className?: string }) {
           <stop offset="0.45" stopColor="#ffe14a" />
           <stop offset="1" stopColor="#d9a800" />
         </radialGradient>
-        <linearGradient id="eisMondZapfen" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#efe9ff" />
-          <stop offset="1" stopColor="#b9a3f5" stopOpacity="0.35" />
-        </linearGradient>
         <radialGradient id="eisMondSchein" r="0.5">
           <stop offset="0.55" stopColor="#ffe14a" stopOpacity="0.35" />
           <stop offset="0.75" stopColor="#b69cff" stopOpacity="0.18" />
@@ -44,13 +44,22 @@ export function EisMond({ className }: { className?: string }) {
         ))}
       </g>
       <circle r="104" fill="none" stroke="#e1d7ff" strokeOpacity="0.75" strokeWidth="3" />
-      <g fill="url(#eisMondZapfen)" stroke="#ff6fcf" strokeOpacity="0.6" strokeWidth="1">
-        {ZAPFEN.map(([x, b, l]) => {
-          const y = Math.sqrt(100 * 100 - x * x) - 3;
-          const w = 7 * b;
-          return <path key={x} d={`M${x - w} ${y.toFixed(1)} Q${x - w * 0.2} ${(y + l * 0.6).toFixed(1)} ${x} ${(y + l).toFixed(1)} Q${x + w * 0.2} ${(y + l * 0.6).toFixed(1)} ${x + w} ${y.toFixed(1)} Z`} />;
-        })}
-      </g>
+      {ZAPFEN.map(([x, gruppe, breite, seite]) => {
+        // Oberkante knapp innerhalb des Rings, gedreht wie die Rundung
+        const y = Math.sqrt(104 * 104 - x * x) - 7;
+        const winkel = (-Math.atan2(x, y) * 180) / Math.PI;
+        return (
+          <image
+            key={gruppe}
+            href={`/blackice/zapfen-gruppe-${gruppe}.webp`}
+            x={-breite / 2}
+            y={0}
+            width={breite}
+            height={breite * seite}
+            transform={`translate(${x} ${y.toFixed(1)}) rotate(${winkel.toFixed(1)})`}
+          />
+        );
+      })}
     </svg>
   );
 }

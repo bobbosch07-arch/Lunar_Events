@@ -175,8 +175,9 @@ Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
 - **Eis-Schrift:** h1, h2, `.display`, `.hero-titel` bekommen Verlauf in der
   Schrift und rosa-violette Kante als `drop-shadow` (text-shadow würde über
   die ausgeschnittene Füllung gemalt). Auf Gelb/Rosa aus (`--eis-*`).
-  Große Schriftzüge mit Zapfen: `<EisSchrift text=… />` (SVG-Filter, Zapfen
-  aus `eiszapfen.ts`, nur unter Buchstaben über eine Maske).
+  Große Schriftzüge mit Zapfen: `<EisSchrift text=… />` (SVG, Füllung aus
+  `eis-textur.webp`, echte Zapfen aus `zapfen-reihe.webp` als Muster, je Wort
+  durchgehend über eine verbreiterte Schrift als Maske).
 - **Nebel und Schnee** hinter der Seite (`.eis-himmel`, nur `transform`
   animiert), Raureif statt Sternenstaub, Cosmos-Planeten aus (Funkeln
   bleibt).
@@ -187,6 +188,14 @@ Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
   sie durchscheint, sind `--verlauf-himmel`, die Nacht-Flächen (58 %) und der
   Teaser-Grund (Leinwand und `.eisBuehne`) halb durchsichtig. Die Leinwand
   leert dafür jedes Bild (`clearRect`), sonst deckten die Schichten zu.
+- **Bilder von Bobbo/Niklas** (15.12., per ChatGPT erzeugt, Quellen in
+  `assets/blackice/*-quelle.webp`, ausgeliefert in `public/blackice/`):
+  `eis-textur` (Füllung aller Eis-Überschriften, auch `--eis-fuellung`),
+  `zapfen-reihe` (EisSchrift, Seitentitel), `zapfen-gruppe-1…4` (EisMond),
+  `gletscher-hochkant` (Hochformat), `scherbe-*` (schweben am Rand ab
+  1280 px, `.eis-scherbe`), `funkeln-*` (statt der Cosmos-Sterne,
+  `EIS_FUNKELN` in `Deko.tsx`), `schneeflocke-*` → `schnee-flocken.webp`
+  (Kachel für den fallenden Schnee). Unbenutzt bisher: `kristall-*`, `farn`.
 - **Ohne CSS-Variablen** (Mails, Teilen-Bilder): `inEisFarben()` /
   `EIS_FARBEN` in `look.ts` tauschen jede Nachtfarbe gegen ihr Eis — für
   Mails an einer Stelle (`huelle()`). Wallet: `PASS_FARBEN` je Look; Google

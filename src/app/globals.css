@@ -325,6 +325,7 @@ hr {
    ausgeschnittene Füllung gemalt würde. Auf Gelb und Rosa aus (Tokens). */
 :root:has([data-thema="blackice"]) :is(h1, h2, .display, .hero-titel):not(:has(svg)) {
   background-image: var(--eis-fuellung);
+  background-size: 100% 100%, 9em 9em;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: var(--eis-text);
@@ -332,7 +333,7 @@ hr {
 }
 
 /* Seitentitel tragen Eiszapfen an der letzten Zeile (public/blackice/
-   zapfen.svg). fit-content, damit die Zapfen nur unter dem Text hängen und
+   zapfen-reihe.webp, echte Zapfen). fit-content, damit die Zapfen nur unter dem Text hängen und
    nicht über die ganze Breite; auf Gelb und Rosa keine. */
 :root:has([data-thema="blackice"]) h1:not(.nur-sr, :has(svg), [data-grund="gelb"] *, [data-grund="rosa"] *) {
   position: relative;
@@ -347,10 +348,11 @@ hr {
   position: absolute;
   left: 0.06em;
   right: 0.06em;
-  top: calc(100% - 0.3em);
-  height: 0.62em;
-  min-height: 18px;
-  background: url("/blackice/zapfen.svg") 0 0 / auto 100% repeat-x;
+  top: calc(100% - 0.32em);
+  height: 0.8em;
+  min-height: 22px;
+  background: url("/blackice/zapfen-reihe.webp") 0 0 / auto 100% repeat-x;
+  filter: drop-shadow(0 0.04em 0.08em rgba(7, 2, 26, 0.6));
   pointer-events: none;
 }
 
@@ -369,7 +371,7 @@ hr {
 
 /* Planeten, Kometen und Ringe gehören zu Violett-Nacht. Im Eis bleibt nur
    das Funkeln, den Rest übernehmen Nebel und Schnee. */
-:root:has([data-thema="blackice"]) :is(.cosmos-deco:not([src*="sparkle"]), .cosmos-divider) {
+:root:has([data-thema="blackice"]) :is(.cosmos-deco:not([src*="sparkle"], [src*="funkeln"]), .cosmos-divider) {
   display: none;
 }
 
@@ -414,12 +416,39 @@ hr {
     #120632;
 }
 
-@media (max-width: 900px) {
+/* Hochformat (Handy): eigenes Gletscherbild statt des zugeschnittenen */
+@media (orientation: portrait) {
   .eis-gletscher {
     background:
-      linear-gradient(180deg, rgba(7, 2, 26, 0.62) 0%, rgba(7, 2, 26, 0.4) 35%, rgba(7, 2, 26, 0.45) 70%, rgba(7, 2, 26, 0.72) 100%),
-      url("/blackice/gletscher-handy.webp") center / cover no-repeat,
+      linear-gradient(180deg, rgba(7, 2, 26, 0.6) 0%, rgba(7, 2, 26, 0.32) 35%, rgba(7, 2, 26, 0.4) 70%, rgba(7, 2, 26, 0.7) 100%),
+      url("/blackice/gletscher-hochkant.webp") center / cover no-repeat,
       #120632;
+  }
+}
+
+/* Eisscherben schweben am Rand, wo auf breiten Bildschirmen kein Text
+   steht. Auf schmaleren aus (Cosmos-Regel: große Deko nie über Text). */
+.eis-scherbe {
+  position: absolute;
+  height: auto;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 18px rgba(182, 156, 255, 0.35));
+  will-change: transform;
+  animation: eis-schweben 22s ease-in-out infinite alternate;
+}
+
+.eis-scherbe--eins { width: 190px; left: -46px; top: 24%; --dreh: -18deg; }
+.eis-scherbe--zwei { width: 150px; right: -34px; top: 58%; --dreh: 24deg; animation-duration: 28s; animation-delay: -9s; }
+.eis-scherbe--drei { width: 110px; right: 4%; top: 9%; --dreh: -8deg; opacity: 0.6; animation-duration: 34s; animation-delay: -15s; }
+
+@keyframes eis-schweben {
+  from { transform: translate3d(0, 0, 0) rotate(var(--dreh)); }
+  to { transform: translate3d(8px, -22px, 0) rotate(calc(var(--dreh) + 7deg)); }
+}
+
+@media (max-width: 1279px) {
+  .eis-scherbe {
+    display: none;
   }
 }
 
@@ -444,16 +473,18 @@ hr {
   animation: eis-treiben 95s ease-in-out -30s infinite alternate-reverse;
 }
 
+/* Vorne echte Flocken (schnee-flocken.webp), hinten feiner Puder */
 .eis-schnee {
   position: absolute;
   inset: -400px 0 0;
-  background: url("/blackice/schnee.svg") 0 0 / 400px 400px repeat;
-  opacity: 0.55;
+  background: url("/blackice/schnee-flocken.webp") 0 0 / 400px 400px repeat;
+  opacity: 0.75;
   will-change: transform;
   animation: eis-fallen 38s linear infinite;
 }
 
 .eis-schnee--fern {
+  background-image: url("/blackice/schnee.svg");
   background-size: 240px 240px;
   background-position: 120px 60px;
   opacity: 0.3;
@@ -472,7 +503,8 @@ hr {
 
 @media (prefers-reduced-motion: reduce) {
   .eis-nebel,
-  .eis-schnee {
+  .eis-schnee,
+  .eis-scherbe {
     animation: none;
   }
 }

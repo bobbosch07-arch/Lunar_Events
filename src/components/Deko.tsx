@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { istBlackIce } from "@/lib/look";
 
 /**
  * Kleine Bausteine aus dem Logo, die Violett-Nacht überall wiederholt:
@@ -45,6 +46,14 @@ export function Eckzeichen({ name, className }: { name: keyof typeof SYMBOLE; cl
   );
 }
 
+/** Black Ice: Funkeln aus Eis (public/blackice), Planeten blendet CSS aus. */
+const EIS_FUNKELN: Partial<Record<KosmosTeil, string>> = {
+  "sparkle-cluster": "/blackice/funkeln-5.webp",
+  "sparkle-pink": "/blackice/funkeln-3.webp",
+  "sparkle-white": "/blackice/funkeln-2.webp",
+  "sparkle-yellow": "/blackice/funkeln-1.webp",
+};
+
 type KosmosTeil =
   | "black-hole" | "comet" | "moon-sickle" | "orbit-ring" | "planet-pink"
   | "planet-ringed" | "planet-violet" | "sparkle-cluster" | "sparkle-pink"
@@ -79,7 +88,9 @@ export function Kosmos({
   ]
     .filter(Boolean)
     .join(" ");
+  // Im Black-Ice-Look funkelt Eis statt der Cosmos-Sterne
+  const quelle = (istBlackIce && EIS_FUNKELN[teil]) || `/cosmos/${teil}.svg`;
   // SVG ohne Optimierung: next/image brächte hier nichts außer Umwegen.
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={`/cosmos/${teil}.svg`} alt="" aria-hidden="true" className={klassen} />;
+  return <img src={quelle} alt="" aria-hidden="true" className={klassen} />;
 }
