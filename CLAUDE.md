@@ -176,8 +176,11 @@ Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
   Schrift und rosa-violette Kante als `drop-shadow` (text-shadow würde über
   die ausgeschnittene Füllung gemalt). Auf Gelb/Rosa aus (`--eis-*`).
   Große Schriftzüge mit Zapfen: `<EisSchrift text=… />` (SVG, Füllung aus
-  `eis-textur.webp`, feine echte Zapfen aus `zapfen-fein.webp` als Muster, je Wort
-  durchgehend über eine verbreiterte Schrift als Maske).
+  `eis-textur.webp`, feine echte Zapfen aus `zapfen-fein.webp` als Muster). Die Maske der
+  Zapfen entsteht nur aus einem dünnen Streifen am **Fuß** der Buchstaben,
+  senkrecht nach unten gezogen und je Wort geschlossen — aus den ganzen
+  Buchstaben gerechnet, schnitten Arme und Balken (Y, T, N) die Reihe schräg
+  ab, und sie stand über die Wörter hinaus (Rückmeldung 15.12.).
 - **Nebel und Schnee** hinter der Seite (`.eis-himmel`, nur `transform`
   animiert), Raureif statt Sternenstaub, Cosmos-Planeten aus (Funkeln
   bleibt).

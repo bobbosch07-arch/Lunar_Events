@@ -16,14 +16,20 @@ import { useId } from "react";
  * angepasst, nie die Buchstaben gequetscht (`lengthAdjust="spacing"`).
  */
 
-// zapfen: Breite einer Kachel der feinen Zapfenreihe (Bild 2000 × 151),
-// kanteOben 0: Die Eiskante oben im Bild liegt dann unter dem rosa-violetten
-// Schatten der Schrift, sonst schiene sie zwischen den Buchstaben als Balken durch.
+// zapfen: Breite einer Kachel der feinen Zapfenreihe (Bild 2000 × 151). Die
+// Eiskante oben im Bild liegt auf der Grundlinie, unter dem rosa-violetten
+// Schatten der Schrift.
+// Maske der Zapfen (Rückmeldung 15.12.: unter Y, N und T schief abgeschnitten):
+// fuss = Höhe des Streifens am Fuß der Buchstaben, aus dem sie entsteht,
+// unter = wie weit runde Buchstaben unter die Grundlinie reichen,
+// senk = senkrechte Dehnung je Kopie, zu = Lücken im Wort, die sich schließen,
+// innen = so weit enden die Zapfen innerhalb des ersten und letzten Buchstabens.
 const ART = {
-  gross: { viewBox: "0 80 1200 250", y: 215, schrift: 162, zapfen: 1500, kanteOben: 0, verschub: [0, 60], dehnen: 22, kante: [7, 10, 14, 19], weich: 18 },
-  klein: { viewBox: "0 30 1200 140", y: 112, schrift: 86, zapfen: 800, kanteOben: 0, verschub: [0, 32], dehnen: 12, kante: [3, 4, 6, 8], weich: 10 },
+  gross: { viewBox: "0 80 1200 250", y: 215, schrift: 162, zapfen: 1500, fuss: 8, unter: 5, senk: 30, zu: 80, innen: 4, kante: [7, 10, 14, 19], weich: 18 },
+  klein: { viewBox: "0 30 1200 140", y: 112, schrift: 86, zapfen: 800, fuss: 4, unter: 3, senk: 16, zu: 44, innen: 2, kante: [3, 4, 6, 8], weich: 10 },
 } as const;
 const ZAPFEN_SEITE = 151 / 2000;
+const LUECKE = "\u2002";
 
 export function EisSchrift({
   text,
@@ -44,7 +50,14 @@ export function EisSchrift({
   const a = ART[groesse];
   // Unbounded hat ein schmales Leerzeichen — mit einem Halbgeviert liest
   // sich „BLACK ICE“ nicht als „BLACKICE“.
-  const inhalt = text.replace(/ /g, " ");
+  const inhalt = text.replace(/ /g, LUECKE);
+  const woerter = text.split(" ");
+  const hoehe = Math.round(a.zapfen * ZAPFEN_SEITE);
+  // Kopien des Fußstreifens untereinander, bis die Zapfen ganz bedeckt sind.
+  // Jede deckt nach der Dehnung lückenlos 2·senk − fuss − unter ab.
+  const schritt = 2 * a.senk - a.fuss - a.unter;
+  const stufen: number[] = [];
+  for (let dy = 0; dy - schritt + a.senk - a.fuss < hoehe; dy += schritt) stufen.push(dy);
   const schrift = {
     x: 600,
     textAnchor: "middle" as const,
@@ -75,11 +88,11 @@ export function EisSchrift({
           id={`${id}z`}
           patternUnits="userSpaceOnUse"
           x="0"
-          y={a.y - a.kanteOben}
+          y={a.y}
           width={a.zapfen}
-          height={Math.round(a.zapfen * ZAPFEN_SEITE)}
+          height={hoehe}
         >
-          <image href="/blackice/zapfen-fein.webp" width={a.zapfen} height={Math.round(a.zapfen * ZAPFEN_SEITE)} />
+          <image href="/blackice/zapfen-fein.webp" width={a.zapfen} height={hoehe} />
         </pattern>
         <filter id={`${id}f`} x="-6%" y="-30%" width="114%" height="190%" colorInterpolationFilters="sRGB">
           <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves={3} seed={11} result="w" />
@@ -111,25 +124,44 @@ export function EisSchrift({
         </filter>
         {zapfen ? (
           <>
-            {/* Buchstaben seitlich verbreitert, bis jedes Wort ein Block ist,
-                und danach um etwas mehr wieder zusammengezogen: Die Lücken
-                im Wort bleiben zu, aber außen enden die Zapfen knapp
-                innerhalb des ersten und letzten Buchstabens, statt
-                überzustehen (Rückmeldung 15.12.). */}
-            <filter id={`${id}w`} x="-5%" y="-40%" width="110%" height="200%">
-              {/* auch nach unten gedehnt: Löcher und Querbalken (A, C)
-                  ergäben sonst abgerissene Eisstückchen unter den Zapfen */}
-              <feMorphology operator="dilate" radius={`${a.dehnen} ${a.dehnen * 3}`} />
-              <feMorphology operator="erode" radius={`${Math.round(a.dehnen * 1.35)} 0`} />
+            {/* Die Zapfen hängen nur dort, wo ein Buchstabe aufsteht: Die
+                Maske entsteht aus einem dünnen Streifen am Fuß der Schrift,
+                senkrecht nach unten gezogen. Aus den ganzen Buchstaben
+                gerechnet, schnitten Arme und Balken weiter oben (Y, T, N)
+                die Reihe schräg oder stufig ab. */}
+            <clipPath id={`${id}c`} clipPathUnits="userSpaceOnUse">
+              <rect x="-100" y={a.y - a.fuss} width="1400" height={a.fuss + a.unter} />
+            </clipPath>
+            {/* Je Wort erst verbreitert, bis die Lücken zu sind, dann um
+                etwas mehr zusammengezogen: außen enden die Zapfen innerhalb
+                der Buchstaben. Jedes Wort für sich, sonst wüchsen sie zusammen. */}
+            <filter
+              id={`${id}w`}
+              filterUnits="userSpaceOnUse"
+              x="-200"
+              y={a.y - a.senk - 20}
+              width="1600"
+              height={hoehe + 2 * a.senk + 60}
+            >
+              <feMorphology operator="dilate" radius={`${a.zu} ${a.senk}`} />
+              <feMorphology operator="erode" radius={`${a.zu + a.innen} 0`} />
             </filter>
             <mask id={`${id}m`} maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="500">
-              <g filter={`url(#${id}w)`}>
-                {a.verschub.map((dy) => (
-                  <text key={dy} {...schrift} y={a.y + dy} fill="#fff">
-                    {inhalt}
-                  </text>
-                ))}
-              </g>
+              {woerter.map((_, i) => (
+                <g key={i} filter={`url(#${id}w)`}>
+                  {stufen.map((dy) => (
+                    <g key={dy} transform={`translate(0 ${dy})`}>
+                      <text {...schrift} y={a.y} fill="#fff" clipPath={`url(#${id}c)`}>
+                        {woerter.map((wort, j) => (
+                          <tspan key={j} fillOpacity={j === i ? 1 : 0}>
+                            {(j ? LUECKE : "") + wort}
+                          </tspan>
+                        ))}
+                      </text>
+                    </g>
+                  ))}
+                </g>
+              ))}
             </mask>
             {/* Nur ein weicher dunkler Schatten: Die Zapfen haben ihr Licht selbst */}
             <filter id={`${id}s`} x="-5%" y="-10%" width="110%" height="130%" colorInterpolationFilters="sRGB">
@@ -151,11 +183,11 @@ export function EisSchrift({
             mask={`url(#${id}m)`}
             fill={`url(#${id}z)`}
             x="0"
-            y={a.y - a.kanteOben}
+            y={a.y}
             width="1200"
             // etwas kürzer als die Kachel, sonst blitzt die Eiskante der
             // nächsten Kachelreihe als Linie am unteren Rand durch
-            height={Math.round(a.zapfen * ZAPFEN_SEITE) - 2}
+            height={hoehe - 2}
           />
         </g>
       ) : null}
