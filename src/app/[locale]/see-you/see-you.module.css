@@ -222,3 +222,181 @@
     transform: none;
   }
 }
+
+/* ── Black Ice (LOCH_LOOK = "blackice", 15.12.2026) ─────────────────────
+   Kapitel 2: gefrorener Mond, Eis-Schriftzüge, rosa Band, gelbe Box wie auf
+   dem Plakat. Der Standard oben bleibt, wie er ist. */
+
+.eisBuehne {
+  background: #07021a;
+}
+
+.eisMondRueckfall {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 34vmin;
+  transform: translate(-50%, -50%);
+}
+
+.eisKopf {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0 16px;
+  text-align: center;
+}
+
+.eisKapitel {
+  margin: 0;
+  font-family: var(--font-akzent), Georgia, serif;
+  font-style: italic;
+  font-size: 28px;
+  color: #ff8fd6;
+}
+
+.eisTitel {
+  width: min(560px, 86vw) !important;
+}
+
+.eisInhalt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 59%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 0 16px;
+  text-align: center;
+}
+
+.eisSatz {
+  margin: 0;
+  width: min(1100px, 96vw);
+}
+
+.eisBand {
+  margin: 0;
+  padding: 6px 18px;
+  font-family: var(--font-akzent), Georgia, serif;
+  font-style: italic;
+  font-size: 24px;
+  color: #2a0d4f;
+  background: #ff8fd6;
+  box-shadow: 4px 4px 0 #6d3fd1;
+  transform: rotate(-2deg);
+}
+
+.eisFormular {
+  opacity: 1;
+  animation: none;
+}
+
+.eisZeile {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  padding: 6px;
+  background: #ffe14a;
+  box-shadow: 5px 5px 0 #ff6fcf;
+}
+
+.eisFeld {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 16px;
+  color: #1a0b3b;
+  background: #fffbe0;
+  border: 2px solid #1a0b3b;
+  outline: none;
+}
+
+.eisFeld::placeholder {
+  color: rgba(26, 11, 59, 0.5);
+}
+
+.eisFeld:focus-visible {
+  border-color: #6d3fd1;
+}
+
+.eisKnopf {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  font-family: var(--font-unbounded), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffe14a;
+  background: #1a0b3b;
+  border: 0;
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+.eisKnopf:active {
+  transform: scale(0.97);
+}
+
+.eisKnopf:disabled {
+  opacity: 0.6;
+}
+
+/* Reihenfolge des Auftauchens: Titel, dann Satz und Band, zuletzt die Box. */
+.eisErst,
+.eisDann,
+.eisZuletzt {
+  opacity: 0;
+  animation: einblenden 1.4s ease forwards;
+}
+
+.eisErst {
+  animation-delay: 0.6s;
+}
+
+.eisDann {
+  animation-delay: 1.8s;
+}
+
+.eisZuletzt {
+  width: min(460px, 100%);
+  animation-delay: 3s;
+}
+
+@media (max-width: 640px) {
+  .eisKapitel {
+    font-size: 22px;
+  }
+
+  .eisInhalt {
+    top: 62%;
+    gap: 16px;
+  }
+
+  .eisBand {
+    font-size: 19px;
+  }
+
+  .eisKnopf {
+    padding: 0 10px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eisErst,
+  .eisDann,
+  .eisZuletzt {
+    animation: none;
+    opacity: 1;
+  }
+}

@@ -10,7 +10,7 @@ import css from "./see-you.module.css";
  * Dieselbe Anmeldung wie in der Fußzeile — mit Bestätigungsmail (Double
  * Opt-in), deshalb danach „schau in dein Postfach“ statt „du bist drin“.
  */
-export function LochNewsletter() {
+export function LochNewsletter({ eis = false }: { eis?: boolean }) {
   const [email, setEmail] = useState("");
   const [fertig, setFertig] = useState(false);
   const [fehler, setFehler] = useState<string | null>(null);
@@ -26,7 +26,7 @@ export function LochNewsletter() {
 
   return (
     <form
-      className={css.formular}
+      className={eis ? `${css.formular} ${css.eisFormular}` : css.formular}
       onSubmit={(e) => {
         e.preventDefault();
         setFehler(null);
@@ -37,9 +37,9 @@ export function LochNewsletter() {
         });
       }}
     >
-      <div className={css.zeile}>
+      <div className={eis ? css.eisZeile : css.zeile}>
         <input
-          className={css.feld}
+          className={eis ? css.eisFeld : css.feld}
           type="email"
           name="email"
           required
@@ -50,8 +50,8 @@ export function LochNewsletter() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        <button type="submit" className={css.knopf} disabled={laeuft}>
-          {laeuft ? "…" : "Bescheid geben"}
+        <button type="submit" className={eis ? css.eisKnopf : css.knopf} disabled={laeuft}>
+          {laeuft ? "…" : eis ? "Datum zuerst für Insider" : "Bescheid geben"}
         </button>
       </div>
       {fehler ? (

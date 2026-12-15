@@ -11,6 +11,15 @@
  */
 export const SCHWARZES_LOCH = true;
 
+/**
+ * Wie das Loch aussieht (15.12.2026). `"standard"` ist der Lunar-Look, das
+ * Original vom 29.11. (`SchwarzesLoch`) — er bleibt unser Standard und wird
+ * nicht angefasst. `"blackice"` ist Kapitel 2 im Januar 2027: gefrorener
+ * Mond (`SchwarzesLochEis`) und der Eis-Schriftzug (`EisSchrift`).
+ * Zurück zum Standard: hier `"standard"` eintragen.
+ */
+export const LOCH_LOOK: "standard" | "blackice" = "blackice";
+
 /** Die Seite hinter dem Loch — der Proxy schreibt alles andere hierhin um. */
 export const LOCH_PFAD = "/see-you";
 
