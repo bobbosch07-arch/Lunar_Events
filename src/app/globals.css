@@ -333,7 +333,7 @@ hr {
 }
 
 /* Seitentitel tragen Eiszapfen an der letzten Zeile (public/blackice/
-   zapfen-reihe.webp, echte Zapfen). fit-content, damit die Zapfen nur unter dem Text hängen und
+   zapfen-fein.webp, feine echte Zapfen). fit-content, damit die Zapfen nur unter dem Text hängen und
    nicht über die ganze Breite; auf Gelb und Rosa keine. */
 :root:has([data-thema="blackice"]) h1:not(.nur-sr, :has(svg), [data-grund="gelb"] *, [data-grund="rosa"] *) {
   position: relative;
@@ -348,10 +348,10 @@ hr {
   position: absolute;
   left: 0.06em;
   right: 0.06em;
-  top: calc(100% - 0.32em);
-  height: 0.8em;
-  min-height: 22px;
-  background: url("/blackice/zapfen-reihe.webp") 0 0 / auto 100% repeat-x;
+  top: calc(100% - 0.22em);
+  height: 0.5em;
+  min-height: 14px;
+  background: url("/blackice/zapfen-fein.webp") 0 0 / auto 100% repeat-x;
   filter: drop-shadow(0 0.04em 0.08em rgba(7, 2, 26, 0.6));
   pointer-events: none;
 }

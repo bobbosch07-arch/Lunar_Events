@@ -3,7 +3,7 @@ import { useId } from "react";
 /**
  * Schriftzug im Black-Ice-Look (15.12.2026): Unbounded 900 mit echter
  * Eistextur (public/blackice/eis-textur.webp), Raureif, rosa-violetter Kante
- * und echten Eiszapfen (zapfen-reihe.webp), die nur unter den Buchstaben
+ * und feinen echten Eiszapfen (zapfen-fein.webp), die nur unter den Buchstaben
  * hängen. Skaliert mit der Breite, die ihm der Aufrufer gibt.
  *
  * Zwei Größen, weil die Zapfen an eine Grundlinie gebunden sind:
@@ -16,13 +16,13 @@ import { useId } from "react";
  * angepasst, nie die Buchstaben gequetscht (`lengthAdjust="spacing"`).
  */
 
-// zapfen: Breite einer Kachel der Zapfenreihe (Bild 1000 × 542), oben die
-// Eiskante, die hinter dem Fuß der Buchstaben verschwindet.
+// zapfen: Breite einer Kachel der feinen Zapfenreihe (Bild 2000 × 151),
+// kanteOben: so weit sitzt die Eiskante hinter dem Fuß der Buchstaben.
 const ART = {
-  gross: { viewBox: "0 80 1200 250", y: 215, schrift: 162, zapfen: 340, kanteOben: 24, verschub: [0, 60, 120, 180], dehnen: 22, kante: [7, 10, 14, 19], weich: 18 },
-  klein: { viewBox: "0 30 1200 140", y: 112, schrift: 86, zapfen: 190, kanteOben: 12, verschub: [0, 32, 64, 96], dehnen: 12, kante: [3, 4, 6, 8], weich: 10 },
+  gross: { viewBox: "0 80 1200 250", y: 215, schrift: 162, zapfen: 1500, kanteOben: 15, verschub: [0, 50, 100], dehnen: 22, kante: [7, 10, 14, 19], weich: 18 },
+  klein: { viewBox: "0 30 1200 140", y: 112, schrift: 86, zapfen: 800, kanteOben: 9, verschub: [0, 28, 56], dehnen: 12, kante: [3, 4, 6, 8], weich: 10 },
 } as const;
-const ZAPFEN_SEITE = 542 / 1000;
+const ZAPFEN_SEITE = 151 / 2000;
 
 export function EisSchrift({
   text,
@@ -78,7 +78,7 @@ export function EisSchrift({
           width={a.zapfen}
           height={Math.round(a.zapfen * ZAPFEN_SEITE)}
         >
-          <image href="/blackice/zapfen-reihe.webp" width={a.zapfen} height={Math.round(a.zapfen * ZAPFEN_SEITE)} />
+          <image href="/blackice/zapfen-fein.webp" width={a.zapfen} height={Math.round(a.zapfen * ZAPFEN_SEITE)} />
         </pattern>
         <filter id={`${id}f`} x="-6%" y="-30%" width="114%" height="190%" colorInterpolationFilters="sRGB">
           <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves={3} seed={11} result="w" />
@@ -149,7 +149,7 @@ export function EisSchrift({
             width="1200"
             // etwas kürzer als die Kachel, sonst blitzt die Eiskante der
             // nächsten Kachelreihe als Linie am unteren Rand durch
-            height={Math.round(a.zapfen * ZAPFEN_SEITE) - 4}
+            height={Math.round(a.zapfen * ZAPFEN_SEITE) - 2}
           />
         </g>
       ) : null}

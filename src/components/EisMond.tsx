@@ -9,10 +9,12 @@
 // Echte Zapfengruppen (public/blackice/zapfen-gruppe-N.webp) entlang der
 // Unterkante: x-Mitte, Gruppe, Breite. Seitenverhältnis je Bild.
 const ZAPFEN = [
-  [-58, 1, 30, 568 / 392],
-  [-24, 2, 38, 548 / 496],
-  [12, 3, 30, 600 / 378],
-  [46, 4, 32, 600 / 458],
+  [-62, 1, 21, 568 / 392],
+  [-36, 2, 27, 548 / 496],
+  [-8, 3, 21, 600 / 378],
+  [18, 4, 23, 600 / 458],
+  [44, 1, 21, 568 / 392],
+  [68, 2, 20, 548 / 496],
 ] as const;
 
 const REIF = Array.from({ length: 46 }, (_, i) => {
@@ -50,7 +52,7 @@ export function EisMond({ className }: { className?: string }) {
         const winkel = (-Math.atan2(x, y) * 180) / Math.PI;
         return (
           <image
-            key={gruppe}
+            key={x}
             href={`/blackice/zapfen-gruppe-${gruppe}.webp`}
             x={-breite / 2}
             y={0}
