@@ -175,12 +175,10 @@ Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
 - **Eis-Schrift:** h1, h2, `.display`, `.hero-titel` bekommen Verlauf in der
   Schrift und rosa-violette Kante als `drop-shadow` (text-shadow würde über
   die ausgeschnittene Füllung gemalt). Auf Gelb/Rosa aus (`--eis-*`).
-  Große Schriftzüge mit Zapfen: `<EisSchrift text=… />` (SVG, Füllung aus
-  `eis-textur.webp`, feine echte Zapfen aus `zapfen-fein.webp` als Muster). Die Maske der
-  Zapfen entsteht nur aus einem dünnen Streifen am **Fuß** der Buchstaben,
-  senkrecht nach unten gezogen und je Wort geschlossen — aus den ganzen
-  Buchstaben gerechnet, schnitten Arme und Balken (Y, T, N) die Reihe schräg
-  ab, und sie stand über die Wörter hinaus (Rückmeldung 15.12.).
+  Große Schriftzüge: `<EisSchrift text=… />` (SVG, Füllung aus
+  `eis-textur.webp`). **Keine Eiszapfen an Schrift und Seitentiteln**
+  (Wunsch Bobbo 15.12., nach mehreren Runden): Die letzte Fassung mit
+  Zapfen je Wort steht in Commit 22564a5, die Bilder nur noch in `assets`.
 - **Nebel und Schnee** hinter der Seite (`.eis-himmel`, nur `transform`
   animiert), Raureif statt Sternenstaub, Cosmos-Planeten aus (Funkeln
   bleibt).
@@ -194,8 +192,8 @@ Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
 - **Bilder von Bobbo/Niklas** (15.12., per ChatGPT erzeugt, Quellen in
   `assets/blackice/*-quelle.webp`, ausgeliefert in `public/blackice/`):
   `eis-textur` (Füllung aller Eis-Überschriften, auch `--eis-fuellung`),
-  `zapfen-fein` (EisSchrift, Seitentitel; die gröbere `zapfen-reihe` und
-  `zapfen-fransen` liegen nur in `assets`), `zapfen-gruppe-1…4` (EisMond),
+  `zapfen-gruppe-1…4` (EisMond; die Zapfenreihen `zapfen-fein`,
+  `zapfen-reihe`, `zapfen-fransen` liegen nur in `assets`),
   `gletscher-hochkant` (Hochformat), `scherbe-*` (schweben am Rand ab
   1280 px, `.eis-scherbe`), `funkeln-*` (statt der Cosmos-Sterne,
   `EIS_FUNKELN` in `Deko.tsx`), `schneeflocke-*` → `schnee-flocken.webp`

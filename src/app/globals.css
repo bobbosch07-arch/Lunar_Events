@@ -332,38 +332,6 @@ hr {
   filter: var(--eis-kante);
 }
 
-/* Seitentitel tragen Eiszapfen an der letzten Zeile (public/blackice/
-   zapfen-fein.webp, feine echte Zapfen). fit-content, damit die Zapfen nur unter dem Text hängen und
-   nicht über die ganze Breite; auf Gelb und Rosa keine. */
-:root:has([data-thema="blackice"]) h1:not(.nur-sr, :has(svg), [data-grund="gelb"] *, [data-grund="rosa"] *) {
-  position: relative;
-  width: fit-content;
-  max-width: 100%;
-  padding-bottom: 0.18em;
-  margin-bottom: 0.4em;
-}
-
-:root:has([data-thema="blackice"]) h1:not(.nur-sr, :has(svg), [data-grund="gelb"] *, [data-grund="rosa"] *)::after {
-  content: "";
-  position: absolute;
-  left: 0.06em;
-  right: 0.06em;
-  top: calc(100% - 0.22em);
-  height: 0.5em;
-  min-height: 14px;
-  background: url("/blackice/zapfen-fein.webp") 0 0 / auto 100% repeat-x;
-  filter: drop-shadow(0 0.04em 0.08em rgba(7, 2, 26, 0.6));
-  pointer-events: none;
-}
-
-/* Auf dem Handy sind Seitentitel zu klein für Zapfen: Sie wirkten dort wie
-   Fransen (Rückmeldung 15.12.). Die großen Eis-Schriftzüge behalten ihre. */
-@media (max-width: 640px) {
-  :root:has([data-thema="blackice"]) h1:not(.nur-sr, :has(svg), [data-grund="gelb"] *, [data-grund="rosa"] *)::after {
-    content: none;
-  }
-}
-
 /* Der Akzentbalken in einer Eis-Überschrift behält seine Tinte */
 :root:has([data-thema="blackice"]) .akzentwort {
   -webkit-text-fill-color: var(--auf-hl);
