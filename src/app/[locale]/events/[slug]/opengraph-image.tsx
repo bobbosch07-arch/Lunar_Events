@@ -1,3 +1,4 @@
+import { inEisFarben } from "@/lib/look";
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -52,7 +53,7 @@ export default async function Bild({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 64,
-          background: "linear-gradient(160deg, #8a4dff 0%, #5b21c9 45%, #220a4f 100%)",
+          background: inEisFarben("linear-gradient(160deg, #8a4dff 0%, #5b21c9 45%, #220a4f 100%)"),
           fontFamily: "sans-serif",
           color: "#f7f0ff",
         }}
@@ -75,7 +76,7 @@ export default async function Bild({
               alignSelf: "flex-start",
               padding: "14px 18px 12px",
               background: "#ff8fd6",
-              color: "#2a0b5e",
+              color: inEisFarben("#2a0b5e"),
               lineHeight: 1,
             }}
           >
@@ -113,7 +114,7 @@ export default async function Bild({
             >
               {event.titel}
             </div>
-            <div style={{ fontSize: 30, color: "#c4b9d5" }}>{`${datum} · ${event.ort.name}`}</div>
+            <div style={{ fontSize: 30, color: inEisFarben("#c4b9d5") }}>{`${datum} · ${event.ort.name}`}</div>
           </div>
         ) : (
           <div
@@ -140,7 +141,7 @@ export default async function Bild({
             fontWeight: 700,
             letterSpacing: 4,
             textTransform: "uppercase",
-            color: "#c4b9d5",
+            color: inEisFarben("#c4b9d5"),
           }}
         >
           <span>Lunar Events · lunar-events.de</span>
@@ -149,7 +150,7 @@ export default async function Bild({
               style={{
                 padding: "12px 20px",
                 background: "#ffe14a",
-                color: "#2a0b5e",
+                color: inEisFarben("#2a0b5e"),
                 letterSpacing: 2,
                 borderRight: "6px solid #ff8fd6",
                 borderBottom: "6px solid #ff8fd6",

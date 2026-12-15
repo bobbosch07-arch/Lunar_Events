@@ -159,6 +159,34 @@ Runden davor in `docs/redesign-boards*.html`.
   auf `:root` wird dort aufgelöst und wechselt auf Gelb nicht mit.
   Komponenten benutzen deshalb `var(--signal)` direkt.
 
+### Black Ice — Kapitel 2, Januar 2027 (seit 15.12.2026)
+
+Dritter Look neben Violett-Nacht, für alle Gästeseiten, Ticketkarte, Mails,
+Wallet und Teilen-Bilder. **Violett-Nacht bleibt unser Standard** und ist
+nicht angefasst: Schalter `GAESTE_LOOK` in `src/lib/look.ts`
+(`"violett-nacht"` | `"blackice"`), zurück heißt umstellen und deployen.
+Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
+
+- **Eingeschaltet** durch `<BlackIceLook />` im Layout: setzt
+  `data-thema="blackice"`, außer auf Personal-Pfaden und `/crew`. tokens.css
+  schreibt unter `:root:has([data-thema="blackice"])` nur die Nachtfarben,
+  Verläufe und Textstufen um; Gelb (alles Anklickbare) und Rosa bleiben, wie
+  auf dem Plakat. Alle `[data-grund]`-Flächen folgen von selbst.
+- **Eis-Schrift:** h1, h2, `.display`, `.hero-titel` bekommen Verlauf in der
+  Schrift und rosa-violette Kante als `drop-shadow` (text-shadow würde über
+  die ausgeschnittene Füllung gemalt). Auf Gelb/Rosa aus (`--eis-*`).
+  Große Schriftzüge mit Zapfen: `<EisSchrift text=… />` (SVG-Filter, Zapfen
+  aus `eiszapfen.ts`, nur unter Buchstaben über eine Maske).
+- **Nebel und Schnee** hinter der Seite (`.eis-himmel`, nur `transform`
+  animiert), Raureif statt Sternenstaub, Cosmos-Planeten aus (Funkeln
+  bleibt).
+- **Ohne CSS-Variablen** (Mails, Teilen-Bilder): `inEisFarben()` /
+  `EIS_FARBEN` in `look.ts` tauschen jede Nachtfarbe gegen ihr Eis — für
+  Mails an einer Stelle (`huelle()`). Wallet: `PASS_FARBEN` je Look; Google
+  übernimmt die Farbe nur bei neuen Event-Klassen.
+- **Teaser:** `LOCH_LOOK` in `pause.ts` wählt das Loch (`SchwarzesLochEis`,
+  oben „Kapitel 2: BLACK ICE“, gelbe Insider-Box). Das alte Loch bleibt.
+
 ### „See you next year“ — die Seite hinter dem schwarzen Loch (seit 29.11.2026)
 
 Nach THE OPENING zeigt **jede öffentliche Seite** nur noch `/see-you`: ein

@@ -1,3 +1,4 @@
+import { inEisFarben } from "@/lib/look";
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -27,9 +28,9 @@ export default async function Bild() {
           justifyContent: "center",
           gap: 36,
           background:
-            "radial-gradient(70% 60% at 10% 0%, rgba(255,143,214,0.45) 0%, rgba(255,143,214,0) 70%), radial-gradient(110% 90% at 92% 12%, #8a4dff 0%, #5b21c9 38%, #2e0e6b 72%, #1a0840 100%)",
+            inEisFarben("radial-gradient(70% 60% at 10% 0%, rgba(255,143,214,0.45) 0%, rgba(255,143,214,0) 70%), radial-gradient(110% 90% at 92% 12%, #8a4dff 0%, #5b21c9 38%, #2e0e6b 72%, #1a0840 100%)"),
           fontFamily: "sans-serif",
-          color: "#c4b9d5",
+          color: inEisFarben("#c4b9d5"),
         }}
       >
         <img src={quelle} width={840} height={313} alt="" />

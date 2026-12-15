@@ -1,3 +1,4 @@
+import { inEisFarben } from "@/lib/look";
 import { eigeneAdresse } from "./stripe";
 import { ANGEBOT_STUNDEN } from "./typen";
 
@@ -237,6 +238,11 @@ export async function pruefeVersand(): Promise<Versandpruefung> {
  * er, bleibt die Nachtfarbe, und es fehlt nichts.
  */
 function huelle(inhalt: string): string {
+  // Black Ice (src/lib/look.ts): dieselbe Mail, Nachtfarben gegen Eis getauscht.
+  return inEisFarben(huelleViolett(inhalt));
+}
+
+function huelleViolett(inhalt: string): string {
   const bild = (datei: string) => `${eigeneAdresse()}/mail/${datei}`;
   // Tabellen und Inline-Styles: Mailprogramme verstehen nichts anderes
   // verlässlich. Flexbox und externe Stylesheets fallen aus.

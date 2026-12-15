@@ -324,6 +324,79 @@
 }
 
 /* ============================================================
+   Black Ice (15.12.2026) — Kapitel 2, Januar 2027.
+   Eingeschaltet über src/lib/look.ts (GAESTE_LOOK) und <BlackIceLook />,
+   das ein Element mit data-thema="blackice" setzt. Schreibt nur die
+   Grundfarben der Nacht um; alle Flächen ([data-grund]) und Komponenten
+   folgen von selbst. Violett-Nacht oben bleibt der Standard.
+   Vorlage: die Black-Ice-Entwürfe („Frostchrom ausgebaut“) und das
+   Plakat: kalte Nacht, Eis-Schrift mit rosa-violetter Kante, Nebel,
+   gelber Mond, rosa Band, gelbe Box.
+   ============================================================ */
+:root:has([data-thema="blackice"]) {
+  --nacht-950: #07021a;
+  --nacht-900: #0c0424;
+  --nacht-800: #120632;
+  --nacht-700: #1b0b44;
+  --nacht-600: #271459;
+  --violett-500: #5b3fd1;
+  --violett-400: #9a86ff;
+  --tinte: #1a0b3b;
+  --eis-weiss: #ece6ff;
+  --eis-lavendel: #b69cff;
+  --eis-rosa: #ff6fcf;
+  --eis-violett: #4c1d95;
+
+  /* Der Himmel ist kälter: oben rechts Eislicht statt Violett, oben links
+     nur ein Hauch Rosa. */
+  --verlauf-himmel:
+    radial-gradient(60% 50% at 6% 0%, rgba(255, 111, 207, 0.32) 0%, rgba(255, 111, 207, 0) 70%),
+    radial-gradient(95% 85% at 90% 8%, rgba(182, 156, 255, 0.6) 0%, #3b1d8f 38%, #1b0b44 72%, #0c0424 100%);
+  --verlauf-poster: linear-gradient(165deg, #b69cff 0%, #5b3fd1 38%, #1b0b44 74%, #0c0424 100%);
+  /* Raureif statt Sternenstaub */
+  --sternenstaub: url("/blackice/frost-tile.svg");
+
+  --text-primary: var(--lila-weiss);
+  --text-secondary: #cdc6ec;
+  --text-muted: #9d94c4;
+  --text-on-dark-muted: #cdc6ec;
+  --grund: var(--nacht-800);
+  --grund-2: var(--nacht-700);
+  --grund-3: var(--nacht-600);
+  --auf-grund-2: #cdc6ec;
+  --auf-grund-3: #9d94c4;
+  --linie: rgba(236, 230, 255, 0.16);
+  --linie-stark: rgba(236, 230, 255, 0.32);
+  --border-light: rgba(236, 230, 255, 0.16);
+  --border-dark: rgba(236, 230, 255, 0.16);
+  --auf-signal: var(--tinte);
+  --auf-hl: var(--tinte);
+  --antipp: rgba(182, 156, 255, 0.22);
+  --schatten-karte: 0 8px 30px rgba(4, 0, 20, 0.5), 0 0 0 1px rgba(182, 156, 255, 0.08);
+  --schatten-hoch: 0 18px 50px rgba(4, 0, 20, 0.6), 0 0 40px rgba(182, 156, 255, 0.12);
+
+  /* Eis-Schrift für große Überschriften (globals.css): Füllung, Kante.
+     Auf Gelb und Rosa aus, dort bleibt Tinte. */
+  --eis-fuellung: linear-gradient(180deg, #ffffff 0%, #ece6ff 45%, #a48bf0 100%);
+  --eis-text: transparent;
+  --eis-kante: drop-shadow(-0.035em 0.045em 0 #ff6fcf) drop-shadow(-0.03em 0.04em 0 #4c1d95)
+    drop-shadow(0 0 0.35em rgba(182, 156, 255, 0.35));
+}
+
+:root:has([data-thema="blackice"]) :is([data-grund="dunkel"], [data-grund="tief"], [data-grund="gedaempft"]) {
+  --auf-grund-2: #cdc6ec;
+  --auf-grund-3: #9d94c4;
+  --linie: rgba(236, 230, 255, 0.15);
+  --linie-stark: rgba(236, 230, 255, 0.3);
+}
+
+:root:has([data-thema="blackice"]) :is([data-grund="gelb"], [data-grund="rosa"]) {
+  --eis-fuellung: none;
+  --eis-text: currentColor;
+  --eis-kante: none;
+}
+
+/* ============================================================
    Klassisch — der Look vor dem 30.09.2026, für die Werkzeuge des
    Personals. Die Werte sind die alten, Zeile für Zeile.
    ============================================================ */

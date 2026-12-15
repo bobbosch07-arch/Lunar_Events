@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Syne, DM_Sans, Unbounded, Instrument_Serif } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { BlackIceLook } from "@/components/BlackIceLook";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
@@ -114,6 +115,7 @@ export default async function RootLayout({
           {/* Vor den Seiten, damit GA4 schon bereitsteht, wenn deren
               Zähler beim ersten Anzeigen melden. */}
           <Einwilligung />
+          <BlackIceLook />
           {children}
         </NextIntlClientProvider>
       </body>
