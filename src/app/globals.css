@@ -323,7 +323,7 @@ hr {
    Schrift, rosa und violette Kante als harter Versatz (wie auf dem Plakat).
    drop-shadow statt text-shadow, weil text-shadow über eine
    ausgeschnittene Füllung gemalt würde. Auf Gelb und Rosa aus (Tokens). */
-:root:has([data-thema="blackice"]) :is(h1, h2, .display, .hero-titel) {
+:root:has([data-thema="blackice"]) :is(h1, h2, .display, .hero-titel):not(:has(svg)) {
   background-image: var(--eis-fuellung);
   -webkit-background-clip: text;
   background-clip: text;
@@ -334,7 +334,7 @@ hr {
 /* Seitentitel tragen Eiszapfen an der letzten Zeile (public/blackice/
    zapfen.svg). fit-content, damit die Zapfen nur unter dem Text hängen und
    nicht über die ganze Breite; auf Gelb und Rosa keine. */
-:root:has([data-thema="blackice"]) h1:not(.nur-sr, [data-grund="gelb"] *, [data-grund="rosa"] *) {
+:root:has([data-thema="blackice"]) h1:not(.nur-sr, :has(svg), [data-grund="gelb"] *, [data-grund="rosa"] *) {
   position: relative;
   width: fit-content;
   max-width: 100%;
@@ -342,7 +342,7 @@ hr {
   margin-bottom: 0.4em;
 }
 
-:root:has([data-thema="blackice"]) h1:not(.nur-sr, [data-grund="gelb"] *, [data-grund="rosa"] *)::after {
+:root:has([data-thema="blackice"]) h1:not(.nur-sr, :has(svg), [data-grund="gelb"] *, [data-grund="rosa"] *)::after {
   content: "";
   position: absolute;
   left: 0.06em;
@@ -352,6 +352,14 @@ hr {
   min-height: 18px;
   background: url("/blackice/zapfen.svg") 0 0 / auto 100% repeat-x;
   pointer-events: none;
+}
+
+/* Auf dem Handy sind Seitentitel zu klein für Zapfen: Sie wirkten dort wie
+   Fransen (Rückmeldung 15.12.). Die großen Eis-Schriftzüge behalten ihre. */
+@media (max-width: 640px) {
+  :root:has([data-thema="blackice"]) h1:not(.nur-sr, :has(svg), [data-grund="gelb"] *, [data-grund="rosa"] *)::after {
+    content: none;
+  }
 }
 
 /* Der Akzentbalken in einer Eis-Überschrift behält seine Tinte */
@@ -402,7 +410,7 @@ hr {
 
 .eis-nebel--eins {
   background:
-    radial-gradient(42% 30% at 18% 30%, rgba(182, 156, 255, 0.26), transparent 70%),
+    radial-gradient(42% 30% at 18% 30%, rgba(182, 156, 255, 0.17), transparent 70%),
     radial-gradient(38% 26% at 80% 70%, rgba(236, 230, 255, 0.16), transparent 70%),
     radial-gradient(32% 24% at 55% 95%, rgba(255, 111, 207, 0.12), transparent 70%);
   animation: eis-treiben 70s ease-in-out infinite alternate;
@@ -410,7 +418,7 @@ hr {
 
 .eis-nebel--zwei {
   background:
-    radial-gradient(48% 32% at 75% 20%, rgba(154, 134, 255, 0.2), transparent 70%),
+    radial-gradient(48% 32% at 75% 20%, rgba(154, 134, 255, 0.13), transparent 70%),
     radial-gradient(40% 28% at 25% 80%, rgba(236, 230, 255, 0.14), transparent 70%);
   animation: eis-treiben 95s ease-in-out -30s infinite alternate-reverse;
 }

@@ -63,7 +63,7 @@ export function EisSchrift({
         <linearGradient id={`${id}e`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffffff" />
           <stop offset=".4" stopColor="#ece6ff" />
-          <stop offset="1" stopColor="#a48bf0" />
+          <stop offset="1" stopColor="#cdbfff" />
         </linearGradient>
         <linearGradient id={`${id}z`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#efe9ff" />
@@ -88,7 +88,7 @@ export function EisSchrift({
           <feComposite in2="SourceAlpha" operator="in" />
           <feOffset dx={-a.kante[2]} dy={a.kante[3]} result="violett" />
           <feGaussianBlur in="SourceAlpha" stdDeviation={a.weich} result="b" />
-          <feFlood floodColor="#b69cff" floodOpacity=".55" />
+          <feFlood floodColor="#07021a" floodOpacity=".7" />
           <feComposite in2="b" operator="in" result="glanz" />
           <feMerge>
             <feMergeNode in="glanz" />

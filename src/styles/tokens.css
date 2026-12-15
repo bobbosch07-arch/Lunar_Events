@@ -352,7 +352,7 @@
   --verlauf-himmel:
     radial-gradient(45% 35% at 4% 0%, rgba(255, 111, 207, 0.22) 0%, rgba(255, 111, 207, 0) 70%),
     radial-gradient(70% 45% at 50% 105%, rgba(207, 198, 255, 0.16) 0%, rgba(207, 198, 255, 0) 70%),
-    radial-gradient(90% 80% at 88% 4%, rgba(214, 226, 255, 0.55) 0%, rgba(160, 150, 255, 0.45) 18%, #34207a 42%, #170939 72%, #0c0424 100%);
+    radial-gradient(90% 80% at 88% 4%, rgba(214, 226, 255, 0.34) 0%, rgba(160, 150, 255, 0.3) 18%, #34207a 42%, #170939 72%, #0c0424 100%);
   --verlauf-poster: linear-gradient(165deg, #b69cff 0%, #5b3fd1 38%, #1b0b44 74%, #0c0424 100%);
   /* Raureif statt Sternenstaub */
   --sternenstaub: url("/blackice/frost-tile.svg");
@@ -378,10 +378,10 @@
 
   /* Eis-Schrift für große Überschriften (globals.css): Füllung, Kante.
      Auf Gelb und Rosa aus, dort bleibt Tinte. */
-  --eis-fuellung: linear-gradient(180deg, #ffffff 0%, #ece6ff 45%, #a48bf0 100%);
+  --eis-fuellung: linear-gradient(180deg, #ffffff 0%, #f1ecff 50%, #cdbfff 100%);
   --eis-text: transparent;
-  --eis-kante: drop-shadow(-0.035em 0.045em 0 #ff6fcf) drop-shadow(-0.03em 0.04em 0 #4c1d95)
-    drop-shadow(0 0 0.35em rgba(182, 156, 255, 0.35));
+  --eis-kante: drop-shadow(0 0 0.06em rgba(7, 2, 26, 0.9)) drop-shadow(-0.035em 0.045em 0 #ff6fcf) drop-shadow(-0.03em 0.04em 0 #4c1d95)
+    drop-shadow(0 0 0.3em rgba(7, 2, 26, 0.45));
 }
 
 :root:has([data-thema="blackice"]) :is([data-grund="dunkel"], [data-grund="tief"], [data-grund="gedaempft"]) {

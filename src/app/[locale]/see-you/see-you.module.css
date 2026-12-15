@@ -231,6 +231,16 @@
   background: #07021a;
 }
 
+/* Mehr Kontrast fürs Kleingedruckte als im Standard (Rückmeldung 15.12.) */
+.eisBuehne .klein,
+.eisBuehne .danke {
+  color: rgba(247, 240, 255, 0.8);
+}
+
+.eisBuehne .rand a {
+  color: rgba(247, 240, 255, 0.68);
+}
+
 .eisMondRueckfall {
   position: absolute;
   left: 50%;

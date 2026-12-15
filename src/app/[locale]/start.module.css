@@ -385,16 +385,17 @@
   transform: rotate(-2deg);
 }
 
+/* Auf dem Handy aus: Er lag hinter den Knöpfen (Cosmos-Regel: große
+   Deko auf dem Handy aus). Dort trägt der Schriftzug das Motiv allein. */
 .heroMond {
+  display: none;
   position: absolute;
   z-index: -1;
-  width: 46vw;
-  right: -10vw;
-  bottom: 2vw;
 }
 
 @media (min-width: 860px) {
   .heroMond {
+    display: block;
     width: min(34vw, 430px);
     right: 5vw;
     bottom: auto;

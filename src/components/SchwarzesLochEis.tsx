@@ -89,7 +89,7 @@ export function SchwarzesLochEis({ mondHoehe = 0.42 }: { mondHoehe?: number }) {
         const r = (0.12 + Math.random() * 0.25) * Math.max(B, H);
         const g = n.createRadialGradient(x, y, 0, x, y, r);
         const lila = Math.random() < 0.5 ? "170, 140, 240" : "120, 80, 200";
-        g.addColorStop(0, `rgba(${lila}, ${0.05 + Math.random() * 0.07})`);
+        g.addColorStop(0, `rgba(${lila}, ${0.025 + Math.random() * 0.045})`);
         g.addColorStop(1, `rgba(${lila}, 0)`);
         n.fillStyle = g;
         n.fillRect(0, 0, nebel.width, nebel.height);
@@ -260,8 +260,8 @@ export function SchwarzesLochEis({ mondHoehe = 0.42 }: { mondHoehe?: number }) {
 
       ctx.globalCompositeOperation = "source-over";
       const grund = ctx.createRadialGradient(mx, my, R * 0.5, mx, my, Math.max(B, H) * 0.85);
-      grund.addColorStop(0, "#24104f");
-      grund.addColorStop(0.5, "#140735");
+      grund.addColorStop(0, "#1c0b42");
+      grund.addColorStop(0.5, "#0f0429");
       grund.addColorStop(1, "#07021a");
       ctx.fillStyle = grund;
       ctx.fillRect(0, 0, B, H);
