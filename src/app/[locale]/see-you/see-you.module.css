@@ -230,7 +230,8 @@
 .eisBuehne {
   display: flex;
   flex-direction: column;
-  background: #07021a;
+  /* Durchsichtig: Darunter liegt der Gletscher aus <BlackIceLook /> */
+  background: transparent;
 }
 
 /* Inhalt und Pflicht-Links im Fluss statt absolut: Auf kurzen Bildschirmen

@@ -369,7 +369,7 @@ hr {
 
 /* Planeten, Kometen und Ringe gehören zu Violett-Nacht. Im Eis bleibt nur
    das Funkeln, den Rest übernehmen Nebel und Schnee. */
-:root:has([data-thema="blackice"]) .cosmos-deco:not([src*="sparkle"]) {
+:root:has([data-thema="blackice"]) :is(.cosmos-deco:not([src*="sparkle"]), .cosmos-divider) {
   display: none;
 }
 
@@ -380,8 +380,8 @@ hr {
     linear-gradient(
       to bottom,
       transparent 0,
-      color-mix(in srgb, var(--grund) 72%, transparent) var(--uebergang),
-      color-mix(in srgb, var(--grund) 72%, transparent) calc(100% - var(--uebergang)),
+      color-mix(in srgb, var(--grund) 58%, transparent) var(--uebergang),
+      color-mix(in srgb, var(--grund) 58%, transparent) calc(100% - var(--uebergang)),
       transparent 100%
     );
 }
@@ -400,6 +400,27 @@ hr {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+}
+
+/* Gletscher-Eis als Grund (Textur von Bobbo, Wunsch Niklas 15.12.:
+   „black lila ice gletscher“). Abgedunkelt, damit Text darauf lesbar
+   bleibt; oben und unten dunkler, wo Kopf- und Fußzeile liegen. */
+.eis-gletscher {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 2, 26, 0.62) 0%, rgba(7, 2, 26, 0.38) 35%, rgba(7, 2, 26, 0.42) 70%, rgba(7, 2, 26, 0.7) 100%),
+    url("/blackice/gletscher.webp") center / cover no-repeat,
+    #120632;
+}
+
+@media (max-width: 900px) {
+  .eis-gletscher {
+    background:
+      linear-gradient(180deg, rgba(7, 2, 26, 0.62) 0%, rgba(7, 2, 26, 0.4) 35%, rgba(7, 2, 26, 0.45) 70%, rgba(7, 2, 26, 0.72) 100%),
+      url("/blackice/gletscher-handy.webp") center / cover no-repeat,
+      #120632;
+  }
 }
 
 .eis-nebel {

@@ -18,6 +18,7 @@ export function BlackIceLook() {
     <>
       <span data-thema="blackice" hidden />
       <div className="eis-himmel" aria-hidden="true">
+        <div className="eis-gletscher" />
         <div className="eis-nebel eis-nebel--eins" />
         <div className="eis-nebel eis-nebel--zwei" />
         <div className="eis-schnee" />

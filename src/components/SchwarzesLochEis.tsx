@@ -260,9 +260,12 @@ export function SchwarzesLochEis({ mondHoehe = 0.42 }: { mondHoehe?: number }) {
 
       ctx.globalCompositeOperation = "source-over";
       const grund = ctx.createRadialGradient(mx, my, R * 0.5, mx, my, Math.max(B, H) * 0.85);
-      grund.addColorStop(0, "#1c0b42");
-      grund.addColorStop(0.5, "#0f0429");
-      grund.addColorStop(1, "#07021a");
+      // Halb durchsichtig, damit der Gletscher dahinter durchscheint; das
+      // Loch selbst bleibt deckend.
+      grund.addColorStop(0, "rgba(12, 4, 36, 0.3)");
+      grund.addColorStop(0.5, "rgba(9, 3, 30, 0.42)");
+      grund.addColorStop(1, "rgba(5, 1, 18, 0.62)");
+      ctx.clearRect(0, 0, B, H);
       ctx.fillStyle = grund;
       ctx.fillRect(0, 0, B, H);
       if (nebel && nebel.width && nebel.height) {

@@ -180,6 +180,13 @@ Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
 - **Nebel und Schnee** hinter der Seite (`.eis-himmel`, nur `transform`
   animiert), Raureif statt Sternenstaub, Cosmos-Planeten aus (Funkeln
   bleibt).
+- **Gletscher-Eis als Grund** (Wunsch Niklas 15.12., „black lila ice
+  gletscher“): Textur von Bobbo (`assets/blackice/gletscher-quelle.webp`,
+  ausgeliefert `public/blackice/gletscher.webp`, Handy `gletscher-handy.webp`)
+  als unterste Ebene in `.eis-himmel` (`.eis-gletscher`), abgedunkelt. Damit
+  sie durchscheint, sind `--verlauf-himmel`, die Nacht-Flächen (58 %) und der
+  Teaser-Grund (Leinwand und `.eisBuehne`) halb durchsichtig. Die Leinwand
+  leert dafür jedes Bild (`clearRect`), sonst deckten die Schichten zu.
 - **Ohne CSS-Variablen** (Mails, Teilen-Bilder): `inEisFarben()` /
   `EIS_FARBEN` in `look.ts` tauschen jede Nachtfarbe gegen ihr Eis — für
   Mails an einer Stelle (`huelle()`). Wallet: `PASS_FARBEN` je Look; Google
