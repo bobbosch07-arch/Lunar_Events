@@ -228,7 +228,19 @@
    dem Plakat. Der Standard oben bleibt, wie er ist. */
 
 .eisBuehne {
+  display: flex;
+  flex-direction: column;
   background: #07021a;
+}
+
+/* Inhalt und Pflicht-Links im Fluss statt absolut: Auf kurzen Bildschirmen
+   (iPhone mit Safari-Leiste) lagen die Links sonst über dem Newsletter-Text
+   (Rückmeldung 15.12.). Die Seite wird dann eben länger. */
+.eisBuehne .rand {
+  position: relative;
+  bottom: auto;
+  margin-top: auto;
+  padding: 28px 16px max(14px, env(safe-area-inset-bottom));
 }
 
 /* Mehr Kontrast fürs Kleingedruckte als im Standard (Rückmeldung 15.12.) */
@@ -275,21 +287,18 @@
 }
 
 .eisInhalt {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 59%;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 18px;
-  padding: 0 16px;
+  padding: 59dvh 16px 0;
   text-align: center;
 }
 
 .eisSatz {
   margin: 0;
-  width: min(1100px, 96vw);
+  width: min(720px, 94vw);
 }
 
 .eisBand {
@@ -388,7 +397,7 @@
   }
 
   .eisInhalt {
-    top: 62%;
+    padding-top: 62dvh;
     gap: 16px;
   }
 
