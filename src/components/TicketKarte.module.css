@@ -152,6 +152,21 @@
   bottom: -22px;
   width: 64px;
   height: 64px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Black Ice: Raureif an den Rändern des Kopfes (public/blackice/
+   frost-rand.webp). Hinter Logo und Marke (z-index -1 im isolierten Kopf),
+   nie im Körper oder am QR-Code. */
+:global(:root:has([data-thema="blackice"])) .kopf::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 30px solid transparent;
+  border-image: url("/blackice/frost-rand.webp") 30% round;
+  opacity: 0.8;
   pointer-events: none;
 }
 

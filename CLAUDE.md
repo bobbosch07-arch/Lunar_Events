@@ -195,7 +195,10 @@ Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
   `gletscher-hochkant` (Hochformat), `scherbe-*` (schweben am Rand ab
   1280 px, `.eis-scherbe`), `funkeln-*` (statt der Cosmos-Sterne,
   `EIS_FUNKELN` in `Deko.tsx`), `schneeflocke-*` → `schnee-flocken.webp`
-  (Kachel für den fallenden Schnee). Unbenutzt bisher: `kristall-*`, `farn`.
+  (Kachel für den fallenden Schnee), `frost-rand` (Raureif: Ticketkopf als
+  schmaler Rand über `border-image`, Eventkarten-Poster als ganzes Bild),
+  auf der Ticketkarte `funkeln-1` und `kristall-1` statt Stern und Planet.
+  Unbenutzt bisher: `kristall-2`, `farn`. Nichts davon liegt über dem QR-Code.
 - **Ohne CSS-Variablen** (Mails, Teilen-Bilder): `inEisFarben()` /
   `EIS_FARBEN` in `look.ts` tauschen jede Nachtfarbe gegen ihr Eis — für
   Mails an einer Stelle (`huelle()`). Wallet: `PASS_FARBEN` je Look; Google

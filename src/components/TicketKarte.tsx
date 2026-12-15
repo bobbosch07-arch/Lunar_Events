@@ -1,5 +1,6 @@
 import QRCode from "qrcode";
 import { getTranslations } from "next-intl/server";
+import { istBlackIce } from "@/lib/look";
 import { Logo } from "./Logo";
 import { WalletKnoepfe } from "./WalletKnoepfe";
 import css from "./TicketKarte.module.css";
@@ -98,11 +99,12 @@ export async function TicketKarte({ ticket }: { ticket: TicketAnzeige }) {
       <div className={css.fuss}>
         {/* Cosmos (01.10.2026): ein Funkeln auf der Abrisskante, ein
             Ringplanet angeschnitten in der Ecke. Beide liegen nie über Text
-            oder dem QR-Code; die Kamera am Einlass soll nichts anderes sehen. */}
+            oder dem QR-Code; die Kamera am Einlass soll nichts anderes sehen.
+            Black Ice: Eis-Funkeln und ein Kristall statt Stern und Planet. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/cosmos/sparkle-yellow.svg" alt="" aria-hidden="true" className={css.funkeln} />
+        <img src={istBlackIce ? "/blackice/funkeln-1.webp" : "/cosmos/sparkle-yellow.svg"} alt="" aria-hidden="true" className={css.funkeln} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/cosmos/planet-ringed.svg" alt="" aria-hidden="true" className={css.planet} />
+        <img src={istBlackIce ? "/blackice/kristall-1.webp" : "/cosmos/planet-ringed.svg"} alt="" aria-hidden="true" className={css.planet} />
         <div
           className={css.code}
           // Das SVG stammt aus der QR-Bibliothek auf dem Server, nicht aus

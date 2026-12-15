@@ -38,6 +38,20 @@
   transform: scale(1.03);
 }
 
+/* Black Ice: Raureif am Rand des Posters, über dem Bild, unter Datum und
+   Marke (die liegen auf z-index 3). */
+:global(:root:has([data-thema="blackice"])) .bildfeld::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  /* Als Ganzes darübergelegt wie eine gefrorene Scheibe; die Mitte mit
+     Titel und Mond bleibt frei. */
+  background: url("/blackice/frost-rand.webp") center / 100% 100% no-repeat;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
 /* Das Datum als rosa Kasten, wie auf dem Poster */
 .datum {
   position: absolute;
