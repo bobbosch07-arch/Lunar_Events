@@ -8,6 +8,9 @@ import { Laufband } from "@/components/Laufband";
 import { Kosmos, Stern, akzent } from "@/components/Deko";
 import { holeFeaturedEvents, holeKommendeEvents } from "@/lib/events";
 import { verkaufsHinweis } from "@/lib/typen";
+import { EisSchrift } from "@/components/EisSchrift";
+import { EisMond } from "@/components/EisMond";
+import { istBlackIce } from "@/lib/look";
 import css from "./start.module.css";
 
 export default async function Startseite({
@@ -53,10 +56,13 @@ export default async function Startseite({
 
       <main id="inhalt">
         <section className={css.hero}>
-          <span className={css.geist} aria-hidden="true">
-            After dark
-          </span>
-          <span className={`sichel ${css.heroSichel}`} aria-hidden="true" />
+          {istBlackIce ? null : (
+            <span className={css.geist} aria-hidden="true">
+              After dark
+            </span>
+          )}
+          {/* Black Ice (src/lib/look.ts): der gefrorene Mond vom Plakat statt der Sichel */}
+          {istBlackIce ? <EisMond className={css.heroMond} /> : <span className={`sichel ${css.heroSichel}`} aria-hidden="true" />}
           <Stern className={`${css.stern} ${css.stern1}`} />
           <Stern className={`${css.stern} ${css.stern2}`} />
           <Stern className={`${css.stern} ${css.stern3}`} />
@@ -67,7 +73,19 @@ export default async function Startseite({
               {t("heroText")}
             </p>
             <div className={css.titelZeile}>
-              <h1 className={css.heroTitel}>{t.rich("heroTitel", { akzent })}</h1>
+              {istBlackIce ? (
+                <>
+                  {/* Wie auf dem Plakat: Kapitel, Eis-Schriftzug, rosa Band */}
+                  <h1 className="nur-sr">{`${t("eisKapitel")} ${t("eisTitel")}, ${t("eisBand")}`}</h1>
+                  <div className={css.eisKopf} aria-hidden="true">
+                    <p className={css.eisKapitel}>{t("eisKapitel")}</p>
+                    <EisSchrift text={t("eisTitel").toUpperCase()} />
+                    <p className={css.eisBand}>{t("eisBand")}</p>
+                  </div>
+                </>
+              ) : (
+                <h1 className={css.heroTitel}>{t.rich("heroTitel", { akzent })}</h1>
+              )}
               {sticker ? (
                 <span className={`sticker ${css.heroSticker}`}>
                   {sticker[0]}

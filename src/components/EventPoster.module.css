@@ -68,3 +68,11 @@
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
+
+.poster .eisMond {
+  position: absolute;
+  z-index: 0;
+  width: 62cqi;
+  right: -12cqi;
+  top: -8cqi;
+}

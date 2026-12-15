@@ -19,6 +19,9 @@
     "tickets": "Tickets"
   },
   "start": {
+    "eisKapitel": "Kapitel 2:",
+    "eisTitel": "Black Ice",
+    "eisBand": "the winter edition.",
     "heroTitel": "See you\nafter <akzent>dark.</akzent>",
     "heroText": "Ausgewählte Nächte in Darmstadt.",
     "heroCta": "Events entdecken",

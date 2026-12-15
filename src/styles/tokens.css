@@ -350,8 +350,9 @@
   /* Der Himmel ist kälter: oben rechts Eislicht statt Violett, oben links
      nur ein Hauch Rosa. */
   --verlauf-himmel:
-    radial-gradient(60% 50% at 6% 0%, rgba(255, 111, 207, 0.32) 0%, rgba(255, 111, 207, 0) 70%),
-    radial-gradient(95% 85% at 90% 8%, rgba(182, 156, 255, 0.6) 0%, #3b1d8f 38%, #1b0b44 72%, #0c0424 100%);
+    radial-gradient(45% 35% at 4% 0%, rgba(255, 111, 207, 0.22) 0%, rgba(255, 111, 207, 0) 70%),
+    radial-gradient(70% 45% at 50% 105%, rgba(207, 198, 255, 0.16) 0%, rgba(207, 198, 255, 0) 70%),
+    radial-gradient(90% 80% at 88% 4%, rgba(214, 226, 255, 0.55) 0%, rgba(160, 150, 255, 0.45) 18%, #34207a 42%, #170939 72%, #0c0424 100%);
   --verlauf-poster: linear-gradient(165deg, #b69cff 0%, #5b3fd1 38%, #1b0b44 74%, #0c0424 100%);
   /* Raureif statt Sternenstaub */
   --sternenstaub: url("/blackice/frost-tile.svg");

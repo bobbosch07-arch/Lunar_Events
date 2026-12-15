@@ -351,3 +351,53 @@
     gap: var(--space-8);
   }
 }
+
+/* ---------- Black Ice (src/lib/look.ts) ----------
+   Plakat-Motiv im Hero: „Kapitel 2:“ kursiv in Rosa, BLACK ICE aus Eis mit
+   Zapfen, rosa Band; rechts der gefrorene Mond statt der Sichel. */
+.eisKopf {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: min(760px, 100%);
+}
+
+.eisKapitel {
+  margin: 0;
+  font-family: var(--font-akzent), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  line-height: 1;
+  color: var(--rosa-400);
+}
+
+.eisBand {
+  margin: var(--space-6) 0 0;
+  padding: 0.1em 0.5em 0.18em;
+  font-family: var(--font-akzent), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.4rem, 3.4vw, 2.6rem);
+  line-height: 1.1;
+  background: var(--hl);
+  color: var(--auf-hl);
+  box-shadow: 5px 5px 0 var(--violett-500);
+  transform: rotate(-2deg);
+}
+
+.heroMond {
+  position: absolute;
+  z-index: -1;
+  width: 46vw;
+  right: -10vw;
+  bottom: 2vw;
+}
+
+@media (min-width: 860px) {
+  .heroMond {
+    width: min(34vw, 430px);
+    right: 5vw;
+    bottom: auto;
+    top: 130px;
+  }
+}
