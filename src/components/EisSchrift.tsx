@@ -17,10 +17,11 @@ import { useId } from "react";
  */
 
 // zapfen: Breite einer Kachel der feinen Zapfenreihe (Bild 2000 × 151),
-// kanteOben: so weit sitzt die Eiskante hinter dem Fuß der Buchstaben.
+// kanteOben 0: Die Eiskante oben im Bild liegt dann unter dem rosa-violetten
+// Schatten der Schrift, sonst schiene sie zwischen den Buchstaben als Balken durch.
 const ART = {
-  gross: { viewBox: "0 80 1200 250", y: 215, schrift: 162, zapfen: 1500, kanteOben: 15, verschub: [0, 50, 100], dehnen: 22, kante: [7, 10, 14, 19], weich: 18 },
-  klein: { viewBox: "0 30 1200 140", y: 112, schrift: 86, zapfen: 800, kanteOben: 9, verschub: [0, 28, 56], dehnen: 12, kante: [3, 4, 6, 8], weich: 10 },
+  gross: { viewBox: "0 80 1200 250", y: 215, schrift: 162, zapfen: 1500, kanteOben: 0, verschub: [0, 60], dehnen: 22, kante: [7, 10, 14, 19], weich: 18 },
+  klein: { viewBox: "0 30 1200 140", y: 112, schrift: 86, zapfen: 800, kanteOben: 0, verschub: [0, 32], dehnen: 12, kante: [3, 4, 6, 8], weich: 10 },
 } as const;
 const ZAPFEN_SEITE = 151 / 2000;
 
@@ -110,11 +111,16 @@ export function EisSchrift({
         </filter>
         {zapfen ? (
           <>
-            {/* Buchstaben seitlich verbreitert, bis jedes Wort ein Block ist:
-                Die Zapfen hängen dann je Wort durchgehend, nicht in Streifen
-                je Buchstabe, und die Lücke zwischen Wörtern bleibt frei. */}
-            <filter id={`${id}w`} x="-5%" y="-20%" width="110%" height="140%">
-              <feMorphology operator="dilate" radius={`${a.dehnen} 0`} />
+            {/* Buchstaben seitlich verbreitert, bis jedes Wort ein Block ist,
+                und danach um etwas mehr wieder zusammengezogen: Die Lücken
+                im Wort bleiben zu, aber außen enden die Zapfen knapp
+                innerhalb des ersten und letzten Buchstabens, statt
+                überzustehen (Rückmeldung 15.12.). */}
+            <filter id={`${id}w`} x="-5%" y="-40%" width="110%" height="200%">
+              {/* auch nach unten gedehnt: Löcher und Querbalken (A, C)
+                  ergäben sonst abgerissene Eisstückchen unter den Zapfen */}
+              <feMorphology operator="dilate" radius={`${a.dehnen} ${a.dehnen * 3}`} />
+              <feMorphology operator="erode" radius={`${Math.round(a.dehnen * 1.35)} 0`} />
             </filter>
             <mask id={`${id}m`} maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="500">
               <g filter={`url(#${id}w)`}>
