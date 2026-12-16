@@ -226,6 +226,23 @@ Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
     gefüllt, wächst beim Laden. Erst ab 70 % wie bisher (`LEISTE_AB`,
     bestätigt 16.12.), und sie nennt **keinen Preis der nächsten Phase** mehr
     („Danach Standard“, `fomoDanachEis`). Im Standard-Look bleibt alles alt.
+  - **`Gletscherspalte`** (Startseite, zwischen Hero und Eventkarten): eine
+    380vh hohe Spalte (Handy 330svh), darin eine klebende Bühne. Beim
+    Scrollen läuft ein Riss durch „INTO THE ICE.“, die Wände gehen
+    auseinander (gemeinsame Bruchkante `KANTE`, daraus `clip-path`, Riss und
+    Lichtkante), die Wandtextur zieht nach oben weg, Nebel steigt, unten
+    glimmt rosa Licht. Nacheinander ziehen Datum, Line-up, Dresscode und
+    Tickets an den Wänden vorbei; nur Karten mit echten Daten, Tickets bleibt
+    am Ende stehen (Knopf mit `data-eisbruch`). Bewegt wird nur `transform`
+    und `opacity`, einmal je Bild und nur, solange sie zu sehen ist.
+    **Drei Fassungen** (`data-modus`): `voll`; `einfach`, wenn beim Scrollen
+    mehr als 40 % der Bilder über 45 ms brauchen (ohne Nebel, Wände fallen
+    nicht, Layout bleibt); `statisch` bei „Bewegung reduzieren“,
+    Datensparmodus oder höchstens 2 GB Speicher (kurzer Abschnitt mit allen
+    Karten). Der Riss wird per `clip-path` aufgedeckt: `pathLength` mit
+    Strichlänge zeigte ihn in Chrome gestrichelt (gestreckte SVG-Fläche).
+    Zum Prüfen im Vorschaufenster: Die Seite hat `scroll-behavior: smooth`,
+    vor `scrollTo` auf `auto` stellen, sonst stimmen die Positionen nicht.
 
 ### „See you next year“ — die Seite hinter dem schwarzen Loch (seit 29.11.2026)
 

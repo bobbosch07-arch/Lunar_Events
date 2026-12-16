@@ -26,6 +26,19 @@
     "sek": "Sek",
     "aria": "Noch {tage} Tage, {std} Stunden und {min} Minuten"
   },
+  "spalte": {
+    "label": "Das Wichtigste zum nächsten Event",
+    "titel": "INTO THE ICE.",
+    "hinweis": "Scrollen",
+    "datum": "Datum",
+    "einlass": "Einlass {zeit}",
+    "lineup": "Line-up",
+    "dresscode": "Dresscode",
+    "tickets": "Tickets",
+    "ab": "ab {preis}",
+    "ausverkauft": "Ausverkauft",
+    "zumEvent": "Zum Event"
+  },
   "start": {
     "eisKapitel": "Kapitel 2:",
     "eisTitel": "Black Ice",

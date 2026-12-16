@@ -1,0 +1,367 @@
+/* Gletscherspalte (Black Ice, Scroll-Effekt). Die Spalte ist hoch, die
+   Bühne darin klebt oben und zeigt, wie weit gescrollt ist. Bewegt wird
+   nur transform und opacity, gesetzt von Gletscherspalte.tsx. */
+
+.spalte {
+  position: relative;
+  height: 380vh;
+  height: 380svh;
+}
+
+.buehne {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* Oben und unten weich auslaufen: keine harten Kanten im Hintergrund */
+.hintergrund {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+/* Die Tiefe zwischen den Wänden */
+.tiefe {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 48% 85% at 50% 55%,
+    var(--nacht-950) 0%,
+    color-mix(in srgb, var(--nacht-950) 75%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+/* Ganz unten glimmt die Party */
+.licht {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 6%;
+  height: 75%;
+  background:
+    radial-gradient(28% 30% at 50% 82%, color-mix(in srgb, var(--signal) 38%, transparent), transparent 70%),
+    radial-gradient(50% 55% at 50% 85%, color-mix(in srgb, var(--hl) 55%, transparent), transparent 72%);
+  opacity: 0;
+  will-change: opacity;
+}
+
+.nebel {
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  bottom: -35%;
+  height: 95%;
+  opacity: 0.2;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.nebelHinten {
+  background:
+    radial-gradient(30% 34% at 40% 62%, color-mix(in srgb, var(--eis-lavendel) 45%, transparent), transparent 70%),
+    radial-gradient(34% 38% at 62% 52%, color-mix(in srgb, var(--eis-weiss) 34%, transparent), transparent 70%);
+}
+
+.nebelVorn {
+  background:
+    radial-gradient(34% 26% at 25% 72%, color-mix(in srgb, var(--eis-weiss) 38%, transparent), transparent 70%),
+    radial-gradient(38% 28% at 75% 66%, color-mix(in srgb, var(--eis-lavendel) 40%, transparent), transparent 70%),
+    radial-gradient(30% 22% at 50% 80%, color-mix(in srgb, var(--hl) 22%, transparent), transparent 70%);
+}
+
+/* Die beiden Eiswände. Geschlossen greifen ihre gezackten Kanten in der
+   Mitte ineinander. */
+.wand {
+  position: absolute;
+  top: -6%;
+  bottom: -6%;
+  width: 58%; /* WAND in Gletscherspalte.tsx */
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* Die gezackte Form (clip-path) kommt aus KANTE in Gletscherspalte.tsx */
+.links {
+  left: 0;
+  transform-origin: 0% 50%;
+}
+
+.rechts {
+  right: 0;
+  transform-origin: 100% 50%;
+}
+
+.textur {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 170%;
+  background:
+    linear-gradient(color-mix(in srgb, var(--nacht-950) 42%, transparent), color-mix(in srgb, var(--nacht-950) 42%, transparent)),
+    url("/blackice/gletscher-hochkant.webp") center top / cover;
+  will-change: transform;
+}
+
+/* Rechts das zweite Gletscherbild, sonst wirkt es gespiegelt */
+.rechts .textur {
+  background:
+    linear-gradient(color-mix(in srgb, var(--nacht-950) 42%, transparent), color-mix(in srgb, var(--nacht-950) 42%, transparent)),
+    url("/blackice/gletscher.webp") 30% top / cover;
+}
+
+/* Licht an der Bruchkante: folgt der Zacke, erscheint beim Aufbrechen */
+.kante {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px var(--eis-lavendel));
+}
+
+.kante polyline {
+  fill: none;
+  stroke: var(--eis-weiss);
+  stroke-width: 3;
+  stroke-linejoin: bevel;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Nach außen dunkler */
+.wand::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.links::after {
+  background: linear-gradient(270deg, transparent 55%, color-mix(in srgb, var(--nacht-950) 55%, transparent) 100%);
+}
+
+.rechts::after {
+  background: linear-gradient(90deg, transparent 55%, color-mix(in srgb, var(--nacht-950) 55%, transparent) 100%);
+}
+
+.riss {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  clip-path: inset(0 0 100% 0);
+  filter: drop-shadow(0 0 6px var(--eis-lavendel));
+}
+
+.riss path {
+  fill: none;
+  stroke: var(--eis-weiss);
+  stroke-width: 2.5;
+  stroke-linejoin: bevel;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Titel auf dem geschlossenen Eis */
+.kopf {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding-inline: var(--space-6);
+  text-align: center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.titel {
+  margin: 0;
+  font-size: var(--fs-hero);
+}
+
+.hinweis {
+  font-size: var(--fs-caption);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--auf-grund-2);
+}
+
+/* Karten auf den Wänden */
+.karten {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.karte {
+  --bx: 0px;
+  --dreh: -1.5deg;
+  position: absolute;
+  top: 50%;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(34%, 420px);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--linie-stark);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--eis-lavendel) 20%, transparent) 0%,
+    color-mix(in srgb, var(--nacht-950) 72%, transparent) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--schatten-hoch);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: auto;
+  transform: translate3d(var(--bx), calc(-50% + var(--y, 60vh)), 0) rotate(var(--dreh)) scale(var(--s, 0.9));
+  will-change: transform, opacity;
+}
+
+.karte[data-seite="links"] {
+  left: 7%;
+}
+
+.karte[data-seite="rechts"] {
+  --dreh: 1.5deg;
+  right: 7%;
+}
+
+/* Raureif am Rand, wie am Countdown */
+.karte::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 18px solid transparent;
+  border-image: url("/blackice/frost-rand.webp") 30% round;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Wer mit der Tastatur hineinspringt, sieht die Karte sofort */
+.karte:focus-within {
+  --y: 0px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.label {
+  font-size: var(--fs-caption);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--auf-grund-2);
+}
+
+.wert {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-h2);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--auf-grund);
+  background-image: var(--eis-fuellung);
+  background-size: 100% 100%, 6em 6em;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: var(--eis-text);
+  filter: var(--eis-kante);
+}
+
+.zusatz {
+  font-size: var(--fs-body);
+  color: var(--auf-grund-2);
+}
+
+.knopf {
+  margin-top: var(--space-3);
+}
+
+/* Handy: Wände weiter offen, Karten in der Mitte */
+@media (max-width: 759px) {
+  .spalte {
+    height: 330vh;
+    height: 330svh;
+  }
+
+  .karte,
+  .karte[data-seite="links"],
+  .karte[data-seite="rechts"] {
+    --bx: -50%;
+    left: 50%;
+    right: auto;
+    width: min(86%, 400px);
+    padding: var(--space-5);
+  }
+}
+
+/* Einfach: ruckelte es, fallen Nebel und Unschärfe weg */
+.spalte[data-modus="einfach"] .nebel {
+  display: none;
+}
+
+.spalte[data-modus="einfach"] .karte {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--nacht-600) 92%, transparent) 0%,
+    color-mix(in srgb, var(--nacht-950) 94%, transparent) 100%
+  );
+}
+
+/* Statisch: „Bewegung reduzieren“ oder schwaches Gerät. Ein ruhiger
+   Abschnitt mit allen Karten, ohne langes Scrollen. */
+.spalte[data-modus="statisch"] {
+  height: auto;
+}
+
+.spalte[data-modus="statisch"] .buehne {
+  position: relative;
+  height: auto;
+  overflow: visible;
+  padding-block: var(--space-20);
+}
+
+.spalte[data-modus="statisch"] .hintergrund,
+.spalte[data-modus="statisch"] .hinweis {
+  display: none;
+}
+
+.spalte[data-modus="statisch"] .kopf {
+  position: static;
+  margin-bottom: var(--space-10);
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.spalte[data-modus="statisch"] .karten {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--breite-seite);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+.spalte[data-modus="statisch"] .karte {
+  position: static;
+  width: auto;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}

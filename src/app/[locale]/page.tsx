@@ -12,6 +12,8 @@ import { EisSchrift } from "@/components/EisSchrift";
 import { EisMond } from "@/components/EisMond";
 import { istBlackIce } from "@/lib/look";
 import { EisCountdown } from "@/components/EisCountdown";
+import { Gletscherspalte, type SpaltenKarte } from "@/components/Gletscherspalte";
+import { preisText } from "@/lib/format";
 import css from "./start.module.css";
 
 export default async function Startseite({
@@ -24,6 +26,7 @@ export default async function Startseite({
 
   const t = await getTranslations("start");
   const tl = await getTranslations("laufband");
+  const ts = await getTranslations("spalte");
   const f = await getFormatter();
   const [featured, kommend] = await Promise.all([
     holeFeaturedEvents(),
@@ -46,6 +49,40 @@ export default async function Startseite({
         : hinweis === "ausverkauft"
           ? [tl("stickerAusOben"), tl("stickerAusUnten")]
           : null;
+
+  // Black Ice: Die Gletscherspalte zeigt beim Runterscrollen das
+  // Wichtigste zum nächsten Event (16.12.2026). Nur, was es wirklich gibt.
+  const spaltenKarten: SpaltenKarte[] = [];
+  if (istBlackIce && naechstes) {
+    const beginn = new Date(naechstes.beginn);
+    const zeit = f.dateTime(new Date(naechstes.einlass ?? naechstes.beginn), {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    spaltenKarten.push({
+      art: "datum",
+      label: ts("datum"),
+      zeilen: [
+        f.dateTime(beginn, { weekday: "short", day: "2-digit", month: "2-digit" }),
+        `${ts("einlass", { zeit })} · ${naechstes.ort.name}`,
+      ],
+    });
+    if (naechstes.lineup.length > 0) {
+      spaltenKarten.push({ art: "lineup", label: ts("lineup"), zeilen: naechstes.lineup });
+    }
+    if (naechstes.dresscode) {
+      spaltenKarten.push({ art: "dresscode", label: ts("dresscode"), zeilen: [naechstes.dresscode] });
+    }
+    const zuHaben = !naechstes.ausverkauft && naechstes.ab_preis_cent !== null;
+    spaltenKarten.push({
+      art: "tickets",
+      label: ts("tickets"),
+      zeilen: [zuHaben ? ts("ab", { preis: preisText(naechstes.ab_preis_cent!, locale) }) : ts("ausverkauft")],
+      knopf: zuHaben
+        ? { href: ticketZiel, text: t("ticketsSichern") }
+        : { href: `/events/${naechstes.slug}`, text: ts("zumEvent") },
+    });
+  }
 
   return (
     <>
@@ -157,6 +194,15 @@ export default async function Startseite({
             </div>
           </div>
         </section>
+
+        {spaltenKarten.length > 0 ? (
+          <Gletscherspalte
+            label={ts("label")}
+            titel={ts("titel")}
+            hinweis={ts("hinweis")}
+            karten={spaltenKarten}
+          />
+        ) : null}
 
         {featured.length > 0 ? (
           <section className={`abschnitt ${css.featured}`}>
