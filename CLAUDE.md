@@ -244,7 +244,16 @@ Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
     Zum Prüfen im Vorschaufenster: Die Seite hat `scroll-behavior: smooth`,
     vor `scrollTo` auf `auto` stellen, sonst stimmen die Positionen nicht.
 
-### „See you next year“ — die Seite hinter dem schwarzen Loch (seit 29.11.2026)
+### „See you next year“ — die Seite hinter dem schwarzen Loch (29.11. bis 16.12.2026)
+
+**Seit 16.12.2026 aus** (`SCHWARZES_LOCH = false`, Wunsch Bobbo, damit Niklas
+die Black-Ice-Seite sieht): Die Seite ist wieder offen, BLACK ICE am 23.01.2027
+(`black-ice`) ist veröffentlicht und im Verkauf. Angelegt mit den Phasen von
+THE OPENING, je 1 € teurer: Early Bird 6,99 € (30), Phase 2 8,99 € + 0,50 (30),
+Classic 10,99 € + 0,99 (247), Last Chance 13 € nur Abendkasse (150), VIP auf
+Anfrage; Streichpreis 16 €, Fast Lane 5,99 €, Garderobe 3 € (nur Abendkasse),
+Dresscode „Black“, noch ohne Line-up und Beschreibung. Das Loch bleibt im Code
+für die nächste Pause.
 
 Nach THE OPENING zeigt **jede öffentliche Seite** nur noch `/see-you`: ein
 schwarzes Loch, das der Mond ist. Schalter `SCHWARZES_LOCH` in

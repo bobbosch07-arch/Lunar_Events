@@ -2,14 +2,15 @@
  * „See you next year“ (29.11.2026, nach THE OPENING): Die öffentliche Seite
  * verschwindet hinter einem schwarzen Loch — der Mond, der sich bis zum
  * 15.01.2027 füllt (`src/components/SchwarzesLoch.tsx`). Fest im Code
- * (entschieden 29.11.); zurück: `SCHWARZES_LOCH = false`.
+ * (entschieden 29.11.); zurück: `SCHWARZES_LOCH = false`. Seit 16.12.2026
+ * aus (Wunsch Bobbo): Die Seite ist offen, BLACK ICE am 23.01. im Verkauf.
  *
  * Was trotzdem erreichbar bleibt: alles, was Käufer, Team und Recht
  * brauchen — Tickets und Konto (wer schon gekauft hat), die Werkzeuge des
  * Personals, Promoter-Übersichten, die Bestätigungslinks des Newsletters und
  * Impressum/Datenschutz/AGB (Pflicht, auch auf einer Teaser-Seite).
  */
-export const SCHWARZES_LOCH = true;
+export const SCHWARZES_LOCH = false;
 
 /**
  * Wie das Loch aussieht (15.12.2026). `"standard"` ist der Lunar-Look, das
