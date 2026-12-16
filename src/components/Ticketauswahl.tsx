@@ -7,6 +7,7 @@ import { Knopf } from "./Knopf";
 import { Warteliste } from "./Warteliste";
 import { zaehle } from "./Zaehler";
 import { preisText } from "@/lib/format";
+import { istBlackIce } from "@/lib/look";
 import { gemerkteEinladung, gemerkterCode, merkeCode, normalisiereCode } from "@/lib/rabatt";
 import { promoAusAdresse } from "@/lib/promoter";
 import { pruefePresaleZugang } from "@/app/aktionen/bestellung";
@@ -263,7 +264,11 @@ export function Ticketauswahl(props: Props) {
                         {t("fomoVerkauft", { prozent: Math.round(stand.anteil * 100) })}
                       </span>
                       <span>
-                        {stand.naechste
+                        {/* Black Ice: die Eisleiste nennt keine künftigen
+                            Preise (Wunsch 16.12.2026) */}
+                        {stand.naechste && istBlackIce
+                          ? t("fomoDanachEis", { phase: stand.naechste.name })
+                          : stand.naechste
                           ? stand.naechste.preis_verborgen
                             ? t("fomoDanachVerborgen", { phase: stand.naechste.name })
                             : t("fomoDanach", {

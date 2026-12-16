@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { istBlackIce } from "@/lib/look";
+import { EisBruch } from "./EisBruch";
 
 /** Personal-Werkzeuge und Crew-App behalten ihren eigenen Look. */
 const PERSONAL = /^\/(?:en\/)?(?:backoffice|kasse|einlass|crew|garderobe|plan|partner|styleguide)(?:\/|$)/;
@@ -17,6 +18,7 @@ export function BlackIceLook() {
   return (
     <>
       <span data-thema="blackice" hidden />
+      <EisBruch />
       <div className="eis-himmel" aria-hidden="true">
         <div className="eis-gletscher" />
         <div className="eis-nebel eis-nebel--eins" />

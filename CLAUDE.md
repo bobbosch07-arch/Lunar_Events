@@ -207,6 +207,25 @@ Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
   übernimmt die Farbe nur bei neuen Event-Klassen.
 - **Teaser:** `LOCH_LOOK` in `pause.ts` wählt das Loch (`SchwarzesLochEis`,
   oben „Kapitel 2: BLACK ICE“, gelbe Insider-Box). Das alte Loch bleibt.
+- **Ideenliste Black Ice (16.12.2026, „alles nach und nach“).** Bobbo hat
+  für Black Ice **Countdown und Scroll-Effekt ausdrücklich erlaubt**, obwohl
+  das Briefing beides ausschließt („keine Countdown-Uhren“, „Dauerbewegung“);
+  beides mit einfacher Fassung für schwache Handys und „Bewegung
+  reduzieren“. Gebaut:
+  - **`EisCountdown`**: Eisblöcke mit Raureif, zählt bis zum echten Beginn
+    des Events (nie bis zu einem Verkaufsende), auf der Startseite fürs
+    nächste Event, auf der Eventseite fürs eigene. Ohne Event keiner, nach
+    Beginn weg. Nur mit `istBlackIce`.
+  - **`EisBruch`** (in `BlackIceLook`): Alles mit `data-eisbruch` bricht beim
+    Antippen 240 ms lang (Risse im Knopf, Scherben fliegen, Android vibriert,
+    iPhone kann das nicht), dann läuft der Klick normal weiter. Gesetzt an
+    „Tickets“ in der Kopfzeile (die klebt oben, ist also immer sichtbar),
+    „Tickets sichern“ und „Tickets kaufen“. Bei „Bewegung reduzieren“ und
+    Klicks mit Zusatztaste nichts.
+  - **Eisleiste**: die Verkaufsleiste der Ticketauswahl, mit Eistextur
+    gefüllt, wächst beim Laden. Erst ab 70 % wie bisher (`LEISTE_AB`,
+    bestätigt 16.12.), und sie nennt **keinen Preis der nächsten Phase** mehr
+    („Danach Standard“, `fomoDanachEis`). Im Standard-Look bleibt alles alt.
 
 ### „See you next year“ — die Seite hinter dem schwarzen Loch (seit 29.11.2026)
 

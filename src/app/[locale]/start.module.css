@@ -139,6 +139,11 @@
   max-width: 40ch;
 }
 
+/* Black Ice: Eis-Countdown (EisCountdown) */
+.countdown {
+  margin: var(--space-1) 0;
+}
+
 .heroKnoepfe {
   display: flex;
   flex-wrap: wrap;

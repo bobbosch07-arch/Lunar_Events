@@ -131,6 +131,11 @@
   color: var(--akzent);
 }
 
+/* Black Ice: Eis-Countdown (EisCountdown) */
+.countdown {
+  margin: var(--space-1) 0;
+}
+
 .preis {
   display: flex;
   align-items: baseline;

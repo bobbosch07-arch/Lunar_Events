@@ -11,6 +11,7 @@ import { verkaufsHinweis } from "@/lib/typen";
 import { EisSchrift } from "@/components/EisSchrift";
 import { EisMond } from "@/components/EisMond";
 import { istBlackIce } from "@/lib/look";
+import { EisCountdown } from "@/components/EisCountdown";
 import css from "./start.module.css";
 
 export default async function Startseite({
@@ -107,9 +108,13 @@ export default async function Startseite({
                 })}
               </p>
             ) : null}
+            {/* Black Ice: Countdown bis zum nächsten Event (16.12.2026) */}
+            {istBlackIce && naechstes ? (
+              <EisCountdown ziel={naechstes.beginn} className={css.countdown} />
+            ) : null}
             <div className={css.heroKnoepfe}>
               {naechstes ? (
-                <Knopf href={ticketZiel} groesse="gross" data-messen="start_tickets_sichern">
+                <Knopf href={ticketZiel} groesse="gross" data-messen="start_tickets_sichern" data-eisbruch>
                   <Stern className={css.knopfStern} />
                   {t("ticketsSichern")}
                 </Knopf>

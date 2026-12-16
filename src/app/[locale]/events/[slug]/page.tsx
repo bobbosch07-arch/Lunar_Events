@@ -27,6 +27,8 @@ import { Streichpreis } from "@/components/Streichpreis";
 import { EventPoster } from "@/components/EventPoster";
 import { Laufband } from "@/components/Laufband";
 import { Eckzeichen, Kosmos, Stern, akzent } from "@/components/Deko";
+import { EisCountdown } from "@/components/EisCountdown";
+import { istBlackIce } from "@/lib/look";
 import css from "./event.module.css";
 
 type Props = {
@@ -186,6 +188,11 @@ export default async function EventSeite({ params, searchParams }: Props) {
                 </li>
               </ul>
 
+              {/* Black Ice: Countdown bis zum Beginn (16.12.2026) */}
+              {istBlackIce && !vergangen ? (
+                <EisCountdown ziel={event.beginn} className={css.countdown} />
+              ) : null}
+
               {guenstigste !== null && !vergangen ? (
                 <p className={css.preis}>
                   <span className={css.preisAb}>ab</span> {preisText(guenstigste, locale)}
@@ -200,7 +207,7 @@ export default async function EventSeite({ params, searchParams }: Props) {
 
               {!vergangen ? (
                 <div className={css.heroKnopf}>
-                  <Knopf href={ticketsZiel} groesse="gross" data-messen="event_tickets_kaufen">
+                  <Knopf href={ticketsZiel} groesse="gross" data-messen="event_tickets_kaufen" data-eisbruch>
                     <Stern className={css.knopfStern} />
                     {t("ticketsKaufen")}
                   </Knopf>
