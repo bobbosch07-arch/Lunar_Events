@@ -172,6 +172,15 @@ Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
   schreibt unter `:root:has([data-thema="blackice"])` nur die Nachtfarben,
   Verläufe und Textstufen um; Gelb (alles Anklickbare) und Rosa bleiben, wie
   auf dem Plakat. Alle `[data-grund]`-Flächen folgen von selbst.
+- **Farben seit 17.12.: Lila, Türkis, Dunkelblau** (Wunsch Bobbo, „bissl
+  blauer“). Die Nacht ist Dunkelblau mit lila Unterton (`--nacht-950`
+  `#03061a` bis `--nacht-600` `#1c2660`), Türkis kommt als Eislicht dazu
+  (`--eis-tuerkis` `#5fe0e6`: Himmel, Schrift-Füllung nach unten, Schein um
+  Mond und Blöcke), Lila bleibt in Lavendel, Kante und Poster. Dieselben
+  Werte stehen als Literale in `EIS_FARBEN` (look.ts, für Mails und
+  Teilen-Bilder), `PASS_FARBEN` (Wallet), `globals.css` (`.eis-gletscher`,
+  Nebel, Sichel, Scherben), `EisSchrift` und `EisMond`. Wer eine Stufe
+  ändert, zieht sie dort mit.
 - **Eis-Schrift:** h1, h2, `.display`, `.hero-titel` bekommen Verlauf in der
   Schrift und rosa-violette Kante als `drop-shadow` (text-shadow würde über
   die ausgeschnittene Füllung gemalt). Auf Gelb/Rosa aus (`--eis-*`).
@@ -184,8 +193,13 @@ Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
   bleibt).
 - **Gletscher-Eis als Grund** (Wunsch Niklas 15.12., „black lila ice
   gletscher“): Textur von Bobbo (`assets/blackice/gletscher-quelle.webp`,
-  ausgeliefert `public/blackice/gletscher.webp`, Handy `gletscher-handy.webp`)
-  als unterste Ebene in `.eis-himmel` (`.eis-gletscher`), abgedunkelt. Damit
+  ausgeliefert `public/blackice/gletscher.webp`, Hochformat
+  `gletscher-hochkant.webp`) als unterste Ebene in `.eis-himmel`
+  (`.eis-gletscher`), abgedunkelt. **Seit 17.12. umgefärbt** mit
+  `python scripts/gletscher_farbe.py` (Pillow, numpy): Die Quelle ist ganz
+  violett, gefärbt wird nach Helligkeit wie Licht im Eis (Lichter türkis,
+  Mitten blau, Schatten lila), dazu weiche Flecken. Fest eingebacken statt
+  `hue-rotate`, das das Handy bei jedem Bild rechnen müsste. Damit
   sie durchscheint, sind `--verlauf-himmel`, die Nacht-Flächen (58 %) und der
   Teaser-Grund (Leinwand und `.eisBuehne`) halb durchsichtig. Die Leinwand
   leert dafür jedes Bild (`clearRect`), sonst deckten die Schichten zu.
@@ -226,18 +240,19 @@ Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
     gefüllt, wächst beim Laden. Erst ab 70 % wie bisher (`LEISTE_AB`,
     bestätigt 16.12.), und sie nennt **keinen Preis der nächsten Phase** mehr
     („Danach Standard“, `fomoDanachEis`). Im Standard-Look bleibt alles alt.
-  - **`Gletscherspalte`** (Startseite, zwischen Hero und Eventkarten,
-    Umbau 16.12.): Oben eine Eisdecke mit „INTO THE ICE.“. Beim Scrollen
-    laufen feine Risse vom Einschlag in der Mitte aus (Strahlen, Ringe,
-    Haarrisse aus `eisRisse()` in `src/lib/eisrisse.ts`, dieselben wie im
-    `EisBruch`), dann zerspringt die Decke in Scherben (Kopien der Decke mit
-    `clip-path`, fliegen in 3D). Dahinter geht die Spalte auf, und im Eis
-    ziehen nacheinander vorbei: Eventposter (`sichtbaresBild` oder
-    `EventPoster`), Datum, die DJs, Fotos und Clips, Dresscode, am Ende
-    Tickets (Knopf mit `data-eisbruch`, bleibt stehen). Nur Karten mit
-    echten Daten. Die Länge richtet sich nach der Zahl der Stücke
-    (`--strecke`), damit nichts abgeschnitten wird; unten läuft sie weich in
-    die Eventkarten aus.
+  - **`Gletscherspalte`** („INTO THE ICE.“, Startseite, zwischen Hero und
+    Eventkarten). **Seit 17.12. einfach** (Wunsch Bobbo: „auf dem Handy
+    brutal laggy“, „nur eine simple Scroll-Animation, wo die Eisblöcke
+    reinfaden, ohne dass etwas splittert“): ein normaler Abschnitt mit Titel
+    und einem Raster aus Eisblöcken, jeder blendet beim Scrollen einmal ein
+    (Deckkraft und 32 px von unten, leicht versetzt). Kein Kleben, keine
+    Risse, keine Scherben, keine Unschärfe dahinter. Die Fassung mit
+    zerspringender Eisdecke steht in Commit d113863. Blöcke in dieser Folge:
+    Eventposter (`sichtbaresBild` oder `EventPoster`), Datum, die DJs mit
+    Fotos und Clips dazwischen, Dresscode, am Ende Tickets (Knopf mit
+    `data-eisbruch`). Nur Karten mit echten Daten. Raster: vier Spalten am
+    Rechner, drei ab 600 px, zwei am Handy; Textkarten nehmen zwei Spalten,
+    Tickets die ganze Zeile.
     - **DJs** kommen aus `events.lineup`. **„?“ ist ein Platzhalter**
       (`istDjPlatzhalter` in `typen.ts`): Rahmen „DJ 1“, großes Fragezeichen,
       „Name folgt“; auf der Eventseite „???“ (vorgelesen „Name folgt“).
@@ -248,27 +263,27 @@ Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
       <datei…> [--dj n]` (verkleinert, Clips stumm, höchstens 15 s, mit
       Standbild, Metadaten entfernt), dazu `liste` und `weg <name>`.
       `dj-<n>.*` gehört in den Rahmen von DJ n. Höchstens sechs Rahmen; bei
-      mehr Medien wechseln sie im Rahmen alle 4,2 s. Clips laufen nur, solange
-      ihr Rahmen zu sehen ist. Nur Bilder, mit denen die Gäste darauf
-      einverstanden sind. Lokal ohne Speicher: `public/spalte-test/`
-      (ignoriert, nur in der Entwicklung).
-    - **Vorab mitgemalt:** Stücke, die bald kommen, stehen schon mit
-      Deckkraft 0,01 da (`inert`). Sonst malte der Browser jedes erst beim
-      ersten Auftauchen, und genau im Bruch hing die Seite eine halbe Sekunde.
-      Gemessen mit Chrome ohne Fenster über das DevTools-Protokoll (echte
-      Grafikkarte, Handy mit vierfach gedrosselter CPU): danach kein Bild über
-      85 ms, im Bruch durchgehend 60 Bilder pro Sekunde. Bildzeiten aus dem
-      verborgenen Vorschaufenster taugen dafür nicht (Hintergrundseite).
-    - **Drei Fassungen** (`data-modus`): `voll`; `einfach`, wenn beim
-      Scrollen mehr als 40 % der Bilder über 45 ms brauchen (Decke blendet aus
-      statt zu zerspringen, ohne Nebel); `statisch` bei „Bewegung
-      reduzieren“, Datensparmodus oder höchstens 2 GB Speicher (Decke als
-      Bild, darunter alle Stücke als Raster, Textkarten über die volle
-      Breite). Bewegt wird nur `transform` und `opacity`, einmal je Bild und
-      nur, solange die Spalte zu sehen ist.
-    - Zum Prüfen im Vorschaufenster: Die Seite hat `scroll-behavior:
-      smooth`, vor `scrollTo` auf `auto` stellen, sonst stimmen die
-      Positionen nicht.
+      mehr Medien wechseln sie im Rahmen alle 4,2 s. Nur Bilder, mit denen
+      die Gäste darauf einverstanden sind. Lokal ohne Speicher:
+      `public/spalte-test/` (ignoriert, nur in der Entwicklung).
+    - **Gemessen** (Chrome ohne Fenster über das DevTools-Protokoll, echte
+      Grafikkarte, Handy 390 px mit vierfach gedrosselter CPU): ohne Medien,
+      wie live am 17.12., durchgehend 60 Bilder pro Sekunde ohne ein langes
+      Bild. Drei Dinge waren dafür nötig: **Blöcke warten mit Deckkraft
+      0,01** statt 0, sonst malt der Browser jeden erst beim Einblenden
+      (mit Fotos ruckelte genau das). **Ein Clip ist bis zu seinem ersten
+      Bild ganz aus dem Aufbau** (`display: none`, davor das Standbild als
+      normales Bild): Schon ein unsichtbares Video-Element über einem Bild
+      kostete lange Bilder. **Es läuft höchstens ein Clip**, der am meisten zu
+      sehen ist, erst nach dem Einblenden und erst, wenn das Scrollen 280 ms
+      ruht; zwei Clips gleichzeitig halbierten die Bildrate. Das Anhalten
+      eines Clips kostete in diesem Chrome unter Windows noch ein langes
+      Bild; mit echten Clips am Handy nachprüfen.
+    - Bei „Bewegung reduzieren“ steht alles still da, im Datensparmodus
+      laufen keine Clips. Ohne Skript ist alles sichtbar (`data-bereit`).
+    - Bildzeiten aus dem verborgenen Vorschaufenster taugen nicht
+      (Hintergrundseite). Die Seite hat `scroll-behavior: smooth`, vor
+      `scrollTo` auf `auto` stellen, sonst stimmen die Positionen nicht.
 
 ### „See you next year“ — die Seite hinter dem schwarzen Loch (29.11. bis 16.12.2026)
 

@@ -32,15 +32,15 @@ export type PassDaten = {
  * Violett-Nacht (30.09.2026): Nacht als Grund, Lila-Weiß als Schrift,
  * Beschriftungen in Mondgelb — dieselben Werte wie in tokens.css.
  */
-// Black Ice (src/lib/look.ts): Nacht #120632 statt #220a4f, Schrift und
+// Black Ice (src/lib/look.ts): Nacht #0a1135 statt #220a4f, Schrift und
 // Beschriftung bleiben. Google übernimmt die Farbe nur beim ersten Anlegen
 // der Event-Klasse (siehe CLAUDE.md) — ein neues Event bekommt sie.
 export const PASS_FARBEN = istBlackIce
   ? ({
-      hintergrundRgb: "rgb(18, 6, 50)",
+      hintergrundRgb: "rgb(10, 17, 53)",
       schriftRgb: "rgb(247, 240, 255)",
       nebenschriftRgb: "rgb(255, 225, 74)",
-      hintergrundHex: "#120632",
+      hintergrundHex: "#0A1135",
     } as const)
   : ({
       hintergrundRgb: "rgb(34, 10, 79)",

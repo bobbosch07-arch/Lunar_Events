@@ -56,8 +56,8 @@ export default async function Startseite({
           ? [tl("stickerAusOben"), tl("stickerAusUnten")]
           : null;
 
-  // Black Ice: Die Gletscherspalte zeigt beim Runterscrollen das
-  // Wichtigste zum nächsten Event (16.12.2026). Nur, was es wirklich gibt.
+  // Black Ice: „INTO THE ICE.“ zeigt das Wichtigste zum nächsten Event als
+  // Eisblöcke, die beim Scrollen einblenden. Nur, was es wirklich gibt.
   // Im Eis: Plakat, DJs (ohne Namen mit „?“) und Fotos und Clips der Partys.
   const spaltenKarten: SpaltenKarte[] = [];
   const spaltenDjs: SpaltenDj[] = [];
@@ -81,7 +81,7 @@ export default async function Startseite({
         src={bildUrl(bild.pfad)}
         alt=""
         fill
-        sizes="(max-width: 759px) 56vw, 22vw"
+        sizes="(max-width: 599px) 50vw, (max-width: 899px) 33vw, 280px"
         style={{ objectFit: "cover", objectPosition: bild.fokus ?? "center" }}
       />
     ) : (
@@ -236,7 +236,6 @@ export default async function Startseite({
           <Gletscherspalte
             label={ts("label")}
             titel={ts("titel")}
-            hinweis={ts("hinweis")}
             karten={spaltenKarten}
             djs={spaltenDjs}
             medien={spaltenMedien.allgemein}

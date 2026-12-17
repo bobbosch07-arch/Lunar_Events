@@ -34,8 +34,8 @@ export function EisMond({ className }: { className?: string }) {
         </radialGradient>
         <radialGradient id="eisMondSchein" r="0.5">
           <stop offset="0.55" stopColor="#ffe14a" stopOpacity="0.35" />
-          <stop offset="0.75" stopColor="#b69cff" stopOpacity="0.18" />
-          <stop offset="1" stopColor="#b69cff" stopOpacity="0" />
+          <stop offset="0.75" stopColor="#5fe0e6" stopOpacity="0.16" />
+          <stop offset="1" stopColor="#5fe0e6" stopOpacity="0" />
         </radialGradient>
       </defs>
       <circle r="150" fill="url(#eisMondSchein)" />

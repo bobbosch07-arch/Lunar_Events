@@ -9,7 +9,8 @@
  * zusammen.
  *
  * Reine Rechnung ohne DOM. Gleicher `seed` ergibt dieselben Risse.
- * Benutzt von der Gletscherspalte (Eisdecke) und von EisBruch (Knöpfe).
+ * Benutzt von EisBruch (Knöpfe). Die Gletscherspalte brauchte sie bis
+ * 17.12.2026 für ihre Eisdecke.
  */
 
 export type Punkt = readonly [number, number];

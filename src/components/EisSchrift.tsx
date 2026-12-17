@@ -66,14 +66,14 @@ export function EisSchrift({
         <pattern id={`${id}e`} patternUnits="userSpaceOnUse" width="420" height="420">
           <image href="/blackice/eis-textur.webp" width="420" height="420" />
         </pattern>
-        {/* Nach unten etwas kälter, damit die helle Textur Tiefe bekommt */}
+        {/* Nach unten türkis, damit die helle Textur Tiefe bekommt */}
         <linearGradient id={`${id}t`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset=".35" stopColor="#b69cff" stopOpacity="0" />
-          <stop offset="1" stopColor="#8f73f0" stopOpacity=".45" />
+          <stop offset=".35" stopColor="#b4a2ff" stopOpacity="0" />
+          <stop offset="1" stopColor="#5fe0e6" stopOpacity=".4" />
         </linearGradient>
         <filter id={`${id}f`} x="-6%" y="-30%" width="114%" height="190%" colorInterpolationFilters="sRGB">
           <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves={3} seed={11} result="w" />
-          <feColorMatrix in="w" type="matrix" values="0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .85  0 0 0 2.2 -1.05" result="s" />
+          <feColorMatrix in="w" type="matrix" values="0 0 0 0 .5  0 0 0 0 .66  0 0 0 0 .92  0 0 0 2.2 -1.05" result="s" />
           <feComposite in="s" in2="SourceAlpha" operator="in" result="sIn" />
           <feTurbulence type="fractalNoise" baseFrequency="0.25" numOctaves={2} seed={4} result="k" />
           <feColorMatrix in="k" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 3 -1.75" result="r" />
@@ -86,11 +86,11 @@ export function EisSchrift({
           <feFlood floodColor="#ff6fcf" />
           <feComposite in2="SourceAlpha" operator="in" />
           <feOffset dx={-a.kante[0]} dy={a.kante[1]} result="rosa" />
-          <feFlood floodColor="#4c1d95" />
+          <feFlood floodColor="#3a2ea0" />
           <feComposite in2="SourceAlpha" operator="in" />
           <feOffset dx={-a.kante[2]} dy={a.kante[3]} result="violett" />
           <feGaussianBlur in="SourceAlpha" stdDeviation={a.weich} result="b" />
-          <feFlood floodColor="#07021a" floodOpacity=".7" />
+          <feFlood floodColor="#03061a" floodOpacity=".7" />
           <feComposite in2="b" operator="in" result="glanz" />
           <feMerge>
             <feMergeNode in="glanz" />

@@ -23,20 +23,20 @@ export const istBlackIce = (GAESTE_LOOK as string) === "blackice";
  * in tokens.css — ändert sich dort eine Stufe, muss sie hier mit.
  */
 export const EIS_FARBEN: Record<string, string> = {
-  "#14062e": "#07021a", // nacht-950
-  "#1a0840": "#0c0424", // nacht-900
-  "#220a4f": "#120632", // nacht-800
-  "#2d1260": "#1b0b44", // nacht-700
-  "#2d1266": "#1b0b44",
-  "#3a1a73": "#271459", // nacht-600
-  "#2e0e6b": "#1b0b44",
-  "#3a128a": "#271459",
-  "#5a3d9e": "#5a4bb0",
-  "#5b21c9": "#5b3fd1", // violett-500
-  "#8a4dff": "#b69cff", // violett-400 → Eislicht
-  "#c4b9d5": "#cdc6ec", // Text 2
-  "#9788b0": "#9d94c4", // Text 3
-  "#2a0b5e": "#1a0b3b", // tinte
+  "#14062e": "#03061a", // nacht-950
+  "#1a0840": "#060b26", // nacht-900
+  "#220a4f": "#0a1135", // nacht-800
+  "#2d1260": "#121a49", // nacht-700
+  "#2d1266": "#121a49",
+  "#3a1a73": "#1c2660", // nacht-600
+  "#2e0e6b": "#121a49",
+  "#3a128a": "#1c2660",
+  "#5a3d9e": "#4a55b8",
+  "#5b21c9": "#4b52d8", // violett-500
+  "#8a4dff": "#b4a2ff", // violett-400 → Eislicht (Lavendel)
+  "#c4b9d5": "#c8d1f0", // Text 2
+  "#9788b0": "#949ec8", // Text 3
+  "#2a0b5e": "#0b1238", // tinte
 };
 
 /** Ersetzt in einem Text (HTML, SVG, JSON) jede Nachtfarbe durch ihr Eis. */

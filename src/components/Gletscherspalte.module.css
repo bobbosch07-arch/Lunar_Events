@@ -1,203 +1,99 @@
-/* Gletscherspalte (Black Ice, Scroll-Effekt). Die Spalte ist hoch, die
-   Bühne darin klebt oben und zeigt, wie weit gescrollt ist. Bewegt wird
-   nur transform und opacity (Risse: Strichlänge), gesetzt von
-   Gletscherspalte.tsx. Die Länge (--strecke) hängt an der Zahl der
-   Stücke im Eis. */
+/* INTO THE ICE. (Black Ice, Startseite): Eisblöcke blenden beim Scrollen
+   ein. Bewegt werden nur opacity und transform, einmal je Block. Keine
+   Unschärfe hinter den Karten (backdrop-filter musste das Handy bei jedem
+   Scrollbild neu rechnen), keine Daueranimation. */
 
 .spalte {
   position: relative;
-  height: calc((var(--strecke, 5) + 1) * 100vh);
-  height: calc((var(--strecke, 5) + 1) * 100svh);
+  padding: var(--space-20) var(--space-6) var(--space-24);
 }
 
-.buehne {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-  overflow: clip;
+.kopf {
+  max-width: 1100px;
+  margin: 0 auto var(--space-12);
+  text-align: center;
 }
 
-/* ---------- Die Spalte hinter der Decke ---------- */
-
-/* Oben und unten weich auslaufen: keine harten Kanten (unten länger, dort
-   geht es in die Eventliste über) */
-.hintergrund {
-  position: absolute;
-  inset: 0;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 72%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 72%, transparent 100%);
+.titel {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display);
+  line-height: 0.95;
+  text-transform: uppercase;
 }
 
-.tiefe {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 48% 85% at 50% 55%,
-    var(--nacht-950) 0%,
-    color-mix(in srgb, var(--nacht-950) 75%, transparent) 55%,
-    transparent 100%
-  );
+/* Raster: Am Rechner vier Spalten, Textkarten nehmen zwei. dense füllt
+   Lücken, die eine breite Karte hinterlässt. */
+.raster {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  align-items: center;
+  gap: var(--space-6);
+  max-width: 1100px;
+  margin-inline: auto;
 }
 
-/* Ganz unten glimmt die Party. Größer als die Bühne und nach außen ganz
-   durchsichtig, damit nirgends eine Kante zu sehen ist. */
-.licht {
-  position: absolute;
-  left: -20%;
-  right: -20%;
-  top: 10%;
-  bottom: -40%;
-  background:
-    radial-gradient(closest-side at 50% 62%, color-mix(in srgb, var(--signal) 32%, transparent), transparent 45%),
-    radial-gradient(closest-side at 50% 66%, color-mix(in srgb, var(--hl) 50%, transparent), transparent 100%);
-  opacity: 0;
-  will-change: opacity;
+@media (max-width: 899px) {
+  .raster {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
 }
 
-.nebel {
-  position: absolute;
-  left: -25%;
-  right: -25%;
-  bottom: -35%;
-  height: 95%;
-  opacity: 0.2;
-  pointer-events: none;
-  will-change: transform, opacity;
+@media (max-width: 599px) {
+  .spalte {
+    padding: var(--space-16) var(--space-4) var(--space-20);
+  }
+
+  .kopf {
+    margin-bottom: var(--space-8);
+  }
+
+  .raster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
 }
 
-.nebelHinten {
-  background:
-    radial-gradient(30% 34% at 40% 62%, color-mix(in srgb, var(--eis-lavendel) 45%, transparent), transparent 70%),
-    radial-gradient(34% 38% at 62% 52%, color-mix(in srgb, var(--eis-weiss) 34%, transparent), transparent 70%);
+.block {
+  position: relative;
 }
 
-.nebelVorn {
-  background:
-    radial-gradient(34% 26% at 25% 72%, color-mix(in srgb, var(--eis-weiss) 38%, transparent), transparent 70%),
-    radial-gradient(38% 28% at 75% 66%, color-mix(in srgb, var(--eis-lavendel) 40%, transparent), transparent 70%),
-    radial-gradient(30% 22% at 50% 80%, color-mix(in srgb, var(--hl) 22%, transparent), transparent 70%);
+/* Einblenden. Versteckt wird erst, wenn das Skript läuft (data-bereit):
+   Ohne Skript steht alles einfach da. Deckkraft 0,01 statt 0, damit der
+   Browser die Blöcke schon vorher malt: Sonst malte er jeden erst beim
+   Einblenden, und mit Fotos ruckelte genau das (gemessen 17.12.2026). */
+.spalte[data-bereit] [data-block] {
+  transition:
+    opacity 700ms var(--ease-aus),
+    transform 850ms var(--ease-aus);
 }
 
-/* Die beiden Eiswände, offen; ihre Form (clip-path) kommt aus KANTE */
-.wand {
-  position: absolute;
-  top: -6%;
-  bottom: -6%;
-  width: 58%; /* WAND in Gletscherspalte.tsx */
-  overflow: hidden;
-  will-change: transform, opacity;
+.spalte[data-bereit] [data-block]:not([data-sichtbar]):not(:focus-within) {
+  opacity: 0.01;
+  transform: translate3d(0, 32px, 0);
 }
 
-.links {
-  left: 0;
-  transform-origin: 0% 50%;
+@media (prefers-reduced-motion: reduce) {
+  .spalte [data-block] {
+    transition: none;
+  }
 }
 
-.rechts {
-  right: 0;
-  transform-origin: 100% 50%;
-}
+/* ---------- Eisblock mit Bild ---------- */
 
-.textur {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 170%;
-  background:
-    linear-gradient(color-mix(in srgb, var(--nacht-950) 42%, transparent), color-mix(in srgb, var(--nacht-950) 42%, transparent)),
-    url("/blackice/gletscher-hochkant.webp") center top / cover;
-  will-change: transform;
-}
-
-/* Rechts das zweite Gletscherbild, sonst wirkt es gespiegelt */
-.rechts .textur {
-  background:
-    linear-gradient(color-mix(in srgb, var(--nacht-950) 42%, transparent), color-mix(in srgb, var(--nacht-950) 42%, transparent)),
-    url("/blackice/gletscher.webp") 30% top / cover;
-}
-
-/* Licht an der Bruchkante */
-.kante {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 0 5px var(--eis-lavendel));
-}
-
-.kante polyline {
-  fill: none;
-  stroke: var(--eis-weiss);
-  stroke-width: 3;
-  stroke-linejoin: bevel;
-  vector-effect: non-scaling-stroke;
-}
-
-/* Nach außen dunkler */
-.wand::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.links::after {
-  background: linear-gradient(270deg, transparent 55%, color-mix(in srgb, var(--nacht-950) 55%, transparent) 100%);
-}
-
-.rechts::after {
-  background: linear-gradient(90deg, transparent 55%, color-mix(in srgb, var(--nacht-950) 55%, transparent) 100%);
-}
-
-/* ---------- Was im Eis steckt ---------- */
-
-.bahn {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.stueck {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(-50%, 100vh, 0);
-  will-change: transform, opacity;
-}
-
-/* Rahmen stecken in den Wänden, Karten schweben in der Spalte */
-.stueck[data-seite="links"] {
-  left: 19%;
-}
-
-.stueck[data-seite="rechts"] {
-  left: 81%;
-}
-
-/* Ein eingefrorener Rahmen: Bild oder Clip hinter Eis */
 .rahmen {
   position: relative;
-  width: clamp(200px, 22vw, 340px);
   aspect-ratio: 4 / 5;
   overflow: hidden;
   isolation: isolate;
   border-radius: var(--radius-lg);
   background: var(--nacht-900);
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--eis-weiss) 38%, transparent),
-    0 0 46px -8px color-mix(in srgb, var(--eis-lavendel) 45%, transparent),
-    0 34px 60px -24px color-mix(in srgb, var(--nacht-950) 90%, transparent);
-}
-
-.rahmen[data-format="video"] {
-  width: clamp(160px, 16vw, 260px);
-  aspect-ratio: 9 / 16;
+    0 0 0 1px color-mix(in srgb, var(--eis-weiss) 34%, transparent),
+    0 0 36px -10px color-mix(in srgb, var(--eis-tuerkis, var(--eis-lavendel)) 45%, transparent),
+    0 24px 44px -20px color-mix(in srgb, var(--nacht-950) 90%, transparent);
 }
 
 .inhalt {
@@ -219,21 +115,41 @@
   opacity: 1;
 }
 
-/* Kalter Schleier, Raureif am Rand, Licht von innen */
+.standbild,
+.clip {
+  object-fit: cover;
+}
+
+/* Der Clip ist bis zum ersten Bild ganz aus dem Aufbau (display: none,
+   nicht nur unsichtbar): Ein Video-Element über dem Standbild zwang den
+   Browser, beides getrennt zu malen, und das ruckelte beim Scrollen. */
+.clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+
+.clip[data-laeuft] {
+  display: block;
+}
+
+/* Raureif und Eisglanz über dem Bild: oben Lila, unten Türkis */
 .frost {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 72% 68% at 50% 45%, transparent 52%, color-mix(in srgb, var(--eis-weiss) 30%, transparent) 100%),
+    radial-gradient(ellipse 72% 68% at 50% 45%, transparent 52%, color-mix(in srgb, var(--eis-weiss) 28%, transparent) 100%),
     linear-gradient(
       165deg,
-      color-mix(in srgb, var(--eis-lavendel) 32%, transparent) 0%,
+      color-mix(in srgb, var(--eis-lavendel) 30%, transparent) 0%,
       transparent 38%,
       transparent 62%,
-      color-mix(in srgb, var(--eis-violett) 42%, transparent) 100%
+      color-mix(in srgb, var(--eis-tuerkis, var(--eis-violett)) 30%, transparent) 100%
     );
-  box-shadow: inset 0 0 30px color-mix(in srgb, var(--eis-weiss) 32%, transparent);
+  box-shadow: inset 0 0 28px color-mix(in srgb, var(--eis-weiss) 30%, transparent);
 }
 
 .frost::after {
@@ -245,40 +161,7 @@
   opacity: 0.7;
 }
 
-/* Spiegelung, wandert beim Vorbeiziehen über das Eis */
-.glanz {
-  position: absolute;
-  inset: -10% -60%;
-  pointer-events: none;
-  background: linear-gradient(
-    100deg,
-    transparent 40%,
-    color-mix(in srgb, var(--eis-weiss) 26%, transparent) 49%,
-    color-mix(in srgb, var(--eis-weiss) 8%, transparent) 53%,
-    transparent 60%
-  );
-  will-change: transform;
-}
-
-/* Feine Sprünge im Eis vor dem Bild */
-.rahmenRisse {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.rahmenRisse path {
-  fill: none;
-  stroke: color-mix(in srgb, var(--eis-weiss) 58%, transparent);
-  stroke-width: 0.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-/* DJ ohne Clip: dunkles Eis, rosa Glühen, ein Fragezeichen */
+/* DJ: ohne Namen ein großes Fragezeichen im Eis */
 .dj {
   position: absolute;
   inset: 0;
@@ -290,12 +173,11 @@
   padding: var(--space-5);
   text-align: center;
   background:
-    radial-gradient(ellipse 62% 48% at 50% 52%, color-mix(in srgb, var(--hl) 34%, transparent), transparent 72%),
+    radial-gradient(ellipse 62% 48% at 50% 52%, color-mix(in srgb, var(--hl) 30%, transparent), transparent 72%),
     linear-gradient(180deg, color-mix(in srgb, var(--nacht-950) 30%, transparent), color-mix(in srgb, var(--nacht-950) 72%, transparent)),
     url("/blackice/gletscher-hochkant.webp") center / cover;
 }
 
-/* Mit Clip: nur unten abdunkeln, damit der Name lesbar bleibt */
 .dj[data-mit-bild] {
   justify-content: flex-end;
   background: linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--nacht-950) 82%, transparent) 100%);
@@ -324,8 +206,7 @@
 }
 
 .djFrage {
-  font-size: clamp(5.5rem, 11vw, 9rem);
-  animation: dj-glimmt 3.2s ease-in-out infinite;
+  font-size: clamp(4.5rem, 10vw, 8rem);
 }
 
 .djName {
@@ -333,38 +214,25 @@
   overflow-wrap: anywhere;
 }
 
-@keyframes dj-glimmt {
-  0%,
-  100% {
-    opacity: 0.82;
-  }
-  50% {
-    opacity: 1;
-  }
-}
+/* ---------- Textkarten ---------- */
 
-/* Karten in der Spalte */
 .karte {
+  grid-column: span 2;
   isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  width: min(32vw, 400px);
   padding: var(--space-6);
   border-radius: var(--radius-lg);
   border: 1px solid var(--linie-stark);
   background: linear-gradient(
     160deg,
-    color-mix(in srgb, var(--eis-lavendel) 20%, transparent) 0%,
-    color-mix(in srgb, var(--nacht-950) 72%, transparent) 100%
+    color-mix(in srgb, var(--eis-lavendel) 16%, var(--nacht-900)) 0%,
+    color-mix(in srgb, var(--nacht-950) 92%, transparent) 100%
   );
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   box-shadow: var(--schatten-hoch);
-  pointer-events: auto;
 }
 
-/* Raureif am Rand, wie am Countdown */
 .karte::before {
   content: "";
   position: absolute;
@@ -376,10 +244,13 @@
   pointer-events: none;
 }
 
-/* Wer mit der Tastatur hineinspringt, sieht die Karte sofort */
-.karte:focus-within {
-  opacity: 1 !important;
-  visibility: visible !important;
+.karte[data-art="tickets"] {
+  grid-column: 1 / -1;
+  justify-self: center;
+  align-items: center;
+  width: min(100%, 460px);
+  margin-top: var(--space-6);
+  text-align: center;
 }
 
 .label {
@@ -411,257 +282,4 @@
 
 .knopf {
   margin-top: var(--space-3);
-}
-
-/* ---------- Die Eisdecke, die zerspringt ---------- */
-
-.eis {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.decke {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse 58% 42% at 50% 50%, color-mix(in srgb, var(--eis-lavendel) 26%, transparent), transparent 72%),
-    linear-gradient(180deg, color-mix(in srgb, var(--nacht-950) 28%, transparent), color-mix(in srgb, var(--nacht-950) 52%, transparent)),
-    url("/blackice/gletscher.webp") center / cover;
-  /* Oben weich, so kommt die Decke beim Hinscrollen ohne Kante */
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 14%);
-}
-
-.deckeGlanz {
-  position: absolute;
-  inset: -20% -40%;
-  background: linear-gradient(
-    105deg,
-    transparent 42%,
-    color-mix(in srgb, var(--eis-weiss) 14%, transparent) 50%,
-    transparent 58%
-  );
-  will-change: transform;
-}
-
-/* In den Scherben steht der Glanz still; er wandert nur auf der ganzen Decke */
-.scherbe .deckeGlanz {
-  display: none;
-}
-
-.kopf {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-4);
-  padding-inline: var(--space-6);
-  text-align: center;
-}
-
-.titel {
-  margin: 0;
-  font-size: var(--fs-hero);
-  text-wrap: balance;
-}
-
-.hinweis {
-  font-size: var(--fs-caption);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--auf-grund-2);
-}
-
-/* Die Risse: helle Linie, darunter etwas Glut aus der Tiefe */
-.risse {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 14%);
-}
-
-.risse path {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.risse [data-art="linie"] {
-  stroke: var(--eis-weiss);
-}
-
-.risse [data-art="glut"] {
-  stroke: color-mix(in srgb, var(--eis-lavendel) 40%, transparent);
-}
-
-.risse [data-art="glut-haupt"] {
-  stroke: color-mix(in srgb, var(--hl) 42%, transparent);
-}
-
-/* Lichtblitz am Einschlag (--ix/--iy setzt Gletscherspalte.tsx). Nur so
-   groß wie die Bühne, eine größere Fläche kostet auf dem Handy Speicher. */
-.blitz {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    circle 75vmax at var(--ix, 50%) var(--iy, 50%),
-    color-mix(in srgb, var(--eis-weiss) 55%, transparent) 0%,
-    color-mix(in srgb, var(--hl) 22%, transparent) 28%,
-    transparent 70%
-  );
-  opacity: 0;
-  will-change: opacity;
-}
-
-.scherben {
-  position: absolute;
-  inset: 0;
-  visibility: hidden;
-  will-change: opacity;
-}
-
-.scherbe {
-  position: absolute;
-  overflow: hidden;
-  will-change: transform, opacity;
-}
-
-.scherbeKante {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.scherbeKante polygon {
-  fill: color-mix(in srgb, var(--eis-weiss) 6%, transparent);
-  stroke: color-mix(in srgb, var(--eis-weiss) 85%, transparent);
-  stroke-width: 2.5;
-  stroke-linejoin: round;
-}
-
-/* ---------- Handy ---------- */
-@media (max-width: 759px) {
-  .stueck[data-seite="links"] {
-    left: 34%;
-  }
-
-  .stueck[data-seite="rechts"] {
-    left: 66%;
-  }
-
-  .rahmen {
-    width: 56vw;
-  }
-
-  .rahmen[data-format="video"] {
-    width: 46vw;
-  }
-
-  .karte {
-    width: min(86vw, 400px);
-    padding: var(--space-5);
-  }
-}
-
-/* ---------- Einfach: ruckelte es, fallen Nebel und Unschärfe weg ---------- */
-.spalte[data-modus="einfach"] .nebel {
-  display: none;
-}
-
-.spalte[data-modus="einfach"] .karte {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--nacht-600) 92%, transparent) 0%,
-    color-mix(in srgb, var(--nacht-950) 94%, transparent) 100%
-  );
-}
-
-/* ---------- Statisch: „Bewegung reduzieren“ oder schwaches Gerät ----------
-   Ein ruhiger Abschnitt: die Decke als Band mit dem Titel, darunter Karten
-   und Rahmen im Raster. Videos zeigen ihr Standbild. */
-.spalte[data-modus="statisch"] {
-  height: auto;
-}
-
-.spalte[data-modus="statisch"] .buehne {
-  position: relative;
-  height: auto;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  padding-bottom: var(--space-20);
-}
-
-.spalte[data-modus="statisch"] .hintergrund,
-.spalte[data-modus="statisch"] .risse,
-.spalte[data-modus="statisch"] .blitz,
-.spalte[data-modus="statisch"] .scherben,
-.spalte[data-modus="statisch"] .hinweis,
-.spalte[data-modus="statisch"] .glanz {
-  display: none;
-}
-
-.spalte[data-modus="statisch"] .eis {
-  position: relative;
-  order: -1;
-  height: 40svh;
-  min-height: 240px;
-  margin-bottom: var(--space-10);
-}
-
-.spalte[data-modus="statisch"] .decke {
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
-}
-
-/* Bilder als Raster (am Handy zwei Spalten), Textkarten über die ganze
-   Breite. dense füllt Lücken, die eine breite Karte hinterlässt. */
-.spalte[data-modus="statisch"] .bahn {
-  position: static;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  grid-auto-flow: dense;
-  align-items: center;
-  gap: var(--space-4);
-  width: 100%;
-  max-width: 1100px;
-  margin-inline: auto;
-  padding-inline: var(--space-6);
-}
-
-.spalte[data-modus="statisch"] .stueck {
-  position: static;
-  width: 100%;
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: none !important;
-}
-
-.spalte[data-modus="statisch"] .stueck[data-seite="mitte"] {
-  grid-column: 1 / -1;
-  justify-self: center;
-}
-
-.spalte[data-modus="statisch"] .rahmen,
-.spalte[data-modus="statisch"] .rahmen[data-format="video"] {
-  width: 100%;
-  max-width: none;
-}
-
-.spalte[data-modus="statisch"] .karte {
-  width: min(100%, 400px);
-}
-
-.spalte[data-modus="statisch"] .djFrage {
-  animation: none;
 }

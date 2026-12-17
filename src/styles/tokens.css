@@ -332,64 +332,72 @@
    Vorlage: die Black-Ice-Entwürfe („Frostchrom ausgebaut“) und das
    Plakat: kalte Nacht, Eis-Schrift mit rosa-violetter Kante, Nebel,
    gelber Mond, rosa Band, gelbe Box.
+   Seit 17.12.2026 bläulicher (Wunsch Bobbo: „Lila Türkis Dunkelblau
+   mix“): Die Nacht ist Dunkelblau mit lila Unterton, Türkis kommt als
+   Eislicht dazu, Lila bleibt in Lavendel und Kante. Gleiche Werte als
+   Literale in look.ts (EIS_FARBEN), globals.css (.eis-gletscher, Nebel),
+   EisSchrift, EisMond, wallet/typen.ts. Das Gletscherbild färbt
+   scripts/gletscher_farbe.py.
    ============================================================ */
 :root:has([data-thema="blackice"]) {
-  --nacht-950: #07021a;
-  --nacht-900: #0c0424;
-  --nacht-800: #120632;
-  --nacht-700: #1b0b44;
-  --nacht-600: #271459;
-  --violett-500: #5b3fd1;
-  --violett-400: #9a86ff;
-  --tinte: #1a0b3b;
-  --eis-weiss: #ece6ff;
-  --eis-lavendel: #b69cff;
+  --nacht-950: #03061a;
+  --nacht-900: #060b26;
+  --nacht-800: #0a1135;
+  --nacht-700: #121a49;
+  --nacht-600: #1c2660;
+  --violett-500: #4b52d8;
+  --violett-400: #8f9cff;
+  --tinte: #0b1238;
+  --eis-weiss: #e8f0ff;
+  --eis-lavendel: #b4a2ff;
+  --eis-tuerkis: #5fe0e6;
   --eis-rosa: #ff6fcf;
-  --eis-violett: #4c1d95;
+  --eis-violett: #3a2ea0;
 
-  /* Der Himmel ist kälter: oben rechts Eislicht statt Violett, oben links
-     nur ein Hauch Rosa. */
+  /* Der Himmel ist kalt: oben rechts Eislicht, das ins Lila geht, links
+     Türkis, oben links ein Hauch Rosa. */
   --verlauf-himmel:
-    radial-gradient(45% 35% at 4% 0%, rgba(255, 111, 207, 0.22) 0%, rgba(255, 111, 207, 0) 70%),
-    radial-gradient(70% 45% at 50% 105%, rgba(207, 198, 255, 0.16) 0%, rgba(207, 198, 255, 0) 70%),
-    radial-gradient(90% 80% at 88% 4%, rgba(214, 226, 255, 0.3) 0%, rgba(160, 150, 255, 0.22) 18%, rgba(52, 32, 122, 0.4) 42%, rgba(23, 9, 57, 0.45) 72%, rgba(12, 4, 36, 0.55) 100%);
-  --verlauf-poster: linear-gradient(165deg, #b69cff 0%, #5b3fd1 38%, #1b0b44 74%, #0c0424 100%);
+    radial-gradient(45% 35% at 4% 0%, rgba(255, 111, 207, 0.18) 0%, rgba(255, 111, 207, 0) 70%),
+    radial-gradient(55% 45% at 8% 55%, rgba(95, 224, 230, 0.14) 0%, rgba(95, 224, 230, 0) 70%),
+    radial-gradient(70% 45% at 50% 105%, rgba(95, 224, 230, 0.14) 0%, rgba(95, 224, 230, 0) 70%),
+    radial-gradient(90% 80% at 88% 4%, rgba(214, 232, 255, 0.28) 0%, rgba(160, 150, 255, 0.2) 18%, rgba(30, 40, 130, 0.4) 42%, rgba(10, 16, 56, 0.45) 72%, rgba(6, 11, 38, 0.55) 100%);
+  --verlauf-poster: linear-gradient(165deg, #7fe3ef 0%, #8f86ff 30%, #3b3fbf 58%, #121a49 82%, #060b26 100%);
   /* Raureif statt Sternenstaub */
   --sternenstaub: url("/blackice/frost-tile.svg");
 
   --text-primary: var(--lila-weiss);
-  --text-secondary: #cdc6ec;
-  --text-muted: #9d94c4;
-  --text-on-dark-muted: #cdc6ec;
+  --text-secondary: #c8d1f0;
+  --text-muted: #949ec8;
+  --text-on-dark-muted: #c8d1f0;
   --grund: var(--nacht-800);
   --grund-2: var(--nacht-700);
   --grund-3: var(--nacht-600);
-  --auf-grund-2: #cdc6ec;
-  --auf-grund-3: #9d94c4;
-  --linie: rgba(236, 230, 255, 0.16);
-  --linie-stark: rgba(236, 230, 255, 0.32);
-  --border-light: rgba(236, 230, 255, 0.16);
-  --border-dark: rgba(236, 230, 255, 0.16);
+  --auf-grund-2: #c8d1f0;
+  --auf-grund-3: #949ec8;
+  --linie: rgba(232, 240, 255, 0.16);
+  --linie-stark: rgba(232, 240, 255, 0.32);
+  --border-light: rgba(232, 240, 255, 0.16);
+  --border-dark: rgba(232, 240, 255, 0.16);
   --auf-signal: var(--tinte);
   --auf-hl: var(--tinte);
-  --antipp: rgba(182, 156, 255, 0.22);
-  --schatten-karte: 0 8px 30px rgba(4, 0, 20, 0.5), 0 0 0 1px rgba(182, 156, 255, 0.08);
-  --schatten-hoch: 0 18px 50px rgba(4, 0, 20, 0.6), 0 0 40px rgba(182, 156, 255, 0.12);
+  --antipp: rgba(180, 162, 255, 0.22);
+  --schatten-karte: 0 8px 30px rgba(2, 4, 20, 0.5), 0 0 0 1px rgba(95, 224, 230, 0.08);
+  --schatten-hoch: 0 18px 50px rgba(2, 4, 20, 0.6), 0 0 40px rgba(95, 224, 230, 0.1);
 
   /* Eis-Schrift für große Überschriften (globals.css): Füllung, Kante.
      Auf Gelb und Rosa aus, dort bleibt Tinte. */
-  /* Echte Eistextur (public/blackice/eis-textur.webp), nach unten kälter */
-  --eis-fuellung: linear-gradient(180deg, rgba(182, 156, 255, 0) 35%, rgba(143, 115, 240, 0.42) 100%), url("/blackice/eis-textur.webp");
+  /* Echte Eistextur (public/blackice/eis-textur.webp), nach unten türkis */
+  --eis-fuellung: linear-gradient(180deg, rgba(180, 162, 255, 0) 35%, rgba(95, 224, 230, 0.4) 100%), url("/blackice/eis-textur.webp");
   --eis-text: transparent;
-  --eis-kante: drop-shadow(0 0 0.06em rgba(7, 2, 26, 0.9)) drop-shadow(-0.035em 0.045em 0 #ff6fcf) drop-shadow(-0.03em 0.04em 0 #4c1d95)
-    drop-shadow(0 0 0.3em rgba(7, 2, 26, 0.45));
+  --eis-kante: drop-shadow(0 0 0.06em rgba(3, 6, 26, 0.9)) drop-shadow(-0.035em 0.045em 0 #ff6fcf) drop-shadow(-0.03em 0.04em 0 #3a2ea0)
+    drop-shadow(0 0 0.3em rgba(3, 6, 26, 0.45));
 }
 
 :root:has([data-thema="blackice"]) :is([data-grund="dunkel"], [data-grund="tief"], [data-grund="gedaempft"]) {
-  --auf-grund-2: #cdc6ec;
-  --auf-grund-3: #9d94c4;
-  --linie: rgba(236, 230, 255, 0.15);
-  --linie-stark: rgba(236, 230, 255, 0.3);
+  --auf-grund-2: #c8d1f0;
+  --auf-grund-3: #949ec8;
+  --linie: rgba(232, 240, 255, 0.15);
+  --linie-stark: rgba(232, 240, 255, 0.3);
 }
 
 :root:has([data-thema="blackice"]) :is([data-grund="gelb"], [data-grund="rosa"]) {
