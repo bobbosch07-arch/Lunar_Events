@@ -217,7 +217,7 @@ Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
     nächste Event, auf der Eventseite fürs eigene. Ohne Event keiner, nach
     Beginn weg. Nur mit `istBlackIce`.
   - **`EisBruch`** (in `BlackIceLook`): Alles mit `data-eisbruch` bricht beim
-    Antippen 240 ms lang (Risse im Knopf, Scherben fliegen, Android vibriert,
+    Antippen 240 ms lang (feine Risse vom Tippunkt aus, `eisRisse()`, Scherben fliegen, Android vibriert,
     iPhone kann das nicht), dann läuft der Klick normal weiter. Gesetzt an
     „Tickets“ in der Kopfzeile (die klebt oben, ist also immer sichtbar),
     „Tickets sichern“ und „Tickets kaufen“. Bei „Bewegung reduzieren“ und
@@ -226,23 +226,49 @@ Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
     gefüllt, wächst beim Laden. Erst ab 70 % wie bisher (`LEISTE_AB`,
     bestätigt 16.12.), und sie nennt **keinen Preis der nächsten Phase** mehr
     („Danach Standard“, `fomoDanachEis`). Im Standard-Look bleibt alles alt.
-  - **`Gletscherspalte`** (Startseite, zwischen Hero und Eventkarten): eine
-    380vh hohe Spalte (Handy 330svh), darin eine klebende Bühne. Beim
-    Scrollen läuft ein Riss durch „INTO THE ICE.“, die Wände gehen
-    auseinander (gemeinsame Bruchkante `KANTE`, daraus `clip-path`, Riss und
-    Lichtkante), die Wandtextur zieht nach oben weg, Nebel steigt, unten
-    glimmt rosa Licht. Nacheinander ziehen Datum, Line-up, Dresscode und
-    Tickets an den Wänden vorbei; nur Karten mit echten Daten, Tickets bleibt
-    am Ende stehen (Knopf mit `data-eisbruch`). Bewegt wird nur `transform`
-    und `opacity`, einmal je Bild und nur, solange sie zu sehen ist.
-    **Drei Fassungen** (`data-modus`): `voll`; `einfach`, wenn beim Scrollen
-    mehr als 40 % der Bilder über 45 ms brauchen (ohne Nebel, Wände fallen
-    nicht, Layout bleibt); `statisch` bei „Bewegung reduzieren“,
-    Datensparmodus oder höchstens 2 GB Speicher (kurzer Abschnitt mit allen
-    Karten). Der Riss wird per `clip-path` aufgedeckt: `pathLength` mit
-    Strichlänge zeigte ihn in Chrome gestrichelt (gestreckte SVG-Fläche).
-    Zum Prüfen im Vorschaufenster: Die Seite hat `scroll-behavior: smooth`,
-    vor `scrollTo` auf `auto` stellen, sonst stimmen die Positionen nicht.
+  - **`Gletscherspalte`** (Startseite, zwischen Hero und Eventkarten,
+    Umbau 16.12.): Oben eine Eisdecke mit „INTO THE ICE.“. Beim Scrollen
+    laufen feine Risse vom Einschlag in der Mitte aus (Strahlen, Ringe,
+    Haarrisse aus `eisRisse()` in `src/lib/eisrisse.ts`, dieselben wie im
+    `EisBruch`), dann zerspringt die Decke in Scherben (Kopien der Decke mit
+    `clip-path`, fliegen in 3D). Dahinter geht die Spalte auf, und im Eis
+    ziehen nacheinander vorbei: Eventposter (`sichtbaresBild` oder
+    `EventPoster`), Datum, die DJs, Fotos und Clips, Dresscode, am Ende
+    Tickets (Knopf mit `data-eisbruch`, bleibt stehen). Nur Karten mit
+    echten Daten. Die Länge richtet sich nach der Zahl der Stücke
+    (`--strecke`), damit nichts abgeschnitten wird; unten läuft sie weich in
+    die Eventkarten aus.
+    - **DJs** kommen aus `events.lineup`. **„?“ ist ein Platzhalter**
+      (`istDjPlatzhalter` in `typen.ts`): Rahmen „DJ 1“, großes Fragezeichen,
+      „Name folgt“; auf der Eventseite „???“ (vorgelesen „Name folgt“).
+      Drei DJs, Namen offen: lineup `{?,?,?}`.
+    - **Fotos und Clips** liegen im öffentlichen Speicher `events/spalte/`,
+      ohne Tabelle (`src/lib/spalte-medien.ts`, fünf Minuten gemerkt, also
+      ohne Deploy). Hochladen: `node scripts/spalte-medien.mjs hoch
+      <datei…> [--dj n]` (verkleinert, Clips stumm, höchstens 15 s, mit
+      Standbild, Metadaten entfernt), dazu `liste` und `weg <name>`.
+      `dj-<n>.*` gehört in den Rahmen von DJ n. Höchstens sechs Rahmen; bei
+      mehr Medien wechseln sie im Rahmen alle 4,2 s. Clips laufen nur, solange
+      ihr Rahmen zu sehen ist. Nur Bilder, mit denen die Gäste darauf
+      einverstanden sind. Lokal ohne Speicher: `public/spalte-test/`
+      (ignoriert, nur in der Entwicklung).
+    - **Vorab mitgemalt:** Stücke, die bald kommen, stehen schon mit
+      Deckkraft 0,01 da (`inert`). Sonst malte der Browser jedes erst beim
+      ersten Auftauchen, und genau im Bruch hing die Seite eine halbe Sekunde.
+      Gemessen mit Chrome ohne Fenster über das DevTools-Protokoll (echte
+      Grafikkarte, Handy mit vierfach gedrosselter CPU): danach kein Bild über
+      85 ms, im Bruch durchgehend 60 Bilder pro Sekunde. Bildzeiten aus dem
+      verborgenen Vorschaufenster taugen dafür nicht (Hintergrundseite).
+    - **Drei Fassungen** (`data-modus`): `voll`; `einfach`, wenn beim
+      Scrollen mehr als 40 % der Bilder über 45 ms brauchen (Decke blendet aus
+      statt zu zerspringen, ohne Nebel); `statisch` bei „Bewegung
+      reduzieren“, Datensparmodus oder höchstens 2 GB Speicher (Decke als
+      Bild, darunter alle Stücke als Raster, Textkarten über die volle
+      Breite). Bewegt wird nur `transform` und `opacity`, einmal je Bild und
+      nur, solange die Spalte zu sehen ist.
+    - Zum Prüfen im Vorschaufenster: Die Seite hat `scroll-behavior:
+      smooth`, vor `scrollTo` auf `auto` stellen, sonst stimmen die
+      Positionen nicht.
 
 ### „See you next year“ — die Seite hinter dem schwarzen Loch (29.11. bis 16.12.2026)
 

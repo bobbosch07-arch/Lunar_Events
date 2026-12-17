@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { eisRisse, rissPfad } from "@/lib/eisrisse";
 
 /**
  * Ticket-Knöpfe brechen beim Antippen kurz wie Eis (Black Ice, Wunsch
@@ -13,7 +14,7 @@ import { useEffect } from "react";
  * Zusatztaste und mittlerer Maustaste passiert nichts Besonderes.
  */
 const DAUER = 240;
-const SPLITTER = ["scherbe-2", "scherbe-4", "scherbe-5", "scherbe-7", "scherbe-8", "scherbe-1"];
+const SPLITTER = ["scherbe-2", "scherbe-4", "scherbe-5", "scherbe-7", "scherbe-8", "scherbe-1", "scherbe-4", "scherbe-7"];
 
 function bricht(knopf: HTMLElement, x: number, y: number) {
   const r = knopf.getBoundingClientRect();
@@ -26,8 +27,9 @@ function bricht(knopf: HTMLElement, x: number, y: number) {
   buehne.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:2147483000;overflow:hidden";
   document.body.append(buehne);
 
-  // Risse: gezackte Linien vom Antipp-Punkt aus, nur im Knopf selbst.
-  // Dunkel mit heller Kante, damit sie auf Gelb wie ein Sprung im Eis wirken.
+  // Risse: feines Netz vom Antipp-Punkt aus (Haupt-, Ring- und Haarrisse,
+  // lib/eisrisse.ts), nur im Knopf selbst. Dunkel mit heller Kante, damit
+  // sie auf Gelb wie ein Sprung im Eis wirken.
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   svg.setAttribute("width", String(r.width));
@@ -35,32 +37,40 @@ function bricht(knopf: HTMLElement, x: number, y: number) {
   svg.style.cssText = `position:absolute;left:${r.left}px;top:${r.top}px;overflow:hidden`;
   const ox = px - r.left;
   const oy = py - r.top;
-  const weit = Math.hypot(r.width, r.height);
-  for (let i = 0; i < 7; i++) {
-    const winkel = (i / 7) * Math.PI * 2 + Math.random() * 0.5;
-    const laenge = weit * (0.25 + Math.random() * 0.3);
-    let d = `M${ox} ${oy}`;
-    for (let s = 1; s <= 4; s++) {
-      const w = winkel + (Math.random() - 0.5) * 0.6;
-      d += ` L${ox + (Math.cos(w) * laenge * s) / 4} ${oy + (Math.sin(w) * laenge * s) / 4}`;
-    }
-    for (const [farbe, dicke, versatz] of [
-      ["var(--eis-weiss)", 2.4, 1],
-      ["var(--tinte)", 1.3, 0],
+  const netz = eisRisse({
+    breite: r.width,
+    hoehe: r.height,
+    x: ox,
+    y: oy,
+    strahlen: 9,
+    ringe: 3,
+    haar: 2,
+    seed: Math.floor(Math.random() * 1e9),
+    reichweite: Math.hypot(r.width, r.height) * 0.7,
+  });
+  const dicke = { haupt: 1.1, ring: 0.8, haar: 0.55 } as const;
+  for (const riss of netz.risse) {
+    const d = rissPfad(riss.punkte);
+    for (const [farbe, extra, versatz] of [
+      ["var(--eis-weiss)", 0.7, 0.6],
+      ["var(--tinte)", 0, 0],
     ] as const) {
       const pfad = document.createElementNS(ns, "path");
       pfad.setAttribute("d", d);
       pfad.setAttribute("fill", "none");
-      pfad.setAttribute("stroke-width", String(dicke));
-      pfad.setAttribute("stroke-linejoin", "bevel");
+      pfad.setAttribute("stroke-width", String(dicke[riss.art] + extra));
+      pfad.setAttribute("stroke-linecap", "round");
+      pfad.setAttribute("stroke-linejoin", "round");
       pfad.setAttribute("pathLength", "1");
       pfad.setAttribute("transform", `translate(${versatz} ${versatz})`);
       pfad.style.stroke = farbe;
       pfad.style.strokeDasharray = "1";
       pfad.style.strokeDashoffset = "1";
       svg.append(pfad);
+      // Vom Einschlag nach außen: erst die Hauptrisse, dann Ringe und Haarrisse
       pfad.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
-        duration: DAUER * 0.6,
+        delay: riss.ab * DAUER * 0.55,
+        duration: Math.max(40, riss.dauer * DAUER * 0.6),
         easing: "ease-out",
         fill: "forwards",
       });
@@ -69,12 +79,24 @@ function bricht(knopf: HTMLElement, x: number, y: number) {
   buehne.append(svg);
   svg.animate([{ opacity: 1 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }], { duration: DAUER + 260, fill: "forwards" });
 
+  // Heller Punkt am Einschlag
+  const blitz = document.createElement("div");
+  blitz.style.cssText = `position:absolute;left:${px - 18}px;top:${py - 18}px;width:36px;height:36px;border-radius:50%;background:radial-gradient(closest-side,var(--eis-weiss),transparent)`;
+  buehne.append(blitz);
+  blitz.animate(
+    [
+      { transform: "scale(0.3)", opacity: 1 },
+      { transform: "scale(1.6)", opacity: 0 },
+    ],
+    { duration: 220, easing: "ease-out", fill: "forwards" },
+  );
+
   // Splitter: echte Eisscherben (vorab geladen), fliegen vom Punkt weg
   SPLITTER.forEach((name, i) => {
     const bild = document.createElement("img");
     bild.src = `/blackice/${name}.webp`;
     bild.alt = "";
-    const groesse = 16 + Math.random() * 16;
+    const groesse = 12 + Math.random() * 16;
     bild.style.cssText = `position:absolute;left:${px - groesse / 2}px;top:${py - groesse / 2}px;width:${groesse}px;height:${groesse}px;object-fit:contain;filter:drop-shadow(0 0 3px rgba(7,2,26,.6))`;
     buehne.append(bild);
     const winkel = (i / SPLITTER.length) * Math.PI * 2 + Math.random() * 0.8;
@@ -116,7 +138,7 @@ export function EisBruch() {
     const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)");
     // Splitter vorab laden, sonst fehlen sie beim ersten Tippen
     if (!ruhig.matches) {
-      for (const name of SPLITTER) new Image().src = `/blackice/${name}.webp`;
+      for (const name of new Set(SPLITTER)) new Image().src = `/blackice/${name}.webp`;
     }
 
     const beimKlick = (e: MouseEvent) => {

@@ -16,6 +16,7 @@ import { pruefePresaleZugang } from "@/app/aktionen/bestellung";
 import { versandEingerichtet } from "@/lib/mail";
 import {
   einlassFlaggen,
+  istDjPlatzhalter,
   sichtbaresBild,
   streichpreisZu,
   verbergeSpaetePreise,
@@ -264,11 +265,19 @@ export default async function EventSeite({ params, searchParams }: Props) {
                       {t("lineup")}
                     </span>
                     <ul className={css.lineupListe}>
-                      {event.lineup.map((name) => (
-                        <li key={name} className={css.lineupName}>
-                          {name}
-                        </li>
-                      ))}
+                      {event.lineup.map((name, i) =>
+                        istDjPlatzhalter(name) ? (
+                          // Name steht noch nicht fest, wie die Preise späterer Phasen
+                          <li key={i} className={css.lineupName}>
+                            <span aria-hidden="true">???</span>
+                            <span className="nur-sr">{t("lineupFolgt")}</span>
+                          </li>
+                        ) : (
+                          <li key={i} className={css.lineupName}>
+                            {name}
+                          </li>
+                        ),
+                      )}
                     </ul>
                   </div>
                 ) : null}

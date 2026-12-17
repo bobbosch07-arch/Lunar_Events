@@ -37,7 +37,11 @@
     "tickets": "Tickets",
     "ab": "from {preis}",
     "ausverkauft": "Sold out",
-    "zumEvent": "View event"
+    "zumEvent": "View event",
+    "djLabel": "DJ {nr}",
+    "djFolgt": "Name coming soon",
+    "djsSr": "Line-up: {anzahl} DJs, names coming soon.",
+    "lineupSr": "Line-up: {namen}."
   },
   "start": {
     "eisKapitel": "Chapter 2:",
@@ -131,7 +135,8 @@
     "flaggeAlter": "{jahre}+",
     "flaggeHinweis": "Entry {jahre}+ only · Bring your ID",
     "lineup": "Line-up",
-    "infoTitelRich": "Good to <akzent>know</akzent>"
+    "infoTitelRich": "Good to <akzent>know</akzent>",
+    "lineupFolgt": "Name coming soon"
   },
   "vip": {
     "eyebrow": "VIP Experience",

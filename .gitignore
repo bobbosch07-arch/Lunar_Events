@@ -43,3 +43,6 @@ next-env.d.ts
 
 # lokale Testdaten mit Passwörtern (crew-testwelt.mjs)
 *.local.html
+
+# Testmedien für die Gletscherspalte (nur lokal, src/lib/spalte-medien.ts)
+/public/spalte-test/

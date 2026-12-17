@@ -37,7 +37,11 @@
     "tickets": "Tickets",
     "ab": "ab {preis}",
     "ausverkauft": "Ausverkauft",
-    "zumEvent": "Zum Event"
+    "zumEvent": "Zum Event",
+    "djLabel": "DJ {nr}",
+    "djFolgt": "Name folgt",
+    "djsSr": "Line-up: {anzahl} DJs, die Namen folgen.",
+    "lineupSr": "Line-up: {namen}."
   },
   "start": {
     "eisKapitel": "Kapitel 2:",
@@ -131,7 +135,8 @@
     "flaggeAlter": "Ü{jahre}",
     "flaggeHinweis": "Einlass ab {jahre} · Ausweis mitbringen",
     "lineup": "Line-up",
-    "infoTitelRich": "Gut zu <akzent>wissen</akzent>"
+    "infoTitelRich": "Gut zu <akzent>wissen</akzent>",
+    "lineupFolgt": "Name folgt"
   },
   "vip": {
     "eyebrow": "VIP Experience",

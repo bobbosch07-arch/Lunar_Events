@@ -7,12 +7,18 @@ import { Knopf } from "@/components/Knopf";
 import { Laufband } from "@/components/Laufband";
 import { Kosmos, Stern, akzent } from "@/components/Deko";
 import { holeFeaturedEvents, holeKommendeEvents } from "@/lib/events";
-import { verkaufsHinweis } from "@/lib/typen";
+import { sichtbaresBild, verkaufsHinweis } from "@/lib/typen";
 import { EisSchrift } from "@/components/EisSchrift";
 import { EisMond } from "@/components/EisMond";
 import { istBlackIce } from "@/lib/look";
 import { EisCountdown } from "@/components/EisCountdown";
-import { Gletscherspalte, type SpaltenKarte } from "@/components/Gletscherspalte";
+import type { ReactNode } from "react";
+import Image from "next/image";
+import { Gletscherspalte, type SpaltenDj, type SpaltenKarte } from "@/components/Gletscherspalte";
+import { EventPoster } from "@/components/EventPoster";
+import { holeSpaltenMedien, type SpaltenMedien } from "@/lib/spalte-medien";
+import { istDjPlatzhalter } from "@/lib/typen";
+import { bildUrl } from "@/lib/bilder";
 import { preisText } from "@/lib/format";
 import css from "./start.module.css";
 
@@ -52,8 +58,42 @@ export default async function Startseite({
 
   // Black Ice: Die Gletscherspalte zeigt beim Runterscrollen das
   // Wichtigste zum nächsten Event (16.12.2026). Nur, was es wirklich gibt.
+  // Im Eis: Plakat, DJs (ohne Namen mit „?“) und Fotos und Clips der Partys.
   const spaltenKarten: SpaltenKarte[] = [];
+  const spaltenDjs: SpaltenDj[] = [];
+  let spaltenMedien: SpaltenMedien = { allgemein: [], djs: {} };
+  let spaltenVorlesen: string | undefined;
+  let spaltenPoster: ReactNode = null;
   if (istBlackIce && naechstes) {
+    spaltenMedien = await holeSpaltenMedien();
+    naechstes.lineup.forEach((name, i) => {
+      const offen = istDjPlatzhalter(name);
+      spaltenDjs.push({
+        name: offen ? null : name,
+        label: ts("djLabel", { nr: i + 1 }),
+        unten: offen ? ts("djFolgt") : undefined,
+        medium: spaltenMedien.djs[i + 1],
+      });
+    });
+    const bild = sichtbaresBild(naechstes);
+    spaltenPoster = bild ? (
+      <Image
+        src={bildUrl(bild.pfad)}
+        alt=""
+        fill
+        sizes="(max-width: 759px) 56vw, 22vw"
+        style={{ objectFit: "cover", objectPosition: bild.fokus ?? "center" }}
+      />
+    ) : (
+      <EventPoster titel={naechstes.titel} zeile={`${naechstes.ort.name} · ${naechstes.ort.stadt}`} />
+    );
+    const bekannt = naechstes.lineup.filter((n) => !istDjPlatzhalter(n));
+    if (naechstes.lineup.length > 0) {
+      spaltenVorlesen =
+        bekannt.length === naechstes.lineup.length
+          ? ts("lineupSr", { namen: bekannt.join(", ") })
+          : ts("djsSr", { anzahl: naechstes.lineup.length });
+    }
     const beginn = new Date(naechstes.beginn);
     const zeit = f.dateTime(new Date(naechstes.einlass ?? naechstes.beginn), {
       hour: "2-digit",
@@ -67,9 +107,6 @@ export default async function Startseite({
         `${ts("einlass", { zeit })} · ${naechstes.ort.name}`,
       ],
     });
-    if (naechstes.lineup.length > 0) {
-      spaltenKarten.push({ art: "lineup", label: ts("lineup"), zeilen: naechstes.lineup });
-    }
     if (naechstes.dresscode) {
       spaltenKarten.push({ art: "dresscode", label: ts("dresscode"), zeilen: [naechstes.dresscode] });
     }
@@ -201,6 +238,10 @@ export default async function Startseite({
             titel={ts("titel")}
             hinweis={ts("hinweis")}
             karten={spaltenKarten}
+            djs={spaltenDjs}
+            medien={spaltenMedien.allgemein}
+            poster={spaltenPoster}
+            vorlesen={spaltenVorlesen}
           />
         ) : null}
 

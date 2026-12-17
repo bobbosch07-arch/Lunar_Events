@@ -155,6 +155,16 @@ export function verkaufsHinweis(
  * Das Bild, das Gäste sehen: das hochgeladene, außer das Event soll
  * ausdrücklich das automatische Poster zeigen (0038). null = Poster.
  */
+/**
+ * Ein DJ im Line-up, dessen Name noch nicht feststeht (16.12.2026): Im
+ * Backoffice „?“ eintragen, dann zeigt die Seite „???“ und die
+ * Gletscherspalte einen Rahmen mit Fragezeichen. Später einfach durch den
+ * Namen ersetzen.
+ */
+export function istDjPlatzhalter(name: string): boolean {
+  return /^\?+$/.test(name.trim());
+}
+
 export function sichtbaresBild(
   event: Pick<Veranstaltung, "bild" | "poster_statt_bild">,
 ): EventBild | null {
