@@ -55,7 +55,7 @@ export async function TicketKarte({ ticket }: { ticket: TicketAnzeige }) {
       <div className={css.kopf}>
         <Logo ton="farbig" hoehe={30} />
         <span
-          className={`${css.typ} ${ticket.art === "vip" ? css.typVip : ""} ${
+          className={`${css.typ} vereist ${ticket.art === "vip" ? css.typVip : ""} ${
             entwertet ? css.entwertetMarke : ""
           }`}
         >

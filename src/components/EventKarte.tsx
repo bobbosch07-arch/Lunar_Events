@@ -44,7 +44,7 @@ export function EventKarte({ event, prioritaet = false, breit = false }: Props) 
           <EventPoster titel={event.titel} zeile={`${event.ort.name} · ${event.ort.stadt}`} />
         )}
 
-        <span className={css.datum}>
+        <span className={`${css.datum} vereist`}>
           <b>{tag}</b>
           <span>{monat}</span>
         </span>
@@ -52,7 +52,7 @@ export function EventKarte({ event, prioritaet = false, breit = false }: Props) 
         {event.ausverkauft ? (
           <span className={`${css.marke} ${css.markeAus}`}>{t("ausverkauft")}</span>
         ) : event.vip_verfuegbar ? (
-          <span className={css.marke}>{t("vipFrei")}</span>
+          <span className={`${css.marke} vereist`}>{t("vipFrei")}</span>
         ) : null}
       </div>
 

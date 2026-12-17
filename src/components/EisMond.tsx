@@ -1,7 +1,7 @@
 /**
  * Der gefrorene Mond (Black Ice, 15.12.2026): das Motiv vom Plakat für die
  * Startseite, wo in Violett-Nacht die Sichel steht. Gelber Vollmond mit
- * Raureif, eisigem Lichtring und echten Zapfen an der Unterkante. SVG,
+ * Raureif (seit 17.12. mit derselben Eisschicht wie Knöpfe), eisigem Lichtring und echten Zapfen an der Unterkante. SVG,
  * keine Bewegung — im Teaser bewegt er sich (`SchwarzesLochEis`), hier
  * steht er hinter Text und soll nicht ablenken.
  */
@@ -37,9 +37,35 @@ export function EisMond({ className }: { className?: string }) {
           <stop offset="0.75" stopColor="#5fe0e6" stopOpacity="0.16" />
           <stop offset="1" stopColor="#5fe0e6" stopOpacity="0" />
         </radialGradient>
+        {/* Eisschicht über dem Gelb (17.12.2026), wie auf Knöpfen und Karten:
+            kühler Schleier, glattes Eis, Raureif, zum Rand hin dichter. */}
+        <clipPath id="eisMondKreis">
+          <circle r="100" />
+        </clipPath>
+        <linearGradient id="eisMondKalt" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#eaf6ff" stopOpacity="0.26" />
+          <stop offset="0.55" stopColor="#5fe0e6" stopOpacity="0.12" />
+          <stop offset="1" stopColor="#eaf6ff" stopOpacity="0.22" />
+        </linearGradient>
+        <radialGradient id="eisMondRand" r="0.5">
+          <stop offset="0.62" stopColor="#eaf6ff" stopOpacity="0" />
+          <stop offset="1" stopColor="#eaf6ff" stopOpacity="0.55" />
+        </radialGradient>
+        <pattern id="eisMondGlanz" patternUnits="userSpaceOnUse" width="150" height="150">
+          <image href="/blackice/eis-glanz.webp" width="150" height="150" />
+        </pattern>
+        <pattern id="eisMondFrost" patternUnits="userSpaceOnUse" width="120" height="120">
+          <image href="/blackice/frost-flaeche.webp" width="120" height="120" />
+        </pattern>
       </defs>
       <circle r="150" fill="url(#eisMondSchein)" />
       <circle r="100" fill="url(#eisMondLicht)" />
+      <g clipPath="url(#eisMondKreis)">
+        <rect x="-100" y="-100" width="200" height="200" fill="url(#eisMondKalt)" />
+        <rect x="-100" y="-100" width="200" height="200" fill="url(#eisMondGlanz)" />
+        <rect x="-100" y="-100" width="200" height="200" fill="url(#eisMondFrost)" />
+        <circle r="100" fill="url(#eisMondRand)" />
+      </g>
       <g fill="#ffffff" opacity="0.7">
         {REIF.map((p, i) => (
           <circle key={i} cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={p.r} />

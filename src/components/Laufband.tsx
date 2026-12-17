@@ -62,7 +62,7 @@ export async function Laufband({ events }: Props) {
   );
 
   return (
-    <div className={css.band} aria-hidden="true">
+    <div className={`${css.band} vereist`} aria-hidden="true">
       <div className={css.spur}>
         {teil}
         {teil}

@@ -318,6 +318,39 @@ hr {
   .cosmos-deco--hide-mobile { display: none; }
 }
 
+/* ---------- Black Ice: Gelb und Rosa eingefroren (17.12.2026) ----------
+   Wunsch Bobbo: Die gelben und rosa Flächen stachen zu sehr heraus. Über
+   ihrer Farbe liegt eine Eisschicht aus drei Lagen: ein kühler, blasser
+   Schleier (dämpft die Farbe), glattes Eis mit Haarrissen und Raureif.
+   Die Bilder macht scripts/eis_frost.py aus Bobbos Graustufen-Quellen
+   (Farbe dort einstellbar). Nur Hintergrundbilder, keine Pseudo-Elemente
+   und keine Mischmodi: Die Schicht liegt unter der Schrift, und das Handy
+   malt sie einmal. Doppelte Klasse, damit :hover der Knöpfe (setzt
+   `background` neu) die Schicht nicht wegnimmt. */
+:root:has([data-thema="blackice"]) {
+  --eis-frost:
+    linear-gradient(160deg, rgba(234, 246, 255, 0.22) 0%, rgba(95, 224, 230, 0.1) 55%, rgba(234, 246, 255, 0.18) 100%),
+    url("/blackice/eis-glanz.webp"),
+    url("/blackice/frost-flaeche.webp");
+  --eis-frost-groesse: 100% 100%, 360px 360px, 460px 460px;
+  --eis-frost-wdh: no-repeat, repeat, repeat;
+}
+
+:root:has([data-thema="blackice"]) :is(.vereist.vereist, .sticker, .akzentwort, [data-grund="gelb"], [data-grund="rosa"]):not(:disabled) {
+  background-image: var(--eis-frost);
+  background-size: var(--eis-frost-groesse);
+  background-repeat: var(--eis-frost-wdh);
+  background-position: 0 0;
+}
+
+/* Gelbe Karten (Eventkarte, VIP) und Knöpfe: zusätzlich Raureif, der vom
+   Rand wächst. Doppelte Attribute für dieselbe Gewichtung wie oben. */
+:root:has([data-thema="blackice"]) :is([data-grund="gelb"][data-grund="gelb"], .vereist.vereist):not(:disabled) {
+  background-image: url("/blackice/frost-rahmen.webp"), var(--eis-frost);
+  background-size: 100% 100%, var(--eis-frost-groesse);
+  background-repeat: no-repeat, var(--eis-frost-wdh);
+}
+
 /* ---------- Black Ice (src/lib/look.ts, tokens.css) ----------
    Große Überschriften aus Eis: Verlauf von Weiß nach Lavendel in der
    Schrift, rosa und violette Kante als harter Versatz (wie auf dem Plakat).

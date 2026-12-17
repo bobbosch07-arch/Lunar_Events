@@ -181,6 +181,21 @@ Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
   Teilen-Bilder), `PASS_FARBEN` (Wallet), `globals.css` (`.eis-gletscher`,
   Nebel, Sichel, Scherben), `EisSchrift` und `EisMond`. Wer eine Stufe
   ändert, zieht sie dort mit.
+- **Gelb und Rosa eingefroren** (17.12., Wunsch Bobbo: „stechen sehr stark
+  raus“). Über der Farbe liegt eine Eisschicht aus Hintergrundbildern
+  (`--eis-frost` in globals.css): kühler Schleier, glattes Eis
+  (`eis-glanz.webp`), Raureif (`frost-flaeche.webp`), auf Knöpfen und
+  gelben Karten dazu Raureif vom Rand (`frost-rahmen.webp`). Quellen in
+  Graustufen von Bobbo in `assets/blackice/*-quelle.webp`, daraus macht
+  `python scripts/eis_frost.py` blasse Eisbilder mit Alphakanal (Farbe dort
+  einstellbar, Fläche und Glanz gespiegelt zur nahtlosen Kachel). Gilt für
+  `.sticker`, `.akzentwort`, `[data-grund="gelb"|"rosa"]` und alles mit der
+  Klasse **`vereist`**: gelbe Knöpfe (`Knopf`, primaer/hell), „Tickets“ in der
+  Kopfzeile, Laufband, Datum und „VIP frei“ der Eventkarte, Typ-Marke der
+  Ticketkarte. Wer eine neue gelbe oder rosa Fläche baut, setzt `vereist`.
+  Keine Pseudo-Elemente, keine Mischmodi, damit das Handy es einmal malt.
+  Der gelbe Mond (`EisMond`, SVG) trägt dieselben Lagen als SVG-Muster,
+  auf den Kreis beschnitten, zum Rand hin dichter.
 - **Eis-Schrift:** h1, h2, `.display`, `.hero-titel` bekommen Verlauf in der
   Schrift und rosa-violette Kante als `drop-shadow` (text-shadow würde über
   die ausgeschnittene Füllung gemalt). Auf Gelb/Rosa aus (`--eis-*`).
