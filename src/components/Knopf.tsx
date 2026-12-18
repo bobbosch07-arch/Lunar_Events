@@ -14,6 +14,8 @@ type Gemeinsam = {
   stil?: KnopfStil;
   groesse?: "klein" | "normal" | "gross";
   voll?: boolean;
+  /** Der Ticketkauf: auch in Black Ice im Lunar-Gelb (.lunar-knopf). */
+  ticket?: boolean;
   children: ReactNode;
 };
 
@@ -29,12 +31,13 @@ function klassen(
   stil: KnopfStil,
   groesse: "klein" | "normal" | "gross",
   voll: boolean,
+  ticket: boolean,
 ) {
   return [
     css.knopf,
     css[stil],
     // Black Ice: Goldglanz (globals.css, .vereist)
-    stil === "primaer" || stil === "hell" ? "vereist" : null,
+    ticket ? "lunar-knopf" : stil === "primaer" || stil === "hell" ? "vereist" : null,
     groesse !== "normal" ? css[groesse] : null,
     voll ? css.voll : null,
   ]
@@ -52,11 +55,12 @@ export function Knopf(props: AlsKnopf | AlsLink) {
     stil = "primaer",
     groesse = "normal",
     voll = false,
+    ticket = false,
     children,
     ...rest
   } = props as Gemeinsam & Record<string, unknown>;
 
-  const cls = klassen(stil, groesse, voll);
+  const cls = klassen(stil, groesse, voll, ticket);
 
   if ("href" in props && props.href !== undefined) {
     const { href, ...linkRest } = rest as { href: AlsLink["href"] } & Record<

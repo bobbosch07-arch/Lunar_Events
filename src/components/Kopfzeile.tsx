@@ -157,7 +157,7 @@ export function Kopfzeile({ ueberHero = false, ticketZiel = "/events" }: Props) 
                 </Link>
               ))}
             </span>
-            <Link href={ticketZiel} className={`${css.ticketsKnopf} vereist`} data-messen="kopf_tickets" data-eisbruch>
+            <Link href={ticketZiel} className={`${css.ticketsKnopf} lunar-knopf`} data-messen="kopf_tickets" data-eisbruch>
               <Stern className={css.knopfStern} />
               {t("tickets")}
             </Link>

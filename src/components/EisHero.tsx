@@ -41,7 +41,7 @@ export async function EisHero({ event, ziel }: { event: Veranstaltung | null; zi
       ) : null}
       <div className={css.kauf}>
         {preis ? <span className={css.preis}>{preis}</span> : null}
-        <Knopf href={href} groesse="gross" data-messen="start_tickets_sichern" data-eisbruch>
+        <Knopf href={href} groesse="gross" ticket data-messen="start_tickets_sichern" data-eisbruch>
           {knopf}
         </Knopf>
       </div>

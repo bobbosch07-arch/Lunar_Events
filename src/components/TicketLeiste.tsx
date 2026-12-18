@@ -23,7 +23,7 @@ export function TicketLeiste({ preis, knopf, ziel, messen }: { preis: string | n
   return (
     <div className={css.leiste} data-ticketleiste data-versteckt={versteckt ? "" : undefined} inert={versteckt}>
       {preis ? <span className={css.preis}>{preis}</span> : null}
-      <Knopf href={ziel} groesse="gross" data-messen={messen} data-eisbruch>
+      <Knopf href={ziel} groesse="gross" ticket data-messen={messen} data-eisbruch>
         {knopf}
       </Knopf>
     </div>

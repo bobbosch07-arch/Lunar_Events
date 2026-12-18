@@ -210,7 +210,7 @@ export default async function EventSeite({ params, searchParams }: Props) {
 
               {!vergangen ? (
                 <div className={css.heroKnopf}>
-                  <Knopf href={ticketsZiel} groesse="gross" data-messen="event_tickets_kaufen" data-eisbruch>
+                  <Knopf href={ticketsZiel} groesse="gross" ticket data-messen="event_tickets_kaufen" data-eisbruch>
                     <Stern className={css.knopfStern} />
                     {t("ticketsKaufen")}
                   </Knopf>

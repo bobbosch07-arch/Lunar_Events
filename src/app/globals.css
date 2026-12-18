@@ -342,6 +342,14 @@ hr {
   background-image: linear-gradient(100deg, rgba(90, 50, 0, 0.18) 0%, rgba(255, 240, 200, 0.2) 45%, rgba(90, 50, 0, 0.2) 100%);
 }
 
+/* Der Ticketknopf trägt auch in Black Ice das Lunar-Gelb statt Gold (Wunsch
+   Bobbo, 18.12.2026), ohne Goldglanz. Form und Schrift wie alle Knöpfe.
+   Werte wie in tokens.css für Violett-Nacht, dort tut die Klasse nichts. */
+:root:has([data-thema="blackice"]) .lunar-knopf {
+  --signal: #ffe14a;
+  --signal-hover: #fff09a;
+}
+
 /* Das Akzentwort ohne Balken, einfach in Gold */
 :root:has([data-thema="blackice"]) .akzentwort {
   padding: 0;

@@ -192,6 +192,10 @@ zurückholen.
   `<EisSchrift text=… />` zeichnet „BLACK ICE“ als SVG, gefüllt mit
   `eis-schrift.webp`. Das Bild ist fertig gefärbt, damit das Handy keine
   Mischmodi rechnet.
+- **Ticketknopf im Lunar-Gelb** `#ffe14a` statt Gold (Wunsch Bobbo 18.12.),
+  nur die Farbe, Form und Schrift wie die anderen. `<Knopf ticket>` bzw.
+  Klasse `lunar-knopf` (globals.css), an allen Knöpfen zum Ticketkauf und
+  „Tickets“ in der Kopfzeile. Alle anderen Knöpfe bleiben gold.
 - **Logo** violett-gold, ohne Sterne: von Bobbo am 18.12. geliefert
   (`assets/logo/lunar-blackice-quelle.webp`), nur freigestellt. Daraus
   `public/logo/*-blackice.png` (`eisblock.py`, im Slogan-Logo mit derselben

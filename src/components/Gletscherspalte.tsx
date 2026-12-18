@@ -281,7 +281,7 @@ export function Gletscherspalte({
                 ))}
                 {k.knopf ? (
                   <div className={css.knopf}>
-                    <Knopf href={k.knopf.href} groesse="gross" data-messen="spalte_tickets" data-eisbruch>
+                    <Knopf href={k.knopf.href} groesse="gross" ticket data-messen="spalte_tickets" data-eisbruch>
                       {k.knopf.text}
                     </Knopf>
                   </div>
