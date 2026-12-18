@@ -28,6 +28,11 @@ ZIELE = ["assets/wallet", "public/wallet"]
 NACHT = (34, 10, 79, 255)
 
 
+# Black Ice (18.12.2026): eigener Satz in public/wallet/blackice, damit der
+# Standard-Look unangetastet bleibt. Aufruf erzeugt immer beide.
+EIS = False
+
+
 def lade(name: str) -> Image.Image:
     return Image.open(os.path.join(QUELLE, name)).convert("RGBA")
 
@@ -59,6 +64,8 @@ def schreibe(bild: Image.Image, name: str) -> None:
 def verlauf(breite: int, hoehe: int) -> Image.Image:
     """Der violette Himmel: von Violett oben links zur Nacht unten rechts."""
     oben, mitte, unten = (138, 77, 255), (91, 33, 201), (34, 10, 79)
+    if EIS:
+        oben, mitte, unten = (58, 28, 128), (26, 13, 52), (10, 4, 19)
     bild = Image.new("RGBA", (breite, hoehe))
     px = bild.load()
     for y in range(hoehe):
@@ -76,8 +83,8 @@ def main() -> None:
     for ziel in ZIELE:
         os.makedirs(ziel, exist_ok=True)
 
-    marke = lade("mark-farbig.png")   # gelbe Sichel mit rosa Sternen
-    voll = lade("lunar-farbig.png")   # Lockup mit Schriftzug
+    marke = lade("mark-blackice.png" if EIS else "mark-farbig.png")   # gelbe Sichel mit rosa Sternen
+    voll = lade("lunar-blackice.png" if EIS else "lunar-farbig.png")   # Lockup mit Schriftzug
 
     print("Symbol (auf Nacht, damit es auf hellem Grund sichtbar bleibt):")
     for faktor, endung in ((1, ""), (2, "@2x"), (3, "@3x")):
@@ -108,3 +115,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    EIS, NACHT, ZIELE = True, (10, 4, 19, 255), ["public/wallet/blackice"]
+    main()
+    auf_flaeche(lade("mark-blackice.png"), 180, 180, NACHT, 0.74).save(
+        os.path.join(QUELLE, "symbol-blackice.png"), "PNG", optimize=True)

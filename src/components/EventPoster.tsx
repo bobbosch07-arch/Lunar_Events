@@ -1,6 +1,4 @@
 import { Stern } from "./Deko";
-import { EisMond } from "./EisMond";
-import { istBlackIce } from "@/lib/look";
 import css from "./EventPoster.module.css";
 
 type Props = {
@@ -20,8 +18,7 @@ type Props = {
 export function EventPoster({ titel, zeile }: Props) {
   return (
     <div className={css.poster} aria-hidden="true">
-      {/* Black Ice: der gefrorene Mond vom Plakat statt der Sichel */}
-      {istBlackIce ? <EisMond className={css.eisMond} /> : <span className={`sichel ${css.sichel}`} />}
+      <span className={`sichel ${css.sichel}`} />
       <Stern className={css.sternGross} />
       <Stern className={css.sternKlein} />
       <div className={css.unten}>

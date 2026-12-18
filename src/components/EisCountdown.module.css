@@ -1,5 +1,4 @@
-/* Eis-Countdown (Black Ice): vier Eisblöcke aus Glas mit Raureif-Rand,
-   Ziffern in der Eis-Schrift der Überschriften. */
+/* Eis-Countdown (Black Ice): vier ruhige Felder. */
 .countdown {
   display: flex;
   flex-direction: column;
@@ -29,40 +28,16 @@
   padding: var(--space-3) var(--space-2) var(--space-2);
   border-radius: var(--radius-md);
   border: 1px solid var(--linie-stark);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--eis-lavendel) 18%, transparent) 0%,
-    color-mix(in srgb, var(--nacht-950) 45%, transparent) 100%
-  );
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-/* Raureif am Rand, wie am Ticketkopf */
-.feld::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border: 14px solid transparent;
-  border-image: url("/blackice/frost-rand.webp") 30% round;
-  opacity: 0.55;
-  pointer-events: none;
+  background: color-mix(in srgb, var(--nacht-700) 70%, transparent);
 }
 
 .zahl {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: var(--fw-display);
   font-size: var(--fs-h2);
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
   color: var(--auf-grund);
-  background-image: var(--eis-fuellung);
-  background-size: 100% 100%, 6em 6em;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: var(--eis-text);
-  filter: var(--eis-kante);
 }
 
 .einheit {

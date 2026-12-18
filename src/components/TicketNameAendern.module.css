@@ -29,7 +29,7 @@
   padding: 2px 8px;
   border-radius: var(--radius-sm);
   background: var(--hl);
-  color: var(--tinte);
+  color: var(--auf-hl);
   font-family: var(--font-display);
   font-weight: var(--fw-display);
   font-size: var(--fs-caption);

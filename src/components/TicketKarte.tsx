@@ -55,7 +55,7 @@ export async function TicketKarte({ ticket }: { ticket: TicketAnzeige }) {
       <div className={css.kopf}>
         <Logo ton="farbig" hoehe={30} />
         <span
-          className={`${css.typ} vereist ${ticket.art === "vip" ? css.typVip : ""} ${
+          className={`${css.typ} ${ticket.art === "vip" ? css.typVip : ""} ${
             entwertet ? css.entwertetMarke : ""
           }`}
         >
@@ -100,11 +100,15 @@ export async function TicketKarte({ ticket }: { ticket: TicketAnzeige }) {
         {/* Cosmos (01.10.2026): ein Funkeln auf der Abrisskante, ein
             Ringplanet angeschnitten in der Ecke. Beide liegen nie über Text
             oder dem QR-Code; die Kamera am Einlass soll nichts anderes sehen.
-            Black Ice: Eis-Funkeln und ein Kristall statt Stern und Planet. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={istBlackIce ? "/blackice/funkeln-1.webp" : "/cosmos/sparkle-yellow.svg"} alt="" aria-hidden="true" className={css.funkeln} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={istBlackIce ? "/blackice/kristall-1.webp" : "/cosmos/planet-ringed.svg"} alt="" aria-hidden="true" className={css.planet} />
+            Black Ice kommt ohne aus. */}
+        {istBlackIce ? null : (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/cosmos/sparkle-yellow.svg" alt="" aria-hidden="true" className={css.funkeln} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/cosmos/planet-ringed.svg" alt="" aria-hidden="true" className={css.planet} />
+          </>
+        )}
         <div
           className={css.code}
           // Das SVG stammt aus der QR-Bibliothek auf dem Server, nicht aus

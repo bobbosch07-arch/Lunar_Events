@@ -1,3 +1,4 @@
+import { istBlackIce } from "@/lib/look";
 import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -23,7 +24,9 @@ export function appleEingerichtet(): boolean {
 
 /** Die Bilder liegen unter public/, damit sie im Deployment landen. */
 async function bilder(): Promise<Record<string, Buffer>> {
-  const ordner = join(process.cwd(), "public", "wallet");
+  const ordner = istBlackIce
+    ? join(process.cwd(), "public", "wallet", "blackice")
+    : join(process.cwd(), "public", "wallet");
   const namen = [
     "icon.png",
     "icon@2x.png",

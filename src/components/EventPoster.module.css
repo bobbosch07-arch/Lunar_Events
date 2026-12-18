@@ -69,10 +69,10 @@
   text-transform: uppercase;
 }
 
-.poster .eisMond {
-  position: absolute;
-  z-index: 0;
-  width: 62cqi;
-  right: -12cqi;
-  top: -8cqi;
+/* Black Ice: die Sichel ganz im Bild, violett-golden wie im Logo */
+:global(:root:has([data-thema="blackice"])) .poster .sichel {
+  width: 46cqi;
+  right: 8cqi;
+  top: 8cqi;
+  background: linear-gradient(170deg, #7a3cff 15%, #cdb6ea 52%, #e9b552 85%);
 }

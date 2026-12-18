@@ -43,9 +43,10 @@
     "lineupSr": "Line-up: {namen}."
   },
   "start": {
-    "eisKapitel": "Chapter 2:",
+    "eisKnopf": "Buy tickets",
+    "eisEinlass": "Doors {zeit}",
+    "eisBeginn": "Starts {zeit}",
     "eisTitel": "Black Ice",
-    "eisBand": "the winter edition.",
     "heroTitel": "See you\nafter <akzent>dark.</akzent>",
     "heroText": "Selected nights in Darmstadt.",
     "heroCta": "Discover events",

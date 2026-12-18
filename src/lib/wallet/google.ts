@@ -1,3 +1,4 @@
+import { istBlackIce } from "@/lib/look";
 import { createSign } from "node:crypto";
 import { PASS_FARBEN, type PassDaten } from "./typen";
 import { eigeneAdresse } from "../stripe";
@@ -113,7 +114,7 @@ export async function stelleClassSicher(event: {
       ...(event.einlass ? { doorsOpen: event.einlass } : {}),
     },
     logo: {
-      sourceUri: { uri: `${eigeneAdresse()}/wallet/logo@3x.png` },
+      sourceUri: { uri: `${eigeneAdresse()}/wallet/${istBlackIce ? "blackice/" : ""}logo@3x.png` },
       contentDescription: {
         defaultValue: { language: "de-DE", value: "Lunar Events" },
       },

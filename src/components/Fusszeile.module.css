@@ -2,7 +2,7 @@
    anzusetzen. */
 .fuss {
   background:
-    url("/cosmos/stardust-tile.svg") 0 0 / 480px 480px repeat,
+    var(--sternenstaub) 0 0 / 480px 480px repeat,
     linear-gradient(to bottom, transparent 0, var(--nacht-950) var(--uebergang));
   color: var(--text-on-dark-muted);
   padding-block: var(--space-20) var(--space-10);

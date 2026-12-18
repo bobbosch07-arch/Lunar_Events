@@ -14,7 +14,7 @@
   background: var(--grund-2) var(--sternenstaub) 0 0 / 320px 320px repeat;
   color: var(--text-on-dark);
   border-radius: var(--radius-lg);
-  box-shadow: 6px 6px 0 var(--hl);
+  box-shadow: var(--kartenkante, 6px 6px 0 var(--hl));
 }
 
 .titel {

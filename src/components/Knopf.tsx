@@ -33,7 +33,7 @@ function klassen(
   return [
     css.knopf,
     css[stil],
-    // Black Ice: gelbe Knöpfe liegen unter Raureif (globals.css, .vereist)
+    // Black Ice: Goldglanz (globals.css, .vereist)
     stil === "primaer" || stil === "hell" ? "vereist" : null,
     groesse !== "normal" ? css[groesse] : null,
     voll ? css.voll : null,

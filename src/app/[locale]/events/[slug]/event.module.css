@@ -458,3 +458,32 @@
     gap: var(--space-10);
   }
 }
+
+/* ---------- Black Ice ---------- */
+:global(:root:has([data-thema="blackice"])) .posterRahmen {
+  box-shadow: 0 0 0 1px var(--linie);
+}
+
+/* Ohne Foto steht der Eisblock frei, ohne Rahmen und Karte */
+:global(:root:has([data-thema="blackice"])) .ohneRahmen {
+  aspect-ratio: auto;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+
+.eisblock {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .eisblock {
+    width: min(100%, 46svh);
+    margin: 0 auto -3rem;
+  }
+  /* Preis und Knopf stehen schon in der festen Leiste */
+  :global(:root:has([data-thema="blackice"])) .heroKnopf {
+    display: none;
+  }
+}

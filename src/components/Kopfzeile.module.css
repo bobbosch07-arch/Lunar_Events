@@ -17,7 +17,7 @@
   padding: 0 8px 0 14px;
   border: 1px solid var(--linie);
   border-radius: var(--radius-lg);
-  background: rgba(20, 6, 46, 0.42);
+  background: color-mix(in srgb, var(--nacht-950) 42%, transparent);
   backdrop-filter: blur(14px) saturate(1.2);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   transition: background-color var(--dur-langsam) var(--ease);
@@ -25,7 +25,7 @@
 
 /* Nach dem Scrollen und mit offenem Menü: dicht, damit nichts durchscheint */
 .dicht .kasten {
-  background: rgba(20, 6, 46, 0.9);
+  background: color-mix(in srgb, var(--nacht-950) 90%, transparent);
 }
 
 .reihe {
@@ -261,7 +261,8 @@
   .rechts .punkt:not(.ticketPunkt) {
     display: none;
   }
-  .rechts {
+  .mitte + .rechts {
+    margin-left: auto;
     gap: var(--space-2);
   }
   /* Auf dem Handy als Symbol: gleiche Stelle, gleiches Ziel */
@@ -290,4 +291,27 @@
   .schubladeOffen {
     display: flex;
   }
+}
+
+/* ---------- Black Ice: kein Kasten, solange man oben ist ---------- */
+:global(:root:has([data-thema="blackice"])) .punkt,
+:global(:root:has([data-thema="blackice"])) .sprachWahl,
+:global(:root:has([data-thema="blackice"])) .ticketsKnopf {
+  font-family: var(--font-body);
+  font-weight: var(--fw-bold);
+}
+
+:global(:root:has([data-thema="blackice"])) .ticketsKnopf {
+  border-radius: var(--knopf-radius);
+}
+
+:global(:root:has([data-thema="blackice"])) .kopf:not(.dicht) .kasten {
+  border-color: transparent;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:global(:root:has([data-thema="blackice"])) .menuKnopf {
+  border-color: transparent;
 }

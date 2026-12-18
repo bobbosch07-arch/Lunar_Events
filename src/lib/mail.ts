@@ -1,4 +1,4 @@
-import { inEisFarben } from "@/lib/look";
+import { inEisFarben, istBlackIce } from "@/lib/look";
 import { eigeneAdresse } from "./stripe";
 import { ANGEBOT_STUNDEN } from "./typen";
 
@@ -239,7 +239,21 @@ export async function pruefeVersand(): Promise<Versandpruefung> {
  */
 function huelle(inhalt: string): string {
   // Black Ice (src/lib/look.ts): dieselbe Mail, Nachtfarben gegen Eis getauscht.
-  return inEisFarben(huelleViolett(inhalt));
+  const html = huelleViolett(inhalt);
+  if (!istBlackIce) return html;
+  // Black Ice ist ruhig: Logo in Violett-Gold, keine Cosmos-Bilder, keine
+  // harten Schattenkanten, runde goldene Knöpfe.
+  return inEisFarben(
+    html
+      .replace(/\/logo\/lunar-farbig\.png" width="110" height="70"/g, '/logo/lunar-blackice.png" width="110" height="79"')
+      .replace(/\/logo\/mark-farbig\.png/g, "/logo/mark-blackice.png")
+      .replace(/<img src="[^"]*\/mail\/[^"]*"[^>]*>/g, "")
+      .replace(/ background="[^"]*\/mail\/[^"]*"/g, "")
+      .replace(/background-image:url\('[^']*\/mail\/[^']*'\);background-repeat:repeat;/g, "")
+      .replace(/border-(?:right|bottom):[45]px solid #ff8fd6;?/g, "")
+      .replace(/background:#ffe14a;border-radius:3px/g, "background:#ffe14a;border-radius:999px")
+      .replace(/border-radius:(3px 3px 0 0|[34]px)/g, (_, r) => (r.includes(" ") ? "border-radius:12px 12px 0 0" : "border-radius:12px")),
+  );
 }
 
 function huelleViolett(inhalt: string): string {

@@ -102,13 +102,13 @@
 }
 
 /* Black Ice: Eisleiste (Wunsch 16.12.2026). Erscheint wie bisher erst ab
-   70 % (LEISTE_AB), wächst beim Laden aus dem Nichts und ist mit der
-   Eistextur gefüllt; ab 80 % bleibt die Zahl in Warnfarbe. Ohne Preis der
+   70 % (LEISTE_AB), wächst beim Laden aus dem Nichts und läuft von
+   Violett nach Gold; ab 80 % bleibt die Zahl in Warnfarbe. Ohne Preis der
    nächsten Phase (Ticketauswahl). */
 :global(:root:has([data-thema="blackice"])) .standBalken {
   position: relative;
-  height: 12px;
-  border-radius: var(--radius-sm);
+  height: 8px;
+  border-radius: var(--radius-pille);
   background: color-mix(in srgb, var(--nacht-950) 55%, transparent);
   box-shadow: inset 0 0 0 1px var(--linie-stark);
 }
@@ -116,23 +116,10 @@
 :global(:root:has([data-thema="blackice"])) .standFuellung,
 :global(:root:has([data-thema="blackice"])) .standFast .standFuellung {
   position: relative;
-  border-radius: var(--radius-sm);
-  background-image: var(--eis-fuellung);
-  background-size: 100% 100%, 7em 7em;
+  border-radius: var(--radius-pille);
+  background: linear-gradient(90deg, var(--violett-400), var(--mondgelb-500));
   transform-origin: left center;
   animation: eis-leiste 1100ms var(--ease-aus) both;
-}
-
-/* Glanzkante am Ende der Füllung: dort wächst das Eis */
-:global(:root:has([data-thema="blackice"])) .standFuellung::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 3px;
-  background: var(--eis-weiss);
-  opacity: 0.85;
 }
 
 @keyframes eis-leiste {

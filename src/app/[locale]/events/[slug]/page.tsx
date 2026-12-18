@@ -29,6 +29,8 @@ import { EventPoster } from "@/components/EventPoster";
 import { Laufband } from "@/components/Laufband";
 import { Eckzeichen, Kosmos, Stern, akzent } from "@/components/Deko";
 import { EisCountdown } from "@/components/EisCountdown";
+import { Eisblock } from "@/components/Eisblock";
+import { TicketLeiste } from "@/components/TicketLeiste";
 import { istBlackIce } from "@/lib/look";
 import css from "./event.module.css";
 
@@ -146,7 +148,7 @@ export default async function EventSeite({ params, searchParams }: Props) {
       <a href="#inhalt" className="sprunglink">
         Zum Inhalt springen
       </a>
-      {!vergangen ? <Laufband events={[event]} /> : null}
+      {!vergangen && !istBlackIce ? <Laufband events={[event]} /> : null}
       {/* "Tickets" oben springt wie der Knopf im Hero zur Ticketauswahl
           und nimmt das Promoter-Kürzel mit. */}
       <Kopfzeile ueberHero ticketZiel={ticketsZiel} />
@@ -216,7 +218,7 @@ export default async function EventSeite({ params, searchParams }: Props) {
               ) : null}
             </div>
 
-            <div className={css.posterRahmen}>
+            <div className={`${css.posterRahmen} ${istBlackIce && !bild ? css.ohneRahmen : ""}`}>
               {bild ? (
                 <Image
                   src={bildUrl(bild.pfad)}
@@ -227,14 +229,18 @@ export default async function EventSeite({ params, searchParams }: Props) {
                   className={css.posterBild}
                   style={{ objectPosition: bild.fokus ?? "center" }}
                 />
+              ) : istBlackIce ? (
+                <Eisblock className={css.eisblock} sizes="(max-width: 900px) 92vw, 440px" />
               ) : (
                 <EventPoster titel={event.titel} zeile={`${event.ort.name} · ${event.ort.stadt}`} />
               )}
-              <span className={css.datum} aria-hidden="true">
-                <b>{tag}</b>
-                <span>{monat}</span>
-              </span>
-              {sticker ? (
+              {istBlackIce ? null : (
+                <span className={css.datum} aria-hidden="true">
+                  <b>{tag}</b>
+                  <span>{monat}</span>
+                </span>
+              )}
+              {sticker && (!istBlackIce || hinweis === "ausverkauft") ? (
                 <span className={`sticker ${css.heroSticker}`}>
                   {sticker[0]}
                   <br />
@@ -373,6 +379,14 @@ export default async function EventSeite({ params, searchParams }: Props) {
         ) : null}
       </main>
 
+      {istBlackIce && !vergangen && guenstigste !== null ? (
+        <TicketLeiste
+          preis={`ab ${preisText(guenstigste, locale)}`}
+          knopf={t("ticketsKaufen")}
+          ziel={ticketsZiel}
+          messen="event_leiste"
+        />
+      ) : null}
       <Fusszeile />
     </>
   );

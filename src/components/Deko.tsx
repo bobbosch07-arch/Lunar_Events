@@ -9,6 +9,7 @@ import { istBlackIce } from "@/lib/look";
  */
 
 export function Stern({ className }: { className?: string }) {
+  if (istBlackIce) return null;
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z" />
@@ -46,14 +47,6 @@ export function Eckzeichen({ name, className }: { name: keyof typeof SYMBOLE; cl
   );
 }
 
-/** Black Ice: Funkeln aus Eis (public/blackice), Planeten blendet CSS aus. */
-const EIS_FUNKELN: Partial<Record<KosmosTeil, string>> = {
-  "sparkle-cluster": "/blackice/funkeln-5.webp",
-  "sparkle-pink": "/blackice/funkeln-3.webp",
-  "sparkle-white": "/blackice/funkeln-2.webp",
-  "sparkle-yellow": "/blackice/funkeln-1.webp",
-};
-
 type KosmosTeil =
   | "black-hole" | "comet" | "moon-sickle" | "orbit-ring" | "planet-pink"
   | "planet-ringed" | "planet-violet" | "sparkle-cluster" | "sparkle-pink"
@@ -77,6 +70,8 @@ export function Kosmos({
   bewegung?: "twinkle" | "twinkle-langsam" | "float" | "spin";
   handy?: boolean;
 }) {
+  // Black Ice kommt ohne Deko aus, dort trägt der Eisblock allein
+  if (istBlackIce) return null;
   const klassen = [
     "cosmos-deco",
     bewegung === "twinkle" ? "cosmos-twinkle" : null,
@@ -88,9 +83,7 @@ export function Kosmos({
   ]
     .filter(Boolean)
     .join(" ");
-  // Im Black-Ice-Look funkelt Eis statt der Cosmos-Sterne
-  const quelle = (istBlackIce && EIS_FUNKELN[teil]) || `/cosmos/${teil}.svg`;
   // SVG ohne Optimierung: next/image brächte hier nichts außer Umwegen.
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={quelle} alt="" aria-hidden="true" className={klassen} />;
+  return <img src={`/cosmos/${teil}.svg`} alt="" aria-hidden="true" className={klassen} />;
 }

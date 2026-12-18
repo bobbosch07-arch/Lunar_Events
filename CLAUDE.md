@@ -159,100 +159,69 @@ Runden davor in `docs/redesign-boards*.html`.
   auf `:root` wird dort aufgelöst und wechselt auf Gelb nicht mit.
   Komponenten benutzen deshalb `var(--signal)` direkt.
 
-### Black Ice — Kapitel 2, Januar 2027 (seit 15.12.2026)
+### Black Ice — Kapitel 2, Januar 2027 (seit 15.12.2026, Umbau 18.12.2026)
 
 Dritter Look neben Violett-Nacht, für alle Gästeseiten, Ticketkarte, Mails,
 Wallet und Teilen-Bilder. **Violett-Nacht bleibt unser Standard** und ist
 nicht angefasst: Schalter `GAESTE_LOOK` in `src/lib/look.ts`
 (`"violett-nacht"` | `"blackice"`), zurück heißt umstellen und deployen.
-Entwürfe auf der Claude-Design-Leinwand „Black Ice“ (Frostchrom ausgebaut).
 
+**Am 18.12. dunkler und einfacher gemacht** (Vorlage und Wunsch Bobbo: „der
+Mond so eingefroren als einziges krasses Asset“, „bisschen dunkler und
+simpler“). Die Fassung davor (Gletscher, Schnee, Scherben, Raureif auf Gelb
+und Rosa, gelber Mond, Lila/Türkis/Dunkelblau) steht in Commit ad8119a; ihre
+Bilder liegen noch unbenutzt in `public/blackice`. Nichts davon ungefragt
+zurückholen.
+
+- **Ein Motiv: der Eisblock mit gefrorener Sichel** (`<Eisblock />`, Bild von
+  Bobbo in `assets/blackice/eisblock-quelle.webp`). Nur im Hero der
+  Startseite (`EisHero`), auf der Eventseite, solange es kein Eventfoto gibt,
+  und auf den Teilen-Bildern. `python scripts/eisblock.py` stellt ihn frei und
+  erzeugt auch die Füllung der Schrift und das Logo.
+- **Farben:** fast schwarzes Violett (`--nacht-950` `#050108` bis `-600`
+  `#211335`), Violett als Licht, **Gold (`#e3b75f`) = alles Anklickbare**,
+  Flieder statt Rosa. Kein Türkis, kein Pink, keine harten Schatten. Knöpfe
+  sind Pillen mit leichtem Goldverlauf (Klasse `vereist`). Flächen mit
+  `data-grund="gelb"|"rosa"` sind hier dunkle Karten.
+- **Literale Farben** stehen in `EIS_FARBEN` (look.ts: Mails, Teilen-Bilder,
+  Stripe über `inEisFarben()`), `PASS_FARBEN` (Wallet) und
+  `scripts/eisblock.py`. Wer ein Token ändert, zieht sie dort mit. Google
+  Wallet übernimmt die Farbe nur bei neuen Event-Klassen.
+- **Schrift:** Bebas Neue (`--font-schmal`, nur ein Schnitt, deshalb
+  `font-synthesis-weight: none`) für Überschriften, DM Sans 700 auf Knöpfen.
+  `<EisSchrift text=… />` zeichnet „BLACK ICE“ als SVG, gefüllt mit
+  `eis-schrift.webp`. Das Bild ist fertig gefärbt, damit das Handy keine
+  Mischmodi rechnet.
+- **Logo** violett-gold, ohne Sterne: von Bobbo am 18.12. geliefert
+  (`assets/logo/lunar-blackice-quelle.webp`), nur freigestellt. Daraus
+  `public/logo/*-blackice.png` (`eisblock.py`, im Slogan-Logo mit derselben
+  Sichel) sowie Browser-Symbol und Wallet-Bilder in `public/wallet/blackice`
+  (`wallet_bilder.py`, danach ausführen).
+- **`TicketLeiste`**: feste Leiste unten auf dem Handy (bis 900 px) mit
+  „ab“-Preis und Knopf, auf Start- und Eventseite. Sie verschwindet, sobald
+  die Ticketauswahl zu sehen ist, und liegt unter dem Cookie-Banner. Solange
+  es sie gibt, fehlt „Tickets“ in der Kopfzeile.
+- Im Black-Ice-Look aus: Laufband, Sterne und Cosmos-Deko, Sticker (außer
+  „Ausverkauft“), Countdown auf der Startseite. Eventkarten ohne Foto zeigen
+  die Sichel mit Verlauf violett-gold.
 - **Eingeschaltet** durch `<BlackIceLook />` im Layout: setzt
-  `data-thema="blackice"`, außer auf Personal-Pfaden und `/crew`. tokens.css
-  schreibt unter `:root:has([data-thema="blackice"])` nur die Nachtfarben,
-  Verläufe und Textstufen um; Gelb (alles Anklickbare) und Rosa bleiben, wie
-  auf dem Plakat. Alle `[data-grund]`-Flächen folgen von selbst.
-- **Farben seit 17.12.: Lila, Türkis, Dunkelblau** (Wunsch Bobbo, „bissl
-  blauer“). Die Nacht ist Dunkelblau mit lila Unterton (`--nacht-950`
-  `#03061a` bis `--nacht-600` `#1c2660`), Türkis kommt als Eislicht dazu
-  (`--eis-tuerkis` `#5fe0e6`: Himmel, Schrift-Füllung nach unten, Schein um
-  Mond und Blöcke), Lila bleibt in Lavendel, Kante und Poster. Dieselben
-  Werte stehen als Literale in `EIS_FARBEN` (look.ts, für Mails und
-  Teilen-Bilder), `PASS_FARBEN` (Wallet), `globals.css` (`.eis-gletscher`,
-  Nebel, Sichel, Scherben), `EisSchrift` und `EisMond`. Wer eine Stufe
-  ändert, zieht sie dort mit.
-- **Gelb und Rosa eingefroren** (17.12., Wunsch Bobbo: „stechen sehr stark
-  raus“). Über der Farbe liegt eine Eisschicht aus Hintergrundbildern
-  (`--eis-frost` in globals.css): kühler Schleier, glattes Eis
-  (`eis-glanz.webp`), Raureif (`frost-flaeche.webp`), auf Knöpfen und
-  gelben Karten dazu Raureif vom Rand (`frost-rahmen.webp`). Quellen in
-  Graustufen von Bobbo in `assets/blackice/*-quelle.webp`, daraus macht
-  `python scripts/eis_frost.py` blasse Eisbilder mit Alphakanal (Farbe dort
-  einstellbar, Fläche und Glanz gespiegelt zur nahtlosen Kachel). Gilt für
-  `.sticker`, `.akzentwort`, `[data-grund="gelb"|"rosa"]` und alles mit der
-  Klasse **`vereist`**: gelbe Knöpfe (`Knopf`, primaer/hell), „Tickets“ in der
-  Kopfzeile, Laufband, Datum und „VIP frei“ der Eventkarte, Typ-Marke der
-  Ticketkarte. Wer eine neue gelbe oder rosa Fläche baut, setzt `vereist`.
-  Keine Pseudo-Elemente, keine Mischmodi, damit das Handy es einmal malt.
-  Der gelbe Mond (`EisMond`, SVG) trägt dieselben Lagen als SVG-Muster,
-  auf den Kreis beschnitten, zum Rand hin dichter.
-- **Eis-Schrift:** h1, h2, `.display`, `.hero-titel` bekommen Verlauf in der
-  Schrift und rosa-violette Kante als `drop-shadow` (text-shadow würde über
-  die ausgeschnittene Füllung gemalt). Auf Gelb/Rosa aus (`--eis-*`).
-  Große Schriftzüge: `<EisSchrift text=… />` (SVG, Füllung aus
-  `eis-textur.webp`). **Keine Eiszapfen an Schrift und Seitentiteln**
-  (Wunsch Bobbo 15.12., nach mehreren Runden): Die letzte Fassung mit
-  Zapfen je Wort steht in Commit 22564a5, die Bilder nur noch in `assets`.
-- **Nebel und Schnee** hinter der Seite (`.eis-himmel`, nur `transform`
-  animiert), Raureif statt Sternenstaub, Cosmos-Planeten aus (Funkeln
-  bleibt).
-- **Gletscher-Eis als Grund** (Wunsch Niklas 15.12., „black lila ice
-  gletscher“): Textur von Bobbo (`assets/blackice/gletscher-quelle.webp`,
-  ausgeliefert `public/blackice/gletscher.webp`, Hochformat
-  `gletscher-hochkant.webp`) als unterste Ebene in `.eis-himmel`
-  (`.eis-gletscher`), abgedunkelt. **Seit 17.12. umgefärbt** mit
-  `python scripts/gletscher_farbe.py` (Pillow, numpy): Die Quelle ist ganz
-  violett, gefärbt wird nach Helligkeit wie Licht im Eis (Lichter türkis,
-  Mitten blau, Schatten lila), dazu weiche Flecken. Fest eingebacken statt
-  `hue-rotate`, das das Handy bei jedem Bild rechnen müsste. Damit
-  sie durchscheint, sind `--verlauf-himmel`, die Nacht-Flächen (58 %) und der
-  Teaser-Grund (Leinwand und `.eisBuehne`) halb durchsichtig. Die Leinwand
-  leert dafür jedes Bild (`clearRect`), sonst deckten die Schichten zu.
-- **Bilder von Bobbo/Niklas** (15.12., per ChatGPT erzeugt, Quellen in
-  `assets/blackice/*-quelle.webp`, ausgeliefert in `public/blackice/`):
-  `eis-textur` (Füllung aller Eis-Überschriften, auch `--eis-fuellung`),
-  `zapfen-gruppe-1…4` (EisMond; die Zapfenreihen `zapfen-fein`,
-  `zapfen-reihe`, `zapfen-fransen` liegen nur in `assets`),
-  `gletscher-hochkant` (Hochformat), `scherbe-*` (schweben am Rand ab
-  1280 px, `.eis-scherbe`), `funkeln-*` (statt der Cosmos-Sterne,
-  `EIS_FUNKELN` in `Deko.tsx`), `schneeflocke-*` → `schnee-flocken.webp`
-  (Kachel für den fallenden Schnee), `frost-rand` (Raureif: Ticketkopf als
-  schmaler Rand über `border-image`, Eventkarten-Poster als ganzes Bild),
-  auf der Ticketkarte `funkeln-1` und `kristall-1` statt Stern und Planet.
-  Unbenutzt bisher: `kristall-2`, `farn`. Nichts davon liegt über dem QR-Code.
-- **Ohne CSS-Variablen** (Mails, Teilen-Bilder): `inEisFarben()` /
-  `EIS_FARBEN` in `look.ts` tauschen jede Nachtfarbe gegen ihr Eis — für
-  Mails an einer Stelle (`huelle()`). Wallet: `PASS_FARBEN` je Look; Google
-  übernimmt die Farbe nur bei neuen Event-Klassen.
-- **Teaser:** `LOCH_LOOK` in `pause.ts` wählt das Loch (`SchwarzesLochEis`,
-  oben „Kapitel 2: BLACK ICE“, gelbe Insider-Box). Das alte Loch bleibt.
+  `data-thema="blackice"`, außer auf Personal-Pfaden und `/crew`.
+- **Teaser:** `LOCH_LOOK` in `pause.ts` wählt das Loch (`SchwarzesLochEis`).
 - **Ideenliste Black Ice (16.12.2026, „alles nach und nach“).** Bobbo hat
   für Black Ice **Countdown und Scroll-Effekt ausdrücklich erlaubt**, obwohl
   das Briefing beides ausschließt („keine Countdown-Uhren“, „Dauerbewegung“);
   beides mit einfacher Fassung für schwache Handys und „Bewegung
   reduzieren“. Gebaut:
-  - **`EisCountdown`**: Eisblöcke mit Raureif, zählt bis zum echten Beginn
-    des Events (nie bis zu einem Verkaufsende), auf der Startseite fürs
-    nächste Event, auf der Eventseite fürs eigene. Ohne Event keiner, nach
-    Beginn weg. Nur mit `istBlackIce`.
+  - **`EisCountdown`**: seit 18.12. schlicht und nur noch auf der Eventseite, zählt bis zum echten Beginn
+    des Events (nie bis zu einem Verkaufsende). Nach Beginn weg. Nur mit `istBlackIce`.
   - **`EisBruch`** (in `BlackIceLook`): Alles mit `data-eisbruch` bricht beim
     Antippen 240 ms lang (feine Risse vom Tippunkt aus, `eisRisse()`, Scherben fliegen, Android vibriert,
     iPhone kann das nicht), dann läuft der Klick normal weiter. Gesetzt an
     „Tickets“ in der Kopfzeile (die klebt oben, ist also immer sichtbar),
     „Tickets sichern“ und „Tickets kaufen“. Bei „Bewegung reduzieren“ und
     Klicks mit Zusatztaste nichts.
-  - **Eisleiste**: die Verkaufsleiste der Ticketauswahl, mit Eistextur
-    gefüllt, wächst beim Laden. Erst ab 70 % wie bisher (`LEISTE_AB`,
+  - **Eisleiste**: die Verkaufsleiste der Ticketauswahl, violett
+    nach gold, wächst beim Laden. Erst ab 70 % wie bisher (`LEISTE_AB`,
     bestätigt 16.12.), und sie nennt **keinen Preis der nächsten Phase** mehr
     („Danach Standard“, `fomoDanachEis`). Im Standard-Look bleibt alles alt.
   - **`Gletscherspalte`** („INTO THE ICE.“, Startseite, zwischen Hero und

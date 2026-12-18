@@ -11,7 +11,7 @@
   min-height: var(--tap);
   padding: 14px 26px;
   border: var(--knopf-rand) solid transparent;
-  border-radius: var(--radius-md);
+  border-radius: var(--knopf-radius);
   font-family: var(--knopf-font);
   font-size: var(--knopf-fs);
   font-weight: var(--knopf-gewicht);

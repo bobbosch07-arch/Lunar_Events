@@ -17,7 +17,7 @@
 
 /* Abgedunkelt, nicht verschwommen — das Briefing schließt Glaseffekte aus. */
 .fenster::backdrop {
-  background: rgba(20, 6, 46, 0.72);
+  background: color-mix(in srgb, var(--nacht-950) 72%, transparent);
   animation: abdunkeln 220ms var(--ease);
 }
 

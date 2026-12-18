@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { istBlackIce } from "@/lib/look";
 
 /**
  * Das Logo als Bild. Seit 30.09.2026 gibt es das farbige Logo für
@@ -7,16 +8,18 @@ import Image from "next/image";
  * Die alten Einfärbungen (ivory, navy, gold) bleiben für den klassischen
  * Look der Personal-Werkzeuge. Nichts davon wird zur Laufzeit gefärbt
  * oder verzerrt.
+ * Black Ice (18.12.2026): eigenes Logo von Bobbo in Violett-Gold, ohne
+ * Sterne, mit scripts/eisblock.py nur freigestellt und zugeschnitten.
  */
 const DATEIEN = {
-  farbig: { src: "/logo/lunar-farbig.png", verhaeltnis: 718 / 456 },
+  farbig: { src: istBlackIce ? "/logo/lunar-blackice.png" : "/logo/lunar-farbig.png", verhaeltnis: istBlackIce ? 969 / 693 : 718 / 456 },
   ivory: { src: "/logo/lunar-ivory.png", verhaeltnis: 1 },
   navy: { src: "/logo/lunar-navy.png", verhaeltnis: 1 },
   gold: { src: "/logo/lunar-gold-flat.png", verhaeltnis: 1 },
 } as const;
 
 const MARKEN = {
-  farbig: { src: "/logo/mark-farbig.png", verhaeltnis: 263 / 268 },
+  farbig: { src: istBlackIce ? "/logo/mark-blackice.png" : "/logo/mark-farbig.png", verhaeltnis: istBlackIce ? 416 / 409 : 263 / 268 },
   ivory: { src: "/logo/mark-ivory.png", verhaeltnis: 512 / 317 },
   gold: { src: "/logo/mark-gold.png", verhaeltnis: 512 / 317 },
 } as const;
@@ -62,7 +65,7 @@ export function Logo({
 export function SloganLogo({ hoehe = 64, className }: { hoehe?: number; className?: string }) {
   return (
     <Image
-      src="/logo/lunar-slogan.png"
+      src={istBlackIce ? "/logo/slogan-blackice.png" : "/logo/lunar-slogan.png"}
       alt="Lunar Events · See you after dark"
       width={Math.round((hoehe * 1044) / 389)}
       height={hoehe}

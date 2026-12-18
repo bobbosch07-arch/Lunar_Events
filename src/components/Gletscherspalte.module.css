@@ -16,7 +16,7 @@
 
 .titel {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: var(--fw-display);
   font-size: var(--fs-display);
   line-height: 0.95;
   text-transform: uppercase;
@@ -90,10 +90,7 @@
   isolation: isolate;
   border-radius: var(--radius-lg);
   background: var(--nacht-900);
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--eis-weiss) 34%, transparent),
-    0 0 36px -10px color-mix(in srgb, var(--eis-tuerkis, var(--eis-lavendel)) 45%, transparent),
-    0 24px 44px -20px color-mix(in srgb, var(--nacht-950) 90%, transparent);
+  box-shadow: 0 0 0 1px var(--linie-stark);
 }
 
 .inhalt {
@@ -135,32 +132,6 @@
   display: block;
 }
 
-/* Raureif und Eisglanz über dem Bild: oben Lila, unten Türkis */
-.frost {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 72% 68% at 50% 45%, transparent 52%, color-mix(in srgb, var(--eis-weiss) 28%, transparent) 100%),
-    linear-gradient(
-      165deg,
-      color-mix(in srgb, var(--eis-lavendel) 30%, transparent) 0%,
-      transparent 38%,
-      transparent 62%,
-      color-mix(in srgb, var(--eis-tuerkis, var(--eis-violett)) 30%, transparent) 100%
-    );
-  box-shadow: inset 0 0 28px color-mix(in srgb, var(--eis-weiss) 30%, transparent);
-}
-
-.frost::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 22px solid transparent;
-  border-image: url("/blackice/frost-rand.webp") 30% round;
-  opacity: 0.7;
-}
-
 /* DJ: ohne Namen ein großes Fragezeichen im Eis */
 .dj {
   position: absolute;
@@ -172,10 +143,7 @@
   gap: var(--space-2);
   padding: var(--space-5);
   text-align: center;
-  background:
-    radial-gradient(ellipse 62% 48% at 50% 52%, color-mix(in srgb, var(--hl) 30%, transparent), transparent 72%),
-    linear-gradient(180deg, color-mix(in srgb, var(--nacht-950) 30%, transparent), color-mix(in srgb, var(--nacht-950) 72%, transparent)),
-    url("/blackice/gletscher-hochkant.webp") center / cover;
+  background: var(--verlauf-poster);
 }
 
 .dj[data-mit-bild] {
@@ -193,16 +161,10 @@
 .djFrage,
 .djName {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: var(--fw-display);
   line-height: 1;
   text-transform: uppercase;
   color: var(--auf-grund);
-  background-image: var(--eis-fuellung);
-  background-size: 100% 100%, 6em 6em;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: var(--eis-text);
-  filter: var(--eis-kante);
 }
 
 .djFrage {
@@ -224,24 +186,8 @@
   gap: var(--space-2);
   padding: var(--space-6);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--linie-stark);
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--eis-lavendel) 16%, var(--nacht-900)) 0%,
-    color-mix(in srgb, var(--nacht-950) 92%, transparent) 100%
-  );
-  box-shadow: var(--schatten-hoch);
-}
-
-.karte::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border: 18px solid transparent;
-  border-image: url("/blackice/frost-rand.webp") 30% round;
-  opacity: 0.45;
-  pointer-events: none;
+  border: 1px solid var(--linie);
+  background: var(--nacht-700);
 }
 
 .karte[data-art="tickets"] {
@@ -262,17 +208,11 @@
 
 .wert {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: var(--fw-display);
   font-size: var(--fs-h2);
   line-height: 1.1;
   text-transform: uppercase;
   color: var(--auf-grund);
-  background-image: var(--eis-fuellung);
-  background-size: 100% 100%, 6em 6em;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: var(--eis-text);
-  filter: var(--eis-kante);
 }
 
 .zusatz {

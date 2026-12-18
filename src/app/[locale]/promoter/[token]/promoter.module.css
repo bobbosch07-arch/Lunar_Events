@@ -219,7 +219,7 @@
   padding: var(--space-5);
   border-radius: var(--radius-lg);
   background: var(--grund-2) var(--sternenstaub) 0 0 / 320px 320px repeat;
-  box-shadow: 6px 6px 0 var(--hl);
+  box-shadow: var(--kartenkante, 6px 6px 0 var(--hl));
 }
 
 .staffelZahl {
@@ -287,7 +287,7 @@
 }
 
 .stufeHaken {
-  color: var(--hl);
+  color: var(--hl-text);
   font-weight: var(--fw-bold);
 }
 

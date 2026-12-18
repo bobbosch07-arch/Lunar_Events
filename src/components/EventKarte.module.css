@@ -38,18 +38,18 @@
   transform: scale(1.03);
 }
 
-/* Black Ice: Raureif am Rand des Posters, über dem Bild, unter Datum und
-   Marke (die liegen auf z-index 3). */
-:global(:root:has([data-thema="blackice"])) .bildfeld::before {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  /* Als Ganzes darübergelegt wie eine gefrorene Scheibe; die Mitte mit
-     Titel und Mond bleibt frei. */
-  background: url("/blackice/frost-rand.webp") center / 100% 100% no-repeat;
-  opacity: 0.85;
-  pointer-events: none;
+/* Black Ice: ruhige Karte, kein harter Schatten */
+:global(:root:has([data-thema="blackice"])) .karte {
+  box-shadow: inset 0 0 0 1px var(--linie);
+}
+
+:global(:root:has([data-thema="blackice"])) .karte:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1px var(--border-gold);
+}
+
+:global(:root:has([data-thema="blackice"])) .datum {
+  border-radius: var(--radius-sm);
 }
 
 /* Das Datum als rosa Kasten, wie auf dem Poster */
@@ -167,7 +167,7 @@
   gap: var(--space-2);
   min-height: var(--tap);
   padding: 0 18px;
-  border-radius: var(--radius-md);
+  border-radius: var(--knopf-radius);
   background: var(--signal);
   color: var(--auf-signal);
   box-shadow: var(--knopf-versatz) var(--knopf-versatz) 0 var(--schatten-hart);

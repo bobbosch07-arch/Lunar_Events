@@ -44,7 +44,7 @@ export function EventKarte({ event, prioritaet = false, breit = false }: Props) 
           <EventPoster titel={event.titel} zeile={`${event.ort.name} · ${event.ort.stadt}`} />
         )}
 
-        <span className={`${css.datum} vereist`}>
+        <span className={css.datum}>
           <b>{tag}</b>
           <span>{monat}</span>
         </span>
@@ -83,7 +83,7 @@ export function EventKarte({ event, prioritaet = false, breit = false }: Props) 
               })()}
             </span>
           )}
-          <span className={css.cta}>
+          <span className={`${css.cta} vereist`}>
             <Stern className={css.ctaStern} />
             {t("ansehen")}
           </span>

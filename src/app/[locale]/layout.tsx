@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Syne, DM_Sans, Unbounded, Instrument_Serif } from "next/font/google";
+import { Bebas_Neue, Syne, DM_Sans, Unbounded, Instrument_Serif } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { BlackIceLook } from "@/components/BlackIceLook";
+import { istBlackIce } from "@/lib/look";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
@@ -24,6 +25,17 @@ const unbounded = Unbounded({
   subsets: ["latin"],
   weight: ["700", "800", "900"],
   variable: "--font-unbounded",
+  display: "swap",
+  // Solange Black Ice läuft, braucht sie kein Gast. Zurück auf
+  // Violett-Nacht: hier true, bei Bebas Neue false.
+  preload: false,
+});
+
+/** Schmale Versalien für Black Ice (18.12.2026). */
+const bebas = Bebas_Neue({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-schmal",
   display: "swap",
 });
 
@@ -76,7 +88,9 @@ export async function generateMetadata({
       locale: locale === "de" ? "de_DE" : "en_GB",
     },
     twitter: { card: "summary_large_image" },
-    icons: { icon: "/favicon.ico", apple: "/apple-icon.png" },
+    icons: istBlackIce
+      ? { icon: "/logo/symbol-blackice.png", apple: "/logo/symbol-blackice.png" }
+      : { icon: "/favicon.ico", apple: "/apple-icon.png" },
   };
 }
 
@@ -86,7 +100,7 @@ export async function generateMetadata({
  * wie ein Ladefehler.
  */
 export const viewport = {
-  themeColor: "#1a0840",
+  themeColor: istBlackIce ? "#0a0413" : "#1a0840",
   colorScheme: "dark",
 };
 
@@ -106,7 +120,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${unbounded.variable} ${instrumentSerif.variable} ${syne.variable} ${dmSans.variable}`}
+      className={`${unbounded.variable} ${bebas.variable} ${instrumentSerif.variable} ${syne.variable} ${dmSans.variable}`}
     >
       <body>
         <NextIntlClientProvider>

@@ -1,4 +1,4 @@
-import { inEisFarben } from "@/lib/look";
+import { inEisFarben, istBlackIce } from "@/lib/look";
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -31,8 +31,13 @@ export default async function Bild({
   const { slug } = await params;
   const event = await holeEvent(slug);
 
-  const marke = await readFile(join(process.cwd(), "public", "logo", "mark-farbig.png"));
-  const markeQuelle = `data:image/png;base64,${marke.toString("base64")}`;
+  // Black Ice: der Eisblock statt der Sichel, als JPG auf Schwarz (Satori kann kein WebP)
+  const marke = await readFile(
+    istBlackIce
+      ? join(process.cwd(), "public", "blackice", "eisblock-og.jpg")
+      : join(process.cwd(), "public", "logo", "mark-farbig.png"),
+  );
+  const markeQuelle = `data:image/${istBlackIce ? "jpeg" : "png"};base64,${marke.toString("base64")}`;
 
   const beginn = event ? new Date(event.beginn) : null;
   const teil = (o: Intl.DateTimeFormatOptions) =>
@@ -53,7 +58,7 @@ export default async function Bild({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 64,
-          background: inEisFarben("linear-gradient(160deg, #8a4dff 0%, #5b21c9 45%, #220a4f 100%)"),
+          background: istBlackIce ? "#050108" : inEisFarben("linear-gradient(160deg, #8a4dff 0%, #5b21c9 45%, #220a4f 100%)"),
           fontFamily: "sans-serif",
           color: "#f7f0ff",
         }}
@@ -61,10 +66,10 @@ export default async function Bild({
         {/* Die Sichel aus dem Logo, groß und rechts angeschnitten */}
         <img
           src={markeQuelle}
-          width={560}
-          height={570}
+          width={istBlackIce ? 576 : 560}
+          height={istBlackIce ? 630 : 570}
           alt=""
-          style={{ position: "absolute", right: -70, top: -60 }}
+          style={{ position: "absolute", right: istBlackIce ? -10 : -70, top: istBlackIce ? 0 : -60 }}
         />
 
         {event ? (
@@ -75,8 +80,8 @@ export default async function Bild({
               alignItems: "center",
               alignSelf: "flex-start",
               padding: "14px 18px 12px",
-              background: "#ff8fd6",
-              color: inEisFarben("#2a0b5e"),
+              background: istBlackIce ? "#2b1850" : "#ff8fd6",
+              color: istBlackIce ? "#eae0ff" : "#2a0b5e",
               lineHeight: 1,
             }}
           >
@@ -91,21 +96,21 @@ export default async function Bild({
             durchsichtig, die Kinder landen sonst nebeneinander statt
             untereinander. */}
         {event ? (
-          <div style={{ display: "flex", flexDirection: "column", gap: 14, maxWidth: 900 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14, maxWidth: istBlackIce ? 590 : 900 }}>
             <div
               style={{
                 fontSize: 24,
                 fontWeight: 700,
                 letterSpacing: 6,
                 textTransform: "uppercase",
-                color: "#ffe14a",
+                color: inEisFarben("#ffe14a"),
               }}
             >
               {`${event.kategorie} · ${event.ort.stadt}`}
             </div>
             <div
               style={{
-                fontSize: event.titel.length > 22 ? 78 : 104,
+                fontSize: istBlackIce ? (event.titel.length > 22 ? 64 : 88) : event.titel.length > 22 ? 78 : 104,
                 fontWeight: 900,
                 lineHeight: 0.98,
                 letterSpacing: -2,
@@ -149,11 +154,11 @@ export default async function Bild({
             <span
               style={{
                 padding: "12px 20px",
-                background: "#ffe14a",
+                background: inEisFarben("#ffe14a"),
                 color: inEisFarben("#2a0b5e"),
                 letterSpacing: 2,
-                borderRight: "6px solid #ff8fd6",
-                borderBottom: "6px solid #ff8fd6",
+                borderRight: istBlackIce ? "0" : "6px solid #ff8fd6",
+                borderBottom: istBlackIce ? "0" : "6px solid #ff8fd6",
               }}
             >
               {`ab ${preisText(event.ab_preis_cent, "de")}`}

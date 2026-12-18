@@ -1,0 +1,46 @@
+.leiste {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .leiste {
+    position: fixed;
+    z-index: 50; /* unter dem Cookie-Banner (60) */
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--rand-seite);
+    padding-bottom: max(var(--space-3), env(safe-area-inset-bottom));
+    border-top: 1px solid var(--linie);
+    background: var(--nacht-950);
+    transition:
+      transform var(--dur-langsam) var(--ease-aus),
+      visibility var(--dur-langsam);
+  }
+  .leiste[data-versteckt] {
+    transform: translateY(100%);
+    visibility: hidden;
+  }
+  .preis {
+    font-size: 1.25rem;
+    font-weight: var(--fw-medium);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--auf-grund);
+  }
+  .leiste > :global(a) {
+    flex: 0 1 260px;
+  }
+  .preis:only-child,
+  .leiste > :global(a):only-child {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leiste {
+    transition: none;
+  }
+}

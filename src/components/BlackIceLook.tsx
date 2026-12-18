@@ -9,7 +9,7 @@ const PERSONAL = /^\/(?:en\/)?(?:backoffice|kasse|einlass|crew|garderobe|plan|pa
 
 /**
  * Schaltet Black Ice ein (src/lib/look.ts): das versteckte Merkmal, an dem
- * tokens.css den Look festmacht, und der Nebel mit Schnee hinter der Seite.
+ * tokens.css den Look festmacht, und das schwache Licht hinter der Seite.
  * Rein dekorativ, liegt hinter allem und fängt keine Klicks.
  */
 export function BlackIceLook() {
@@ -19,18 +19,7 @@ export function BlackIceLook() {
     <>
       <span data-thema="blackice" hidden />
       <EisBruch />
-      <div className="eis-himmel" aria-hidden="true">
-        <div className="eis-gletscher" />
-        <div className="eis-nebel eis-nebel--eins" />
-        <div className="eis-nebel eis-nebel--zwei" />
-        <div className="eis-schnee" />
-        <div className="eis-schnee eis-schnee--fern" />
-        {/* eslint-disable @next/next/no-img-element -- reine Deko, fest positioniert */}
-        <img src="/blackice/scherbe-1.webp" alt="" className="eis-scherbe eis-scherbe--eins" />
-        <img src="/blackice/scherbe-3.webp" alt="" className="eis-scherbe eis-scherbe--zwei" />
-        <img src="/blackice/scherbe-6.webp" alt="" className="eis-scherbe eis-scherbe--drei" />
-        {/* eslint-enable @next/next/no-img-element */}
-      </div>
+      <div className="eis-himmel" aria-hidden="true" />
     </>
   );
 }

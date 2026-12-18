@@ -318,195 +318,61 @@ hr {
   .cosmos-deco--hide-mobile { display: none; }
 }
 
-/* ---------- Black Ice: Gelb und Rosa eingefroren (17.12.2026) ----------
-   Wunsch Bobbo: Die gelben und rosa Flächen stachen zu sehr heraus. Über
-   ihrer Farbe liegt eine Eisschicht aus drei Lagen: ein kühler, blasser
-   Schleier (dämpft die Farbe), glattes Eis mit Haarrissen und Raureif.
-   Die Bilder macht scripts/eis_frost.py aus Bobbos Graustufen-Quellen
-   (Farbe dort einstellbar). Nur Hintergrundbilder, keine Pseudo-Elemente
-   und keine Mischmodi: Die Schicht liegt unter der Schrift, und das Handy
-   malt sie einmal. Doppelte Klasse, damit :hover der Knöpfe (setzt
-   `background` neu) die Schicht nicht wegnimmt. */
-:root:has([data-thema="blackice"]) {
-  --eis-frost:
-    linear-gradient(160deg, rgba(234, 246, 255, 0.22) 0%, rgba(95, 224, 230, 0.1) 55%, rgba(234, 246, 255, 0.18) 100%),
-    url("/blackice/eis-glanz.webp"),
-    url("/blackice/frost-flaeche.webp");
-  --eis-frost-groesse: 100% 100%, 360px 360px, 460px 460px;
-  --eis-frost-wdh: no-repeat, repeat, repeat;
-}
-
-:root:has([data-thema="blackice"]) :is(.vereist.vereist, .sticker, .akzentwort, [data-grund="gelb"], [data-grund="rosa"]):not(:disabled) {
-  background-image: var(--eis-frost);
-  background-size: var(--eis-frost-groesse);
-  background-repeat: var(--eis-frost-wdh);
-  background-position: 0 0;
-}
-
-/* Gelbe Karten (Eventkarte, VIP) und Knöpfe: zusätzlich Raureif, der vom
-   Rand wächst. Doppelte Attribute für dieselbe Gewichtung wie oben. */
-:root:has([data-thema="blackice"]) :is([data-grund="gelb"][data-grund="gelb"], .vereist.vereist):not(:disabled) {
-  background-image: url("/blackice/frost-rahmen.webp"), var(--eis-frost);
-  background-size: 100% 100%, var(--eis-frost-groesse);
-  background-repeat: no-repeat, var(--eis-frost-wdh);
-}
-
 /* ---------- Black Ice (src/lib/look.ts, tokens.css) ----------
-   Große Überschriften aus Eis: Verlauf von Weiß nach Lavendel in der
-   Schrift, rosa und violette Kante als harter Versatz (wie auf dem Plakat).
-   drop-shadow statt text-shadow, weil text-shadow über eine
-   ausgeschnittene Füllung gemalt würde. Auf Gelb und Rosa aus (Tokens). */
-:root:has([data-thema="blackice"]) :is(h1, h2, .display, .hero-titel):not(:has(svg)) {
-  background-image: var(--eis-fuellung);
-  background-size: 100% 100%, 9em 9em;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: var(--eis-text);
-  filter: var(--eis-kante);
-}
-
-/* Der Akzentbalken in einer Eis-Überschrift behält seine Tinte */
-:root:has([data-thema="blackice"]) .akzentwort {
-  -webkit-text-fill-color: var(--auf-hl);
-}
-
-/* Planeten, Kometen und Ringe gehören zu Violett-Nacht. Im Eis bleibt nur
-   das Funkeln, den Rest übernehmen Nebel und Schnee. */
-:root:has([data-thema="blackice"]) :is(.cosmos-deco:not([src*="sparkle"], [src*="funkeln"]), .cosmos-divider) {
-  display: none;
-}
-
-/* Nacht-Flächen lassen den Nebel durchscheinen statt ihn zuzudecken */
-:root:has([data-thema="blackice"]) .abschnitt[data-grund]:not([data-grund="gelb"], [data-grund="rosa"]) {
-  background:
-    var(--sternenstaub) 0 0 / 480px 480px repeat,
-    linear-gradient(
-      to bottom,
-      transparent 0,
-      color-mix(in srgb, var(--grund) 58%, transparent) var(--uebergang),
-      color-mix(in srgb, var(--grund) 58%, transparent) calc(100% - var(--uebergang)),
-      transparent 100%
-    );
-}
-
-/* Der Mond leuchtet kalt nach */
-:root:has([data-thema="blackice"]) .sichel {
-  filter: drop-shadow(0 0 2.5vw rgba(255, 225, 74, 0.35)) drop-shadow(0 0 6vw rgba(95, 224, 230, 0.22));
-}
-
-/* Nebel und Schnee hinter der Seite (<BlackIceLook />). Liegt hinter allem
-   Inhalt; Nacht-Flächen mit eigenem Grund decken ihn ab. Bewegt wird nur
-   transform, damit das Handy nicht bei jedem Bild neu malt. */
+   Ruhig: ein schwaches Licht hinter der Seite, violett von links, Gold von
+   rechts, wie am Eisblock. Feste Verläufe, nichts bewegt sich. */
 .eis-himmel {
   position: fixed;
   inset: 0;
   z-index: -1;
-  overflow: hidden;
   pointer-events: none;
-}
-
-/* Gletscher-Eis als Grund (Textur von Bobbo, Wunsch Niklas 15.12.:
-   „black lila ice gletscher“). Abgedunkelt, damit Text darauf lesbar
-   bleibt; oben und unten dunkler, wo Kopf- und Fußzeile liegen. */
-.eis-gletscher {
-  position: absolute;
-  inset: 0;
   background:
-    linear-gradient(180deg, rgba(3, 6, 26, 0.62) 0%, rgba(3, 6, 26, 0.38) 35%, rgba(3, 6, 26, 0.42) 70%, rgba(3, 6, 26, 0.7) 100%),
-    url("/blackice/gletscher.webp") center / cover no-repeat,
-    #0a1135;
+    radial-gradient(60% 45% at 0% 25%, rgba(90, 47, 194, 0.16), transparent 70%),
+    radial-gradient(50% 40% at 100% 75%, rgba(227, 183, 95, 0.05), transparent 70%);
 }
 
-/* Hochformat (Handy): eigenes Gletscherbild statt des zugeschnittenen */
-@media (orientation: portrait) {
-  .eis-gletscher {
-    background:
-      linear-gradient(180deg, rgba(3, 6, 26, 0.6) 0%, rgba(3, 6, 26, 0.32) 35%, rgba(3, 6, 26, 0.4) 70%, rgba(3, 6, 26, 0.7) 100%),
-      url("/blackice/gletscher-hochkant.webp") center / cover no-repeat,
-      #0a1135;
+/* Bebas Neue hat nur einen Schnitt: kein künstliches Fett */
+:root:has([data-thema="blackice"]) body {
+  font-synthesis-weight: none;
+}
+
+/* Goldglanz auf allem, was golden gefüllt ist (Klasse `vereist`). Doppelte
+   Klasse, damit :hover der Knöpfe ihn nicht wegnimmt. */
+:root:has([data-thema="blackice"]) .vereist.vereist:not(:disabled) {
+  background-image: linear-gradient(100deg, rgba(90, 50, 0, 0.18) 0%, rgba(255, 240, 200, 0.2) 45%, rgba(90, 50, 0, 0.2) 100%);
+}
+
+/* Das Akzentwort ohne Balken, einfach in Gold */
+:root:has([data-thema="blackice"]) .akzentwort {
+  padding: 0;
+  background: none;
+  color: var(--akzent-text);
+  font-size: 1em;
+  transform: none;
+}
+
+:root:has([data-thema="blackice"]) .cosmos-divider {
+  display: none;
+}
+
+/* Die Sichel wie im Logo: violett oben, golden unten */
+:root:has([data-thema="blackice"]) .sichel {
+  background: linear-gradient(170deg, #7a3cff 15%, #cdb6ea 52%, #e9b552 85%);
+}
+
+/* Karten über die volle Breite gibt es nicht mehr, der Abschnitt läuft durch */
+:root:has([data-thema="blackice"]) .abschnitt:is([data-grund="gelb"], [data-grund="rosa"]) {
+  background: transparent;
+}
+
+/* Platz für die feste Ticketleiste (TicketLeiste), damit sie unten nichts
+   verdeckt; „Tickets“ im Kopf wäre daneben doppelt. */
+@media (max-width: 900px) {
+  body:has([data-ticketleiste]) {
+    padding-bottom: 84px;
   }
-}
-
-/* Eisscherben schweben am Rand, wo auf breiten Bildschirmen kein Text
-   steht. Auf schmaleren aus (Cosmos-Regel: große Deko nie über Text). */
-.eis-scherbe {
-  position: absolute;
-  height: auto;
-  opacity: 0.85;
-  filter: drop-shadow(0 0 18px rgba(95, 224, 230, 0.3));
-  will-change: transform;
-  animation: eis-schweben 22s ease-in-out infinite alternate;
-}
-
-.eis-scherbe--eins { width: 190px; left: -46px; top: 24%; --dreh: -18deg; }
-.eis-scherbe--zwei { width: 150px; right: -34px; top: 58%; --dreh: 24deg; animation-duration: 28s; animation-delay: -9s; }
-.eis-scherbe--drei { width: 110px; right: 4%; top: 9%; --dreh: -8deg; opacity: 0.6; animation-duration: 34s; animation-delay: -15s; }
-
-@keyframes eis-schweben {
-  from { transform: translate3d(0, 0, 0) rotate(var(--dreh)); }
-  to { transform: translate3d(8px, -22px, 0) rotate(calc(var(--dreh) + 7deg)); }
-}
-
-@media (max-width: 1279px) {
-  .eis-scherbe {
+  body:has([data-ticketleiste]) [data-messen="kopf_tickets"] {
     display: none;
-  }
-}
-
-.eis-nebel {
-  position: absolute;
-  inset: -25%;
-  will-change: transform;
-}
-
-.eis-nebel--eins {
-  background:
-    radial-gradient(42% 30% at 18% 30%, rgba(95, 224, 230, 0.14), transparent 70%),
-    radial-gradient(38% 26% at 80% 70%, rgba(180, 162, 255, 0.16), transparent 70%),
-    radial-gradient(32% 24% at 55% 95%, rgba(255, 111, 207, 0.12), transparent 70%);
-  animation: eis-treiben 70s ease-in-out infinite alternate;
-}
-
-.eis-nebel--zwei {
-  background:
-    radial-gradient(48% 32% at 75% 20%, rgba(154, 134, 255, 0.13), transparent 70%),
-    radial-gradient(40% 28% at 25% 80%, rgba(95, 224, 230, 0.12), transparent 70%);
-  animation: eis-treiben 95s ease-in-out -30s infinite alternate-reverse;
-}
-
-/* Vorne echte Flocken (schnee-flocken.webp), hinten feiner Puder */
-.eis-schnee {
-  position: absolute;
-  inset: -400px 0 0;
-  background: url("/blackice/schnee-flocken.webp") 0 0 / 400px 400px repeat;
-  opacity: 0.75;
-  will-change: transform;
-  animation: eis-fallen 38s linear infinite;
-}
-
-.eis-schnee--fern {
-  background-image: url("/blackice/schnee.svg");
-  background-size: 240px 240px;
-  background-position: 120px 60px;
-  opacity: 0.3;
-  animation-duration: 60s;
-}
-
-@keyframes eis-treiben {
-  from { transform: translate3d(-4%, -2%, 0); }
-  to { transform: translate3d(4%, 3%, 0); }
-}
-
-@keyframes eis-fallen {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(60px, 400px, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .eis-nebel,
-  .eis-schnee,
-  .eis-scherbe {
-    animation: none;
   }
 }
 

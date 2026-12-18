@@ -140,7 +140,7 @@
    Promoter-Käufe auf einen Blick finden. */
 .promoter {
   font-size: var(--fs-body-s);
-  color: var(--hl);
+  color: var(--hl-text);
 }
 
 .ohneName {
