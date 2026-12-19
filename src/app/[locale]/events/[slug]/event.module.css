@@ -249,8 +249,18 @@
 }
 
 /* Die Kachel mit den Eckdaten trägt data-grund="tief" */
+@media (max-width: 359px) {
+  .infoliste.infoliste {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .infoliste.infoliste > * {
+    grid-column: auto;
+  }
+}
+
 .fakten {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: var(--space-5);
   padding: var(--space-6);
@@ -266,7 +276,7 @@
 
 .infoliste {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5px;
   border: 1.5px solid var(--linie);
   border-radius: var(--radius-md);

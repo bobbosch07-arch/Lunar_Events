@@ -23,7 +23,7 @@ import "../globals.css";
  */
 const unbounded = Unbounded({
   subsets: ["latin"],
-  weight: ["700", "800", "900"],
+  // Alle Stärken in einer Datei: Black Ice setzt auch den Fließtext darin
   variable: "--font-unbounded",
   display: "swap",
 });

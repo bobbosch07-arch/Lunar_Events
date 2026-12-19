@@ -68,6 +68,8 @@ Seite über `preview_start` mit `url` öffnen.
 (Ansage Bobbo, 19.12.2026): Überschriften, Knöpfe, Schriftzüge auf allem, was
 Gäste sehen. Auch wenn eine Vorlage eine andere Schrift zeigt, wird nur der
 Rest übernommen. Farben und Motive dürfen je Kapitel wechseln, die Schrift nicht.
+**In Black Ice steht alles darin**, auch Fließtext, Etiketten, Felder und das
+Akzentwort (Wunsch Bobbo, 19.12.; als Alternative nannte Bobbo Archivo Black).
 
 ### Violett-Nacht (seit 30.09.2026) — alles, was Gäste sehen
 
@@ -195,7 +197,10 @@ zurückholen.
 - **Schrift: Unbounded, wie überall.** Bebas Neue war vom 18. auf den 19.12.
   drin und flog raus (siehe Regel unter „Gestaltung“). `<EisSchrift text=… />`
   zeichnet „BLACK ICE“ als SVG in Unbounded 900, gefüllt mit
-  `eis-schrift.webp`. Das Bild ist fertig gefärbt, damit das Handy keine
+  `eis-schrift.webp`. `--font-body` und `--font-akzent` zeigen hier auch auf
+  Unbounded, mit kleineren Stufen, weil sie breiter läuft (tokens.css).
+  Eingabefelder bleiben bei 16 px, sonst zoomt das iPhone. Neue Flächen bei
+  320 px prüfen. Ausnahmen: Stripe-Formular, Mails, Teilen-Bilder. Das Bild ist fertig gefärbt, damit das Handy keine
   Mischmodi rechnet.
 - **Ticketknopf im Lunar-Gelb** `#ffe14a` statt Gold (Wunsch Bobbo 18.12.),
   nur die Farbe, Form und Schrift wie die anderen. `<Knopf ticket>` bzw.
@@ -240,12 +245,10 @@ zurückholen.
     und einem Raster aus Eisblöcken, jeder blendet beim Scrollen einmal ein
     (Deckkraft und 32 px von unten, leicht versetzt). Kein Kleben, keine
     Risse, keine Scherben, keine Unschärfe dahinter. Die Fassung mit
-    zerspringender Eisdecke steht in Commit d113863. Blöcke in dieser Folge:
-    Eventposter (`sichtbaresBild` oder `EventPoster`), Datum, die DJs mit
-    Fotos und Clips dazwischen, Dresscode, am Ende Tickets (Knopf mit
-    `data-eisbruch`). Nur Karten mit echten Daten. Raster: vier Spalten am
-    Rechner, drei ab 600 px, zwei am Handy; Textkarten nehmen zwei Spalten,
-    Tickets die ganze Zeile.
+    zerspringender Eisdecke steht in Commit d113863. Reihen seit 19.12.:
+    Eventfoto, Datum, Dresscode; **die DJs immer zusammen in einer Reihe, auch
+    am Handy** (Wunsch Bobbo); Fotos und Clips (drei je Reihe, am Handy zwei);
+    Tickets (Knopf mit `data-eisbruch`). Nur Karten mit echten Daten.
     - **DJs** kommen aus `events.lineup`. **„?“ ist ein Platzhalter**
       (`istDjPlatzhalter` in `typen.ts`): Rahmen „DJ 1“, großes Fragezeichen,
       „Name folgt“; auf der Eventseite „???“ (vorgelesen „Name folgt“).

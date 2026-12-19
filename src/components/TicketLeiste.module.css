@@ -24,7 +24,7 @@
     visibility: hidden;
   }
   .preis {
-    font-size: 1.25rem;
+    font-size: 1rem;
     font-weight: var(--fw-medium);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;

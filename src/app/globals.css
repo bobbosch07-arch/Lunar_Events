@@ -331,6 +331,11 @@ hr {
     radial-gradient(50% 40% at 100% 75%, rgba(227, 183, 95, 0.05), transparent 70%);
 }
 
+/* Unter 16px zoomt das iPhone beim Antippen in jedes Eingabefeld */
+:root:has([data-thema="blackice"]) :is(input, select, textarea) {
+  font-size: 1rem;
+}
+
 /* Goldglanz auf allem, was golden gefüllt ist (Klasse `vereist`). Doppelte
    Klasse, damit :hover der Knöpfe ihn nicht wegnimmt. */
 :root:has([data-thema="blackice"]) .vereist.vereist:not(:disabled) {
@@ -347,6 +352,10 @@ hr {
 
 /* Das Akzentwort ohne Balken, einfach in Gold */
 :root:has([data-thema="blackice"]) .akzentwort {
+  font-style: normal;
+  font-weight: var(--fw-display);
+  font-size: 1em;
+  text-transform: uppercase;
   padding: 0;
   background: none;
   color: var(--akzent-text);

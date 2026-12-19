@@ -385,7 +385,27 @@
   --schatten-hart: transparent;
   --kartenkante: 0 0 0 1px var(--linie-stark);
 
-  /* Schrift: immer Unbounded, in jedem Look (19.12.2026). Nicht tauschen. */
+  /* Schrift: alles in Unbounded, auch Fließtext, Etiketten und das
+     Akzentwort (19.12.2026). Nicht tauschen. Unbounded läuft etwa ein
+     Drittel breiter als DM Sans, deshalb kleinere Stufen und weniger
+     Sperrung. */
+  --font-body: var(--font-unbounded);
+  --font-akzent: var(--font-unbounded);
+  --fw-body: 300;
+  --fw-medium: 400;
+  --fw-bold: 600;
+  --fs-body-l: 0.9375rem;
+  --fs-body: 0.875rem;
+  --fs-body-s: 0.75rem;
+  --fs-label: 0.6875rem;
+  --fs-caption: 0.625rem;
+  /* Höher als sonst: Umlautpunkte stießen an die Zeile darüber */
+  --lh-display: 1.08;
+  --lh-heading: 1.15;
+  --ls-nav: 0.02em;
+  --ls-label: 0.06em;
+  --ls-eyebrow: 0.1em;
+  --ls-datum: 0.06em;
 
   --knopf-rand: 1px;
   --knopf-versatz: 0px;

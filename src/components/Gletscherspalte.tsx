@@ -12,9 +12,9 @@ import css from "./Gletscherspalte.module.css";
  * Bobbo vereinfacht, weil es auf dem Handy stark ruckelte: Jetzt blenden
  * Eisblöcke beim Scrollen ein, einmal je Block, von unten. Nichts splittert.
  *
- * In den Blöcken: Plakat des Events, Datum, die DJs (ohne Namen mit „?“),
- * Fotos und Clips der Partys (bei mehr Medien als Rahmen wechseln sie im
- * Rahmen), Dresscode, am Ende Tickets.
+ * Reihen: Plakat, Datum und Dresscode; die DJs (ohne Namen mit „?“) immer
+ * zusammen nebeneinander, auch am Handy (19.12.2026); Fotos und Clips der
+ * Partys (bei mehr Medien als Rahmen wechseln sie darin); Tickets.
  *
  * Bewegt werden nur `opacity` und `transform`, und nur beim Einblenden.
  * Es läuft höchstens ein Clip. Bei „Bewegung reduzieren“ steht alles still
@@ -35,51 +35,17 @@ export type SpaltenDj = {
   medium?: SpaltenMedium;
 };
 
-type Stueck =
-  | { art: "karte"; karte: SpaltenKarte }
-  | { art: "poster" }
-  | { art: "dj"; dj: SpaltenDj }
-  | { art: "medien"; liste: SpaltenMedium[] };
-
 /** Höchstens so viele Rahmen mit Fotos und Clips; mehr Medien wechseln darin */
 const MAX_RAHMEN = 6;
 const WECHSEL_MS = 4200;
 
-/** Reihenfolge: Plakat, Datum, dann DJs und Medien im Wechsel, Dresscode dazwischen, Tickets zuletzt */
-function baueFolge(karten: SpaltenKarte[], djs: SpaltenDj[], medien: SpaltenMedium[], mitPoster: boolean): Stueck[] {
+/** Fotos und Clips auf die Rahmen verteilen */
+function inRahmen(medien: SpaltenMedium[]): SpaltenMedium[][] {
   const rahmen = Math.min(medien.length, MAX_RAHMEN);
-  const gruppen = Array.from({ length: rahmen }, (_, i) => medien.filter((_, j) => j % rahmen === i));
-  const eis: Stueck[] = mitPoster ? [{ art: "poster" }] : [];
-  let m = 0;
-  djs.forEach((dj, i) => {
-    eis.push({ art: "dj", dj });
-    const nimm = Math.ceil((gruppen.length - m) / (djs.length - i));
-    for (let k = 0; k < nimm && m < gruppen.length; k++) eis.push({ art: "medien", liste: gruppen[m++] });
-  });
-  while (m < gruppen.length) eis.push({ art: "medien", liste: gruppen[m++] });
-  const infos = karten.filter((k) => k.art !== "tickets");
-  const tickets = karten.find((k) => k.art === "tickets");
-
-  const folge: Stueck[] = [];
-  const [erstes, ...rest] = eis;
-  if (erstes) folge.push(erstes);
-  if (infos[0]) folge.push({ art: "karte", karte: infos[0] });
-  const weitere = infos.slice(1);
-  const nach = weitere.map((_, w) => Math.round(((w + 1) * rest.length) / (weitere.length + 1)) - 1);
-  rest.forEach((s, i) => {
-    folge.push(s);
-    weitere.forEach((k, w) => {
-      if (nach[w] === i) folge.push({ art: "karte", karte: k });
-    });
-  });
-  weitere.forEach((k, w) => {
-    if (nach[w] < 0 || nach[w] >= rest.length) folge.push({ art: "karte", karte: k });
-  });
-  if (tickets) folge.push({ art: "karte", karte: tickets });
-  return folge;
+  return Array.from({ length: rahmen }, (_, i) => medien.filter((_, j) => j % rahmen === i));
 }
 
-const GROESSEN = "(max-width: 599px) 50vw, (max-width: 899px) 33vw, 280px";
+const GROESSEN = "(max-width: 599px) 50vw, (max-width: 1100px) 33vw, 360px";
 
 /** Ein Foto oder ein Clip. Beim Clip steht das Standbild als normales Bild
  *  da; das Video kommt erst mit seinem ersten Bild dazu (siehe CSS). */
@@ -122,7 +88,8 @@ export function Gletscherspalte({
   vorlesen?: string;
 }) {
   const spalteRef = useRef<HTMLElement>(null);
-  const folge = baueFolge(karten, djs, medien, Boolean(poster));
+  const infos = karten.filter((k) => k.art !== "tickets");
+  const tickets = karten.find((k) => k.art === "tickets");
 
   useEffect(() => {
     const spalte = spalteRef.current;
@@ -268,53 +235,74 @@ export function Gletscherspalte({
       </div>
 
       <div className={css.raster}>
-        {folge.map((st, j) => {
-          if (st.art === "karte") {
-            const k = st.karte;
-            return (
-              <div key={`karte-${k.art}`} className={`${css.block} ${css.karte}`} data-block="" data-art={k.art}>
-                <span className={css.label}>{k.label}</span>
-                {k.zeilen.map((zeile, i) => (
-                  <p key={i} className={i === 0 ? css.wert : css.zusatz}>
-                    {zeile}
-                  </p>
-                ))}
-                {k.knopf ? (
-                  <div className={css.knopf}>
-                    <Knopf href={k.knopf.href} groesse="gross" ticket data-messen="spalte_tickets" data-eisbruch>
-                      {k.knopf.text}
-                    </Knopf>
-                  </div>
-                ) : null}
+        {poster || infos.length > 0 ? (
+          <div className={css.infos}>
+            {poster ? (
+              <div className={css.block} data-block="" data-art="poster" aria-hidden="true">
+                <div className={css.rahmen}>
+                  <div className={css.inhalt}>{poster}</div>
+                </div>
               </div>
-            );
-          }
+            ) : null}
+            {infos.map((k) => (
+              <Karte key={k.art} k={k} />
+            ))}
+          </div>
+        ) : null}
 
-          return (
-            <div key={`eis-${j}`} className={css.block} data-block="" data-art={st.art} aria-hidden="true">
-              <div className={css.rahmen}>
-                {st.art === "poster" ? <div className={css.inhalt}>{poster}</div> : null}
-                {st.art === "medien" ? st.liste.map((m, i) => <Ebene key={m.src} m={m} aktiv={i === 0} />) : null}
-                {st.art === "dj" ? (
-                  <>
-                    {st.dj.medium ? <Ebene m={st.dj.medium} aktiv /> : null}
-                    <div className={css.dj} data-mit-bild={st.dj.medium ? "" : undefined}>
-                      <span className={css.djLabel}>{st.dj.label}</span>
-                      {st.dj.name ? (
-                        <span className={css.djName}>{st.dj.name}</span>
-                      ) : (
-                        <span className={css.djFrage}>?</span>
-                      )}
-                      {st.dj.unten ? <span className={css.djLabel}>{st.dj.unten}</span> : null}
-                    </div>
-                  </>
-                ) : null}
-                <span className={css.frost} />
+        {djs.length > 0 ? (
+          <div className={css.reihe} data-art="djs" aria-hidden="true">
+            {djs.map((dj, i) => (
+              <div key={i} className={css.block} data-block="">
+                <div className={css.rahmen}>
+                  {dj.medium ? <Ebene m={dj.medium} aktiv /> : null}
+                  <div className={css.dj} data-mit-bild={dj.medium ? "" : undefined}>
+                    <span className={css.djLabel}>{dj.label}</span>
+                    {dj.name ? <span className={css.djName}>{dj.name}</span> : <span className={css.djFrage}>?</span>}
+                    {dj.unten ? <span className={css.djLabel}>{dj.unten}</span> : null}
+                  </div>
+                </div>
               </div>
-            </div>
-          );
-        })}
+            ))}
+          </div>
+        ) : null}
+
+        {medien.length > 0 ? (
+          <div className={css.reihe} data-art="medien" aria-hidden="true">
+            {inRahmen(medien).map((liste) => (
+              <div key={liste[0].src} className={css.block} data-block="">
+                <div className={css.rahmen}>
+                  {liste.map((m, i) => (
+                    <Ebene key={m.src} m={m} aktiv={i === 0} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : null}
+
+        {tickets ? <Karte k={tickets} /> : null}
       </div>
     </section>
+  );
+}
+
+function Karte({ k }: { k: SpaltenKarte }) {
+  return (
+    <div className={`${css.block} ${css.karte}`} data-block="" data-art={k.art}>
+      <span className={css.label}>{k.label}</span>
+      {k.zeilen.map((zeile, i) => (
+        <p key={i} className={i === 0 ? css.wert : css.zusatz}>
+          {zeile}
+        </p>
+      ))}
+      {k.knopf ? (
+        <div className={css.knopf}>
+          <Knopf href={k.knopf.href} groesse="gross" ticket data-messen="spalte_tickets" data-eisbruch>
+            {k.knopf.text}
+          </Knopf>
+        </div>
+      ) : null}
+    </div>
   );
 }
