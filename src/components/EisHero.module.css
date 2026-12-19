@@ -7,15 +7,16 @@
   text-align: center;
 }
 
-/* Der Block hat unten viel Spiegelung: Der Titel rückt hinein, wie im Entwurf */
+/* Der Block hat unten viel Spiegelung: Der Titel rückt nur knapp heran,
+   sonst leidet die Lesbarkeit */
 .block {
   width: min(100%, 460px, 44svh);
   height: auto;
-  margin-bottom: -2.5rem;
+  margin-bottom: -0.75rem;
 }
 
 .titel {
-  width: min(100%, 640px);
+  width: min(100%, 820px);
   line-height: 0;
 }
 

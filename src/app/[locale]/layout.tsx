@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Syne, DM_Sans, Unbounded, Instrument_Serif } from "next/font/google";
+import { Syne, DM_Sans, Unbounded, Instrument_Serif } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { BlackIceLook } from "@/components/BlackIceLook";
 import { istBlackIce } from "@/lib/look";
@@ -25,17 +25,6 @@ const unbounded = Unbounded({
   subsets: ["latin"],
   weight: ["700", "800", "900"],
   variable: "--font-unbounded",
-  display: "swap",
-  // Solange Black Ice läuft, braucht sie kein Gast. Zurück auf
-  // Violett-Nacht: hier true, bei Bebas Neue false.
-  preload: false,
-});
-
-/** Schmale Versalien für Black Ice (18.12.2026). */
-const bebas = Bebas_Neue({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-schmal",
   display: "swap",
 });
 
@@ -120,7 +109,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${unbounded.variable} ${bebas.variable} ${instrumentSerif.variable} ${syne.variable} ${dmSans.variable}`}
+      className={`${unbounded.variable} ${instrumentSerif.variable} ${syne.variable} ${dmSans.variable}`}
     >
       <body>
         <NextIntlClientProvider>

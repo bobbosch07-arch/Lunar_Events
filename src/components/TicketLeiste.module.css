@@ -32,6 +32,7 @@
   }
   .leiste > :global(a) {
     flex: 0 1 260px;
+    padding-inline: var(--space-4);
   }
   .preis:only-child,
   .leiste > :global(a):only-child {

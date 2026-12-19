@@ -64,6 +64,11 @@ Seite über `preview_start` mit `url` öffnen.
 
 ## Gestaltung — bitte nicht neu erfinden
 
+**Unsere Schrift ist Unbounded, die mit dem Knick im E. In jedem Look, immer**
+(Ansage Bobbo, 19.12.2026): Überschriften, Knöpfe, Schriftzüge auf allem, was
+Gäste sehen. Auch wenn eine Vorlage eine andere Schrift zeigt, wird nur der
+Rest übernommen. Farben und Motive dürfen je Kapitel wechseln, die Schrift nicht.
+
 ### Violett-Nacht (seit 30.09.2026) — alles, was Gäste sehen
 
 Lunar Events ist Bobbos eigenes Unternehmen; „der Kunde“ weiter unten meint
@@ -187,9 +192,9 @@ zurückholen.
   Stripe über `inEisFarben()`), `PASS_FARBEN` (Wallet) und
   `scripts/eisblock.py`. Wer ein Token ändert, zieht sie dort mit. Google
   Wallet übernimmt die Farbe nur bei neuen Event-Klassen.
-- **Schrift:** Bebas Neue (`--font-schmal`, nur ein Schnitt, deshalb
-  `font-synthesis-weight: none`) für Überschriften, DM Sans 700 auf Knöpfen.
-  `<EisSchrift text=… />` zeichnet „BLACK ICE“ als SVG, gefüllt mit
+- **Schrift: Unbounded, wie überall.** Bebas Neue war vom 18. auf den 19.12.
+  drin und flog raus (siehe Regel unter „Gestaltung“). `<EisSchrift text=… />`
+  zeichnet „BLACK ICE“ als SVG in Unbounded 900, gefüllt mit
   `eis-schrift.webp`. Das Bild ist fertig gefärbt, damit das Handy keine
   Mischmodi rechnet.
 - **Ticketknopf im Lunar-Gelb** `#ffe14a` statt Gold (Wunsch Bobbo 18.12.),

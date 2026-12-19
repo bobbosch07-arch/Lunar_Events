@@ -331,11 +331,6 @@ hr {
     radial-gradient(50% 40% at 100% 75%, rgba(227, 183, 95, 0.05), transparent 70%);
 }
 
-/* Bebas Neue hat nur einen Schnitt: kein künstliches Fett */
-:root:has([data-thema="blackice"]) body {
-  font-synthesis-weight: none;
-}
-
 /* Goldglanz auf allem, was golden gefüllt ist (Klasse `vereist`). Doppelte
    Klasse, damit :hover der Knöpfe ihn nicht wegnimmt. */
 :root:has([data-thema="blackice"]) .vereist.vereist:not(:disabled) {

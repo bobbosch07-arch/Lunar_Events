@@ -385,26 +385,8 @@
   --schatten-hart: transparent;
   --kartenkante: 0 0 0 1px var(--linie-stark);
 
-  /* Schmale Versalien (Bebas Neue, hat nur einen Schnitt). Schmaler als
-     Unbounded, deshalb größere Stufen. */
-  --font-display: var(--font-schmal);
-  --fw-display: 400;
-  --fw-display-leicht: 400;
-  --fs-display: clamp(3rem, 8vw, 5.5rem);
-  --fs-hero: clamp(4rem, 14vw, 9rem);
-  --fs-h1: clamp(2.3rem, 5vw, 3.6rem);
-  --fs-h2: clamp(1.8rem, 3.4vw, 2.5rem);
-  --fs-h3: clamp(1.45rem, 2.3vw, 1.8rem);
-  --fs-h4: 1.25rem;
-  --ls-display: 0.02em;
-  --ls-heading: 0.02em;
+  /* Schrift: immer Unbounded, in jedem Look (19.12.2026). Nicht tauschen. */
 
-  --knopf-font: var(--font-body);
-  --knopf-gewicht: 700;
-  --knopf-ls: 0.05em;
-  --knopf-fs: 0.875rem;
-  --knopf-fs-klein: 0.8125rem;
-  --knopf-fs-gross: 1rem;
   --knopf-rand: 1px;
   --knopf-versatz: 0px;
   --knopf-hub: translateY(-1px);

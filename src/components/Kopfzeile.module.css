@@ -294,13 +294,6 @@
 }
 
 /* ---------- Black Ice: kein Kasten, solange man oben ist ---------- */
-:global(:root:has([data-thema="blackice"])) .punkt,
-:global(:root:has([data-thema="blackice"])) .sprachWahl,
-:global(:root:has([data-thema="blackice"])) .ticketsKnopf {
-  font-family: var(--font-body);
-  font-weight: var(--fw-bold);
-}
-
 :global(:root:has([data-thema="blackice"])) .ticketsKnopf {
   border-radius: var(--knopf-radius);
 }

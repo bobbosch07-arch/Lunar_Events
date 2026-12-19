@@ -1,8 +1,8 @@
 import { useId } from "react";
 
 /**
- * Schriftzug im Black-Ice-Look (18.12.2026): schmale Versalien aus dunklem,
- * gesprungenem Eis mit heller Kante, links violett beleuchtet, rechts
+ * Schriftzug im Black-Ice-Look: Unbounded 900 (unsere Schrift, nie eine
+ * andere) aus dunklem, gesprungenem Eis mit heller Kante, links violett beleuchtet, rechts
  * golden, wie der Eisblock darüber. Echte Schrift in SVG: bleibt auf jeder
  * Breite scharf. Ohne Filter, damit das Handy ihn billig malt.
  *
@@ -10,8 +10,8 @@ import { useId } from "react";
  * die Abstände, nie die Buchstaben (`lengthAdjust="spacing"`).
  */
 const ART = {
-  gross: { viewBox: "0 0 1200 270", y: 255, schrift: 345, kante: 4 },
-  klein: { viewBox: "0 0 1200 130", y: 120, schrift: 160, kante: 2.5 },
+  gross: { viewBox: "0 0 1200 130", y: 124, schrift: 166, kante: 9 },
+  klein: { viewBox: "0 0 1200 74", y: 69, schrift: 86, kante: 5 },
 } as const;
 
 export function EisSchrift({
@@ -29,6 +29,9 @@ export function EisSchrift({
 }) {
   const id = useId().replace(/:/g, "");
   const a = ART[groesse];
+  // Unbounded hat ein schmales Leerzeichen: Mit einem Halbgeviert liest sich
+  // „BLACK ICE“ nicht als „BLACKICE“.
+  const inhalt = text.replace(/ /g, "\u2002");
   const schrift = {
     x: 600,
     y: a.y,
@@ -36,7 +39,7 @@ export function EisSchrift({
     textLength: breite,
     lengthAdjust: "spacing" as const,
     fontSize: a.schrift,
-    style: { fontFamily: "var(--font-schmal), sans-serif", fontWeight: 400 },
+    style: { fontFamily: "var(--font-unbounded), sans-serif", fontWeight: 900 },
     "aria-hidden": true,
   };
 
@@ -60,11 +63,14 @@ export function EisSchrift({
           <stop offset="1" stopColor="#f3c877" />
         </linearGradient>
       </defs>
-      <text {...schrift} fill={`url(#${id}e)`}>
-        {text}
-      </text>
+      {/* Kante zuerst, Füllung darüber: Unbounded besteht innen aus
+          überlappenden Formen, deren Linien sonst durch B, A, K und E liefen.
+          Sichtbar bleibt die äußere Hälfte. */}
       <text {...schrift} fill="none" stroke={`url(#${id}k)`} strokeWidth={a.kante} strokeLinejoin="round">
-        {text}
+        {inhalt}
+      </text>
+      <text {...schrift} fill={`url(#${id}e)`}>
+        {inhalt}
       </text>
     </svg>
   );
