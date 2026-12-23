@@ -94,6 +94,7 @@ export const BEISPIEL_EVENTS: Veranstaltung[] = [
     dresscode: "/",
     lineup: ["?", "?", "?"],
     streichpreis_cent: 1600,
+    abendkasse: true,
     featured: true,
     fastlane: { preis_cent: 599, rest: 40, beschreibung: null },
   },

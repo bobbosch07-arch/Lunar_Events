@@ -166,7 +166,8 @@ export default async function EventSeite({ params, searchParams }: Props) {
                     eventSlug={event.slug}
                     eventTitel={event.titel}
                     phasen={phasenAnzeige}
-                    streichpreisCent={streichpreis}
+                    // Mit Abendkasse ist der Streichpreis der Türpreis, und der bleibt „???“
+                    streichpreisCent={event.abendkasse ? null : streichpreis}
                     verkauf={verkauf}
                     warteliste={versandEingerichtet()}
                   />

@@ -212,7 +212,9 @@ unbenutzt im Code. Nichts davon ungefragt zurückholen.
   Schwarz. Der QR-Code steht dunkel auf Weiß, nichts liegt darüber.
   „In den Kalender“ (`KalenderKnopf`) macht eine .ics im Browser.
 - **Verborgene Preise** gehen als „???“ schon vom Server heraus, auch
-  „Danach …“ gibt es nur bei sichtbarem Preis.
+  „Danach …“ gibt es nur bei sichtbarem Preis. **Auch der Abendkassenpreis ist
+  „???“** (Wunsch Bobbo, 23.12.); der Streichpreis entfällt dann in der
+  Ticketauswahl, er wäre derselbe Betrag.
 - **Literale Farben** stehen in `EIS_FARBEN` und `PAPIER_FARBEN` (look.ts:
   Mails, Teilen-Bilder, Stripe), `PASS_FARBEN` (Wallet) und
   `scripts/wallet_bilder.py`. Google Wallet übernimmt Farbe und Logo nur bei

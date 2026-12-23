@@ -632,7 +632,7 @@
     "phaseWeg": "Sold out",
     "phaseAb": "From {datum}",
     "abendkasse": "At the door",
-    "abendkasseNur": "Only if there is space left. The price may differ.",
+    "abendkasseNur": "Only if there is space left.",
     "auswahlTitel": "YOUR|TICKETS",
     "nachtTitel": "ONE NIGHT|ICE COLD",
     "nachtText": "We limit how many tickets there are. An online ticket secures your spot.",

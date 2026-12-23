@@ -107,9 +107,11 @@ export function flyerVerkauf({
   const frei = !vergangen && aktuell !== null && stand === "offen";
 
   /* ---------- Preise ---------- */
+  // Der Türpreis steht als „???“ da (Wunsch Bobbo, 23.12.2026). Er wird hier nur
+  // verglichen und verlässt den Server nicht.
   const tuer = event.abendkasse ? (event.streichpreis_cent ?? null) : null;
   const sichtbar = normale.filter((p) => !p.preis_verborgen).map(gesamt);
-  const hoechster = Math.max(1, ...sichtbar, tuer ?? 0);
+  const hoechster = Math.max(1, ...sichtbar);
   const anteil = (cent: number) => Math.max(0.3, Math.round((cent / hoechster) * 1000) / 1000);
   const zeilen: FlyerPhase[] = normale.map((p) => {
     const z = zustaende.get(p.id)!;
@@ -149,8 +151,8 @@ export function flyerVerkauf({
       id: "tuer",
       name: t("abendkasse"),
       hinweis: event.abendkasse_hinweis ?? t("abendkasseNur"),
-      preis: preisText(tuer, locale),
-      hoehe: anteil(tuer),
+      preis: null,
+      hoehe: HOEHE_VERBORGEN,
       jetzt: false,
       weg: false,
       wenige: false,
@@ -200,8 +202,8 @@ export function flyerVerkauf({
     knopf,
     zeilen,
     danach,
-    /** Türpreis ausgeschrieben, nur wenn es eine Abendkasse gibt */
-    tuerText: tuer !== null ? t("abendkassePreis", { preis: preisText(tuer, locale) }) : null,
+    /** „Abendkasse ???“, nur wenn es eine Abendkasse gibt */
+    tuerText: tuer !== null ? t("abendkassePreis", { preis: "???" }) : null,
     /** Sonst durchgestrichen ohne Beschriftung (0030) */
     streichCent:
       aktuell && !event.abendkasse ? streichpreisZu(gesamt(aktuell), event.streichpreis_cent ?? null) : null,
