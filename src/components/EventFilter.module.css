@@ -10,7 +10,7 @@
   align-items: center;
   min-height: var(--tap);
   padding: 10px 18px;
-  border: 1px solid var(--linie);
+  border: var(--linie-breite, 1px) solid var(--linie);
   border-radius: var(--radius-md);
   font-size: var(--fs-caption);
   letter-spacing: var(--ls-label);
@@ -39,4 +39,9 @@
   background: var(--signal-hover);
   border-color: var(--signal-hover);
   color: var(--auf-signal);
+}
+
+/* ---------- Black Ice ---------- */
+:global(:root:has([data-thema="blackice"])) .leiste {
+  padding-bottom: 24px;
 }

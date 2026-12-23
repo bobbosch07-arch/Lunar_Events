@@ -25,6 +25,7 @@ export default async function About({
   return (
     <Textseite
       titel="THE NIGHT STARTS HERE."
+      seite="about"
       vorspann="Wir machen keine Veranstaltungen am laufenden Band. Wir machen ein paar Nächte im Jahr, und die sitzen."
     >
       <Block titel="Warum es uns gibt">

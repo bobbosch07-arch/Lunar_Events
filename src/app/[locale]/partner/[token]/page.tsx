@@ -114,7 +114,7 @@ export default async function PartnerSeite({ params }: Props) {
       <header className={css.kopf}>
         <div className="seitenbreite">
           <Link href="/" aria-label="Lunar Events">
-            <Logo ton="farbig" hoehe={44} prioritaet />
+            <Logo ton="partner" hoehe={44} prioritaet />
           </Link>
         </div>
       </header>

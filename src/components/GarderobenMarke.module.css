@@ -8,7 +8,7 @@
   padding: var(--space-5);
   background: var(--grund-2);
   color: var(--text-on-dark);
-  border: 1px dashed var(--border-dark);
+  border: var(--linie-breite, 1px) dashed var(--border-dark);
   border-radius: var(--radius-lg);
 }
 
@@ -76,4 +76,16 @@
    Farbe — wie beim entwerteten Ticket. */
 .erledigt {
   opacity: 0.6;
+}
+
+/* ---------- Black Ice: Papier mit Punktrand wie das Ticket ---------- */
+:global(:root:has([data-thema="blackice"])) .marke {
+  border: 3px dashed var(--linie-stark);
+}
+@media (max-width: 374px) {
+  :global(:root:has([data-thema="blackice"])) .marke {
+    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: flex-start;
+  }
 }

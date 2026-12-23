@@ -12,7 +12,7 @@
   gap: var(--space-4) var(--space-6);
   align-items: center;
   padding: var(--space-5) var(--space-6);
-  border: 1.5px solid var(--linie);
+  border: var(--linie-breite, 1.5px) solid var(--linie);
   border-radius: var(--radius-lg);
   background: var(--grund-2);
   transition:
@@ -101,37 +101,12 @@
   color: var(--warning);
 }
 
-/* Black Ice: Eisleiste (Wunsch 16.12.2026). Erscheint wie bisher erst ab
-   70 % (LEISTE_AB), wächst beim Laden aus dem Nichts und läuft von
-   Violett nach Gold; ab 80 % bleibt die Zahl in Warnfarbe. Ohne Preis der
-   nächsten Phase (Ticketauswahl). */
+/* Black Ice: Rahmen und Füllung, sonst nichts. Erscheint wie bisher erst ab
+   70 % (LEISTE_AB) und nennt keinen Preis der nächsten Phase. */
 :global(:root:has([data-thema="blackice"])) .standBalken {
-  position: relative;
-  height: 8px;
-  border-radius: var(--radius-pille);
-  background: color-mix(in srgb, var(--nacht-950) 55%, transparent);
-  box-shadow: inset 0 0 0 1px var(--linie-stark);
-}
-
-:global(:root:has([data-thema="blackice"])) .standFuellung,
-:global(:root:has([data-thema="blackice"])) .standFast .standFuellung {
-  position: relative;
-  border-radius: var(--radius-pille);
-  background: linear-gradient(90deg, var(--violett-400), var(--mondgelb-500));
-  transform-origin: left center;
-  animation: eis-leiste 1100ms var(--ease-aus) both;
-}
-
-@keyframes eis-leiste {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :global(:root:has([data-thema="blackice"])) .standFuellung {
-    animation: none;
-  }
+  height: 12px;
+  border: 3px solid var(--auf-grund);
+  background: none;
 }
 
 .links {
@@ -240,7 +215,7 @@
 .menge {
   display: flex;
   align-items: center;
-  border: 1px solid var(--linie-stark);
+  border: var(--linie-breite, 1px) solid var(--linie-stark);
   border-radius: var(--radius-md);
   overflow: hidden;
 }
@@ -304,7 +279,7 @@
   padding: var(--space-5) var(--space-6);
   /* Auf Geräten mit Home-Indikator läge die Leiste sonst darunter. */
   padding-bottom: max(var(--space-5), env(safe-area-inset-bottom));
-  border: 1.5px solid var(--linie-stark);
+  border: var(--linie-breite, 1.5px) solid var(--linie-stark);
   border-radius: var(--radius-lg);
   background: var(--nacht-950);
   box-shadow: var(--schatten-hoch);
@@ -412,7 +387,7 @@
   gap: var(--space-2);
   margin-bottom: var(--space-3);
   padding: 10px 14px;
-  border: 1px solid var(--linie);
+  border: var(--linie-breite, 1px) solid var(--linie);
   border-radius: var(--radius-md);
   background: var(--grund);
   font-size: var(--fs-body-s);
@@ -433,7 +408,7 @@
   gap: var(--space-2);
   margin-top: var(--space-6);
   padding: var(--space-5) var(--space-6);
-  border: 1px solid var(--border-gold);
+  border: var(--linie-breite, 1px) solid var(--border-gold);
   border-radius: var(--radius-lg);
   background: var(--grund);
 }
@@ -497,7 +472,7 @@
   min-width: 0;
   min-height: var(--tap);
   padding: 12px 14px;
-  border: 1px solid var(--linie-stark);
+  border: var(--linie-breite, 1px) solid var(--linie-stark);
   border-radius: var(--radius-md);
   background: var(--grund);
   color: var(--auf-grund);
@@ -515,4 +490,54 @@
 .presaleFehler {
   font-size: var(--fs-body-s);
   color: var(--error);
+}
+
+/* ---------- Black Ice ---------- */
+:global(:root:has([data-thema="blackice"])) .phase {
+  background: none;
+}
+:global(:root:has([data-thema="blackice"])) .gewaehlt {
+  outline: 3px solid var(--auf-grund);
+}
+:global(:root:has([data-thema="blackice"])) .menge {
+  border: 0;
+}
+:global(:root:has([data-thema="blackice"])) .mengeKnopf {
+  width: 48px;
+  height: 48px;
+  background: var(--signal);
+  color: var(--auf-signal);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+:global(:root:has([data-thema="blackice"])) .mengeKnopf:disabled {
+  background: var(--grund-3);
+  color: var(--auf-grund-2);
+}
+:global(:root:has([data-thema="blackice"])) .mengeWert {
+  min-width: 46px;
+  font-size: 1.2rem;
+}
+:global(:root:has([data-thema="blackice"])) .summe {
+  border: 0;
+  border-top: 3px solid var(--auf-grund);
+  background: var(--papier);
+}
+:global(:root:has([data-thema="blackice"])) .preisfeld {
+  text-align: right;
+}
+@media (max-width: 700px) {
+  :global(:root:has([data-thema="blackice"])) .phase {
+    padding: 18px 16px;
+  }
+  :global(:root:has([data-thema="blackice"])) .preisfeld {
+    align-items: flex-start;
+    text-align: left;
+  }
+  :global(:root:has([data-thema="blackice"])) .preiszeile {
+    flex-direction: row-reverse;
+  }
+  :global(:root:has([data-thema="blackice"])) .preis {
+    white-space: nowrap;
+  }
 }

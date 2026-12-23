@@ -3,11 +3,17 @@ import { Link } from "@/i18n/navigation";
 import { Logo, SloganLogo } from "./Logo";
 import { Newsletter } from "./Newsletter";
 import { EinwilligungAendern } from "./Einwilligung";
+import { istBlackIce } from "@/lib/look";
+import { FlyerFuss } from "./flyer/FlyerFuss";
 import css from "./Fusszeile.module.css";
 
 const INSTAGRAM = "https://www.instagram.com/lunar_events.de";
 
 export function Fusszeile() {
+  return istBlackIce ? <FlyerFuss /> : <VioletterFuss />;
+}
+
+function VioletterFuss() {
   const t = useTranslations("footer");
   const tn = useTranslations("nav");
   const jahr = new Date().getFullYear();

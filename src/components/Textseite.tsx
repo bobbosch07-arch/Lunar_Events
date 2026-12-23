@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Kopfzeile } from "./Kopfzeile";
 import { Fusszeile } from "./Fusszeile";
+import { SeitenTitel } from "./flyer/SeitenTitel";
 import css from "./Textseite.module.css";
 
 /**
@@ -11,12 +12,15 @@ import css from "./Textseite.module.css";
  */
 export function Textseite({
   titel,
+  seite,
   vorspann,
   warnung,
   stand,
   children,
 }: {
   titel: string;
+  /** Großer Flyer-Titel in Black Ice, Text unter flyer.seite. */
+  seite?: "about" | "kontakt" | "faq";
   vorspann?: string;
   /** Sichtbarer Hinweis über dem Text, etwa auf juristische Prüfung. */
   warnung?: { titel: string; text: string };
@@ -33,7 +37,9 @@ export function Textseite({
       <main id="inhalt" className="abschnitt">
         <div className="seitenbreite">
           <header className={css.kopf}>
-            <h1 className={css.titel}>{titel}</h1>
+            <SeitenTitel seite={seite} klasse={css.titel}>
+              {titel}
+            </SeitenTitel>
             {vorspann ? <p className={css.vorspann}>{vorspann}</p> : null}
           </header>
 

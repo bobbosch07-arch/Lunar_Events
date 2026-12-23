@@ -113,7 +113,7 @@
 
 .kategorie {
   padding: 5px 8px;
-  border: 1.5px solid currentColor;
+  border: var(--linie-breite, 1.5px) solid currentColor;
   border-radius: var(--radius-sm);
   font-size: var(--fs-caption);
   font-weight: var(--fw-bold);

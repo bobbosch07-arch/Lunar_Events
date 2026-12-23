@@ -40,3 +40,8 @@
   font-size: var(--fs-body-s);
   color: var(--text-on-dark-muted);
 }
+
+/* ---------- Black Ice ---------- */
+:global(:root:has([data-thema="blackice"])) .klein {
+  color: var(--auf-grund-2);
+}

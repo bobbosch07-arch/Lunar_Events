@@ -9,7 +9,7 @@
 
 .kopf {
   padding-block: var(--space-5);
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: var(--linie-breite, 1px) solid var(--border-light);
 }
 
 .inhalt {
@@ -42,7 +42,7 @@
 .pausiert {
   margin-bottom: var(--space-8);
   padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--warning);
+  border: var(--linie-breite, 1px) solid var(--warning);
   border-radius: var(--radius-md);
   background: var(--warning-weich);
   font-size: var(--fs-body-s);
@@ -63,7 +63,7 @@
   flex-direction: column;
   gap: var(--space-1);
   padding: var(--space-5);
-  border: 1px solid var(--border-light);
+  border: var(--linie-breite, 1px) solid var(--border-light);
   border-radius: var(--radius-lg);
   background: var(--grund-2);
 }
@@ -106,7 +106,7 @@
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-5);
-  border: 1px solid var(--border-light);
+  border: var(--linie-breite, 1px) solid var(--border-light);
   border-radius: var(--radius-lg);
 }
 
@@ -145,7 +145,7 @@
   overflow-x: auto;
   white-space: nowrap;
   padding: 10px 12px;
-  border: 1px solid var(--border-light);
+  border: var(--linie-breite, 1px) solid var(--border-light);
   border-radius: var(--radius-md);
   background: var(--grund-2);
   font-size: var(--fs-body-s);
@@ -155,7 +155,7 @@
 
 .zeilen {
   list-style: none;
-  border-top: 1px solid var(--border-light);
+  border-top: var(--linie-breite, 1px) solid var(--border-light);
 }
 
 .zeile {
@@ -164,7 +164,7 @@
   gap: var(--space-3);
   align-items: baseline;
   padding-block: var(--space-4);
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: var(--linie-breite, 1px) solid var(--border-light);
 }
 
 .zeileKopf {
@@ -296,4 +296,33 @@
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--akzent-text);
+}
+
+/* ---------- Black Ice ---------- */
+:global(:root:has([data-thema="blackice"])) .kopf {
+  border-bottom: 0;
+}
+:global(:root:has([data-thema="blackice"])) .titel {
+  overflow-wrap: anywhere;
+}
+:global(:root:has([data-thema="blackice"])) .staffel {
+  border: 3px solid var(--auf-grund);
+  background: var(--grund-2);
+  box-shadow: none;
+}
+:global(:root:has([data-thema="blackice"])) :is(.balken, .balkenFuellung) {
+  border-radius: 0;
+}
+:global(:root:has([data-thema="blackice"])) .balken {
+  background: var(--grund-3);
+}
+:global(:root:has([data-thema="blackice"])) .marke {
+  border-radius: 0;
+  background: var(--auf-grund-2);
+}
+:global(:root:has([data-thema="blackice"])) :is(.balkenFuellung, .markeErreicht) {
+  background: var(--auf-grund);
+}
+:global(:root:has([data-thema="blackice"])) :is(.stufeErreicht, .stufeHaken, .stufeAb) {
+  color: var(--auf-grund);
 }

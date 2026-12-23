@@ -12,6 +12,8 @@ import { vorkasseMoeglich } from "@/lib/vorkasse";
 import { pruefePresaleZugang, pruefeRabattcode } from "@/app/aktionen/bestellung";
 import { pruefeKuerzel } from "@/lib/promoter";
 import { holeWartelisteEintrag } from "@/lib/warteliste";
+import { flyerTicket } from "@/components/flyer/daten";
+import { istBlackIce } from "@/lib/look";
 import css from "@/components/Checkout.module.css";
 
 type Props = {
@@ -75,9 +77,10 @@ export default async function CheckoutSeite({ params, searchParams }: Props) {
     if (eintrag.zustand !== "angeboten" || !eintrag.bestellung) {
       redirect(`/warteliste/${angebot}`);
     }
-    const [wartelisteEvent, f] = await Promise.all([
+    const [wartelisteEvent, f, tf] = await Promise.all([
       holeEvent(eintrag.event.slug),
       getFormatter(),
+      getTranslations("flyer"),
     ]);
     if (!wartelisteEvent) redirect("/events");
 
@@ -108,6 +111,11 @@ export default async function CheckoutSeite({ params, searchParams }: Props) {
             vorname: eintrag.vorname,
             bis: eintrag.bestellung.reserviertBis ?? "",
           }}
+          flyer={
+            istBlackIce
+              ? flyerTicket(wartelisteEvent, eintrag.bestellung.posten[0]?.phase_name ?? "", locale, tf, f)
+              : null
+          }
         />
       </Rahmen>
     );
@@ -121,7 +129,11 @@ export default async function CheckoutSeite({ params, searchParams }: Props) {
   const event = await holeEvent(slug);
   if (!event || event.status !== "veroeffentlicht") redirect("/events");
 
-  const [phasen, f] = await Promise.all([holePhasen(event.id), getFormatter()]);
+  const [phasen, f, tf] = await Promise.all([
+    holePhasen(event.id),
+    getFormatter(),
+    getTranslations("flyer"),
+  ]);
 
   const gewaehlt = leseAuswahl(p);
 
@@ -199,6 +211,7 @@ export default async function CheckoutSeite({ params, searchParams }: Props) {
           presale?.verkauf === "presale" && presale.zugang === "code" ? presale.code : null
         }
         warteliste={null}
+        flyer={istBlackIce ? flyerTicket(event, posten[0].phase_name, locale, tf, f) : null}
       />
     </Rahmen>
   );
@@ -207,6 +220,20 @@ export default async function CheckoutSeite({ params, searchParams }: Props) {
 /** Kopf der Kasse: Logo, sonst nichts — keine Navigation, die vom Kauf wegführt. */
 async function Rahmen({ children }: { children: React.ReactNode }) {
   const t = await getTranslations("checkout");
+  if (istBlackIce) {
+    // Das Ticket auf Schwarz und das <main> bringt CheckoutFluss mit.
+    return (
+      <div className={css.flyerRahmen}>
+        <header className={css.flyerKopf}>
+          <Link href="/" aria-label="Lunar Events">
+            <Logo ton="zeile" hoehe={34} prioritaet />
+          </Link>
+          <span className={css.sicher}>{t("titel")}</span>
+        </header>
+        {children}
+      </div>
+    );
+  }
   return (
     <div className={css.rahmen}>
       <header className={css.kopf}>

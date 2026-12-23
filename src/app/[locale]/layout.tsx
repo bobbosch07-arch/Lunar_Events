@@ -78,7 +78,7 @@ export async function generateMetadata({
     },
     twitter: { card: "summary_large_image" },
     icons: istBlackIce
-      ? { icon: "/logo/symbol-blackice.png", apple: "/logo/symbol-blackice.png" }
+      ? { icon: "/logo/flyer-symbol.svg", apple: "/logo/flyer-symbol.png" }
       : { icon: "/favicon.ico", apple: "/apple-icon.png" },
   };
 }
@@ -89,8 +89,8 @@ export async function generateMetadata({
  * wie ein Ladefehler.
  */
 export const viewport = {
-  themeColor: istBlackIce ? "#0a0413" : "#1a0840",
-  colorScheme: "dark",
+  themeColor: istBlackIce ? "#e8e8e8" : "#1a0840",
+  colorScheme: istBlackIce ? "light" : "dark",
 };
 
 export default async function RootLayout({

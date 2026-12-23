@@ -1,0 +1,612 @@
+/* ---------- Start: der Flyer ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  height: 100svh;
+  min-height: 520px;
+  max-height: 1100px;
+  padding: 62px var(--rand-seite) calc(16px + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+}
+.titel {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  max-height: 142vw;
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 2.3%;
+  container-type: size;
+  color: var(--auf-grund);
+}
+.titel[data-zeilen="1"] {
+  max-height: 92vw;
+}
+.titel svg {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  fill: currentColor;
+  overflow: visible;
+}
+/* Erst wenn der Würfel steht, verschwindet der Buchstabe darunter */
+.titel[data-gefroren] [data-eis] {
+  opacity: 0;
+}
+.wuerfel {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  touch-action: pan-y;
+}
+.titel[data-gefroren] .wuerfel {
+  cursor: pointer;
+}
+.eisplatz {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.eisplatz canvas {
+  width: 100%;
+  height: 100%;
+}
+.angebot {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px 12px;
+  align-items: start;
+}
+.wo {
+  padding-top: 2px;
+  font-weight: 700;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.wo span,
+.wann span {
+  display: block;
+}
+.wann {
+  font-weight: 800;
+  font-size: min(8vw, 3.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  text-align: right;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* „Ab 22:30 Uhr“ ist länger als „Ab 22 Uhr“ */
+.wann[data-lang] {
+  zoom: 0.82;
+}
+.pass,
+.danach {
+  grid-column: 1 / -1;
+}
+.danach {
+  min-height: 1.5em;
+  margin-top: -4px;
+  font-size: 0.74rem;
+  letter-spacing: -0.03em;
+  color: var(--auf-grund-2);
+}
+
+/* ---------- Abschnitte ---------- */
+.abschnitt {
+  padding: 88px var(--rand-seite);
+  overflow-x: clip;
+}
+.abschnitt[id] {
+  scroll-margin-top: 0;
+}
+.abschnitt[data-nach-papier] {
+  padding-top: 0;
+}
+.auswahl {
+  margin-top: 36px;
+}
+.gross {
+  margin-top: 28px;
+  max-width: 30ch;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.beschreibung {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  max-width: 60ch;
+}
+
+/* ---------- Preise: je teurer, desto höher ---------- */
+.phasen {
+  margin-top: 40px;
+  list-style: none;
+}
+.phase {
+  display: grid;
+  grid-template-columns: 1fr 50%;
+  gap: 14px;
+  align-items: end;
+  padding: 18px 0;
+  border-top: 3px solid var(--linie);
+}
+.phase h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.phase > div small {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--auf-grund-2);
+}
+.phase[data-weg] h3 {
+  color: var(--auf-grund-2);
+}
+.preis {
+  --h: 140px;
+  position: relative;
+  color: var(--auf-grund-2);
+  padding-bottom: calc(var(--h) * var(--p) * 0.2);
+}
+.phase[data-weg] .preis::after {
+  content: "";
+  position: absolute;
+  inset: calc(40% - 3px) -4px auto;
+  height: 6px;
+  background: var(--auf-grund);
+}
+.preis svg {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: calc(var(--h) * var(--p));
+  fill: currentColor;
+  overflow: visible;
+}
+.jetzt {
+  margin: 0 calc(-1 * var(--rand-seite));
+  padding: 22px var(--rand-seite);
+  border: 0;
+}
+.jetzt + .phase {
+  border-top: 0;
+}
+.jetzt .preis {
+  color: var(--auf-grund);
+}
+.jetzt h3 {
+  font-size: 1.25rem;
+}
+.jetzt .pass {
+  grid-column: 1 / -1;
+}
+.wenige {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 8px;
+  background: var(--auf-grund);
+  color: var(--grund);
+  font-size: 0.7rem;
+  line-height: 1.3;
+}
+.stand {
+  display: block;
+  margin-top: 12px;
+}
+.stand > i {
+  display: block;
+  height: 10px;
+  border: 3px solid var(--auf-grund);
+}
+.stand > i > i {
+  display: block;
+  height: 100%;
+  background: var(--auf-grund);
+  transform-origin: 0 50%;
+}
+.wegKnopf {
+  margin-top: 24px;
+}
+
+/* ---------- Die Nacht ---------- */
+.lineup {
+  margin-top: 40px;
+}
+.lineup h3 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+/* Alle DJs in einer Reihe, auch am Handy (Wunsch 19.12.2026) */
+.lineup ul {
+  display: grid;
+  grid-template-columns: repeat(var(--djs), minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  list-style: none;
+}
+.lineup li {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 10px;
+  min-width: 0;
+  padding-top: 14px;
+  border-top: 3px solid var(--linie);
+}
+.djBild {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.djBild img {
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.08);
+}
+.djName {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: clamp(64px, 21vw, 150px);
+  fill: currentColor;
+}
+.djText {
+  font-size: clamp(0.8rem, 3.8vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.lineup small {
+  font-size: 0.7rem;
+  color: var(--auf-grund-2);
+}
+.fakten {
+  display: grid;
+  margin-top: 40px;
+}
+.fakten > div {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 3px solid var(--linie);
+}
+.fakten dt {
+  padding-top: 7px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.fakten dd {
+  min-width: 0;
+}
+.fakten dd b {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.fakten dd span {
+  font-size: 0.8rem;
+}
+.foto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin-top: 40px;
+  overflow: hidden;
+  clip-path: var(--schnitt);
+}
+.foto img {
+  object-fit: cover;
+}
+
+.vip > a {
+  width: 100%;
+  margin-top: 28px;
+}
+
+/* ---------- Fragen ---------- */
+.fragen {
+  margin: 32px 0 28px;
+  border-bottom: 3px solid var(--linie);
+}
+.fragen details {
+  border-top: 3px solid var(--linie);
+}
+.fragen summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 14px 0;
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+  cursor: pointer;
+  list-style: none;
+}
+.fragen summary::-webkit-details-marker {
+  display: none;
+}
+.fragen summary::after {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 4px no-repeat,
+    linear-gradient(currentColor 0 0) center / 4px 100% no-repeat;
+  transition: transform 200ms var(--ease-aus);
+}
+.fragen details[open] summary::after {
+  transform: rotate(45deg);
+}
+.fragen p {
+  max-width: 60ch;
+  padding: 0 32px 24px 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+.schluss {
+  margin-top: 32px;
+}
+
+@media (min-width: 600px) {
+  .preis {
+    --h: 220px;
+  }
+  .wann {
+    font-size: 3.6rem;
+  }
+  .wo {
+    font-size: 1rem;
+  }
+  .foto {
+    aspect-ratio: 16 / 9;
+  }
+}
+@media (max-height: 640px) and (max-width: 599px) {
+  .hero {
+    gap: 12px;
+    padding-top: 56px;
+  }
+  .hero .angebot {
+    gap: 9px 10px;
+  }
+  .hero .pass {
+    --ph: 86px;
+  }
+}
+
+/* Handy quer */
+@media (min-width: 560px) and (max-height: 499px) {
+  .hero {
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 300px;
+    gap: 28px;
+    padding-top: 58px;
+  }
+  .titel,
+  .titel[data-zeilen="1"] {
+    flex: 0 0 56%;
+    max-height: none;
+  }
+  .hero .angebot {
+    flex: 1;
+    min-width: 0;
+    align-content: end;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .hero .wann {
+    order: -1;
+    text-align: left;
+    font-size: 5.4vw;
+  }
+  .hero .wo {
+    font-size: 0.8rem;
+  }
+  .hero .pass {
+    --ph: 84px;
+  }
+}
+
+/* Tablet quer und Desktop */
+@media (min-width: 960px) and (min-height: 500px) {
+  .hero {
+    flex-direction: row;
+    align-items: stretch;
+    gap: clamp(32px, 4vw, 72px);
+    min-height: 600px;
+    padding: 92px var(--rand-seite) 44px;
+  }
+  .titel,
+  .titel[data-zeilen="1"] {
+    flex: 0 0 61%;
+    max-height: none;
+  }
+  .hero .angebot {
+    flex: 1;
+    min-width: 0;
+    align-content: end;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .hero .wann {
+    order: -1;
+    text-align: left;
+    font-size: min(4.65vw, 5.6rem);
+    line-height: 1.02;
+  }
+  .wo {
+    font-size: 1.15rem;
+  }
+  .danach {
+    margin-top: -10px;
+    font-size: 0.85rem;
+  }
+  .abschnitt {
+    padding-block: 150px;
+  }
+  .auswahl {
+    margin-top: 70px;
+  }
+  .phasen {
+    margin-top: 90px;
+  }
+  .phase {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    padding: 30px 0;
+  }
+  .preis {
+    --h: 240px;
+  }
+  .phase h3 {
+    font-size: 1.7rem;
+  }
+  .phase > div small {
+    font-size: 0.95rem;
+  }
+  .wenige {
+    font-size: 0.85rem;
+  }
+  .jetzt {
+    padding: 44px var(--rand-seite);
+  }
+  .jetzt .pass {
+    grid-column: auto;
+  }
+  .wegKnopf {
+    width: 520px;
+  }
+  .gross {
+    margin-top: 44px;
+    font-size: 1.7rem;
+  }
+  .lineup,
+  .fakten {
+    margin-top: 90px;
+  }
+  .lineup h3 {
+    font-size: 0.95rem;
+  }
+  .lineup ul {
+    gap: 40px;
+  }
+  .djName {
+    height: 170px;
+  }
+  .lineup small {
+    font-size: 0.9rem;
+  }
+  .fakten {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+  }
+  .fakten > div {
+    grid-template-columns: 130px 1fr;
+    padding: 24px 0 36px;
+  }
+  .fakten dd b {
+    font-size: clamp(1.8rem, 2.9vw, 3.2rem);
+  }
+  .fakten dd span {
+    font-size: 1rem;
+  }
+  .fakten dt {
+    font-size: 0.95rem;
+  }
+  .foto {
+    width: 62%;
+    margin-top: 90px;
+  }
+  .vip {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .vip > a {
+    width: auto;
+    min-width: 360px;
+  }
+  .fragen {
+    margin: 70px 0 44px;
+  }
+  .fragen summary {
+    min-height: 88px;
+    font-size: 1.4rem;
+  }
+  .fragen p {
+    font-size: 1.05rem;
+  }
+  .schluss {
+    margin-top: 60px;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 28px 40px;
+  }
+  .schluss .wann {
+    font-size: 5vw;
+  }
+  .schluss .pass {
+    --ph: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .titel svg {
+    transform-origin: 50% 0;
+    animation: fallen 760ms var(--ease-aus) both;
+  }
+  .titel svg:last-of-type:not(:first-of-type) {
+    transform-origin: 50% 100%;
+  }
+  @keyframes fallen {
+    from {
+      transform: scaleY(0.1);
+    }
+    to {
+      transform: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fragen summary::after {
+    transition: none;
+  }
+}

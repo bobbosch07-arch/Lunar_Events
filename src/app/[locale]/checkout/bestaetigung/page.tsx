@@ -17,6 +17,14 @@ import { dienstClient } from "@/lib/supabase/server";
 import { preisText } from "@/lib/format";
 import { eigeneAdresse, stripe, stripeEingerichtet } from "@/lib/stripe";
 import { StripeZahlung } from "@/components/StripeZahlung";
+import { flyerTicket } from "@/components/flyer/daten";
+import { FlyerSchrift } from "@/components/flyer/FlyerSchrift";
+import { KalenderKnopf } from "@/components/flyer/KalenderKnopf";
+import { TicketBuehne } from "@/components/flyer/TicketBuehne";
+import { TicketFlaeche } from "@/components/flyer/TicketFlaeche";
+import { holeEvent } from "@/lib/events";
+import { istBlackIce } from "@/lib/look";
+import { eventEnde } from "@/lib/typen";
 import css from "./bestaetigung.module.css";
 import { steuerhinweis } from "@/lib/steuer";
 import { Kosmos } from "@/components/Deko";
@@ -133,6 +141,22 @@ export default async function BestaetigungsSeite({ params, searchParams }: Props
     bestellnummer: bestellung.nummer as string,
   }));
 
+  // Black Ice: Hier, und erst hier, bricht das Eis. Bei einer offenen
+  // Überweisung bleibt es heil.
+  const tf = await getTranslations("flyer");
+  const ganz = istBlackIce ? await holeEvent(event.slug) : null;
+  const buehne = istBlackIce
+    ? flyerTicket(
+        ganz ?? { ...event, ort: event.ort as never, untertitel: null, einlass: null },
+        tickets[0]?.phase_name ?? "",
+        locale,
+        tf,
+        f,
+      )
+    : null;
+  const bezahlt = bestellung.status === "bezahlt";
+  if (buehne && tickets[0]?.gast_name) buehne.inhalt.name = tickets[0].gast_name;
+
   return (
     <div className={css.rahmen}>
       {wartetAufUeberweisung ? null : <Zaehler
@@ -147,7 +171,7 @@ export default async function BestaetigungsSeite({ params, searchParams }: Props
       <header className={css.kopf}>
         <div className="seitenbreite">
           <Link href="/" aria-label="Lunar Events">
-            <Logo ton="farbig" hoehe={44} prioritaet />
+            <Logo ton="zeile" hoehe={44} prioritaet />
           </Link>
         </div>
       </header>
@@ -155,12 +179,17 @@ export default async function BestaetigungsSeite({ params, searchParams }: Props
       <main className={`${css.inhalt} cosmos-host`}>
         <Kosmos teil="comet" bewegung="float" className={css.komet} />
         <Kosmos teil="sparkle-cluster" bewegung="twinkle" handy className={css.funkeln} />
+        {buehne ? (
+          <TicketBuehne ticket={buehne} riss={bezahlt ? 0.85 : 0} gebrochen={bezahlt} className={css.buehne} />
+        ) : null}
         <div className="seitenbreite">
           <div className={css.jubel}>
             <span className="eyebrow">{f.dateTime(new Date(), "lang")}</span>
-            <h1 className={css.titel}>
-              {wartetAufUeberweisung ? "Fast geschafft" : t("titel")}
-            </h1>
+            {istBlackIce && bezahlt ? (
+              <FlyerSchrift als="h1" zeilen={tf("dabei").split("|")} className={css.dabei} />
+            ) : (
+              <h1 className={css.titel}>{wartetAufUeberweisung ? "Fast geschafft" : t("titel")}</h1>
+            )}
             <p className={css.event}>{event.titel}</p>
             <p className={css.wann}>
               {wann} · {ort}
@@ -220,11 +249,13 @@ export default async function BestaetigungsSeite({ params, searchParams }: Props
 
           {tickets.length > 0 ? (
             <section className={css.tickets}>
-              <div className={css.ticketRaster}>
-                {tickets.map((ticket) => (
-                  <TicketKarte key={ticket.code} ticket={ticket} />
-                ))}
-              </div>
+              <TicketFlaeche>
+                <div className={css.ticketRaster}>
+                  {tickets.map((ticket) => (
+                    <TicketKarte key={ticket.code} ticket={ticket} />
+                  ))}
+                </div>
+              </TicketFlaeche>
               {walletEingerichtet ? (
                 <p className={css.walletHinweis}>{t("walletHinweis")}</p>
               ) : null}
@@ -256,6 +287,15 @@ export default async function BestaetigungsSeite({ params, searchParams }: Props
             <Knopf href={`/tickets/${bestellung.zugangstoken as string}`}>
               Tickets öffnen
             </Knopf>
+            {ganz ? (
+              <KalenderKnopf
+                slug={ganz.slug}
+                titel={ganz.titel}
+                start={ganz.einlass ?? ganz.beginn}
+                ende={eventEnde(ganz).toISOString()}
+                ort={[ganz.ort.name, ganz.ort.strasse, `${ganz.ort.plz ?? ""} ${ganz.ort.stadt}`.trim()].filter(Boolean).join(", ")}
+              />
+            ) : null}
             <Knopf href="/events" stil="linie">
               Weitere Events
             </Knopf>
@@ -308,7 +348,7 @@ async function ZahlungOffen({
       <header className={css.kopf}>
         <div className="seitenbreite">
           <Link href="/" aria-label="Lunar Events">
-            <Logo ton="farbig" hoehe={44} prioritaet />
+            <Logo ton="zeile" hoehe={44} prioritaet />
           </Link>
         </div>
       </header>

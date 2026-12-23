@@ -4,13 +4,13 @@ import type { Veranstaltung } from "@/lib/typen";
 import { Eisblock } from "./Eisblock";
 import { EisSchrift } from "./EisSchrift";
 import { Knopf } from "./Knopf";
-import { TicketLeiste } from "./TicketLeiste";
 import css from "./EisHero.module.css";
 
 /**
  * Hero der Startseite in Black Ice (Entwurf Bobbo, 18.12.2026): Eisblock,
  * Schriftzug, Datum und Ort des nächsten Events, sonst nichts. Am Handy
  * sitzt der Kauf in der festen Leiste (TicketLeiste), am Rechner darunter.
+ * Seit 23.12.2026 nicht mehr eingebunden (siehe flyer/FlyerEvent.tsx).
  */
 export async function EisHero({ event, ziel }: { event: Veranstaltung | null; ziel: string }) {
   const [t, te, f, locale] = await Promise.all([getTranslations("start"), getTranslations("events"), getFormatter(), getLocale()]);
@@ -45,7 +45,6 @@ export async function EisHero({ event, ziel }: { event: Veranstaltung | null; zi
           {knopf}
         </Knopf>
       </div>
-      <TicketLeiste preis={preis} knopf={knopf} ziel={href} messen="start_leiste" />
     </section>
   );
 }

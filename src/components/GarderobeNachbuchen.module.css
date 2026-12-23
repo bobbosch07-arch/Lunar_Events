@@ -39,3 +39,7 @@
   font-weight: var(--fw-medium);
   font-variant-numeric: tabular-nums;
 }
+
+:global(:root:has([data-thema="blackice"])) .blatt {
+  border: 3px solid var(--auf-grund);
+}

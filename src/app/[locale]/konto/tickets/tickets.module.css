@@ -33,7 +33,7 @@
   font-family: var(--font-body);
   font-weight: var(--fw-medium);
   padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--linie);
+  border-bottom: var(--linie-breite, 1px) solid var(--linie);
 }
 
 /* Vergangenes tritt zurück, verschwindet aber nicht: manchmal braucht man
@@ -66,5 +66,16 @@
 @media (max-width: 600px) {
   .raster {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 700px) {
+  :global(:root:has([data-thema="blackice"])) .raster {
+    grid-template-columns: repeat(auto-fill, minmax(360px, 460px));
+  }
+}
+@media (max-width: 699px) {
+  :global(:root:has([data-thema="blackice"])) .raster {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

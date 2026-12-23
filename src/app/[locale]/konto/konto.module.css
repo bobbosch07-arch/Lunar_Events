@@ -9,7 +9,7 @@
 .stoerung {
   max-width: 460px;
   padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--warning);
+  border: var(--linie-breite, 1px) solid var(--warning);
   border-radius: var(--radius-md);
   background: var(--warning-weich);
   color: var(--text-primary);
@@ -53,7 +53,7 @@
   align-items: flex-start;
   gap: var(--space-3);
   padding: var(--space-6);
-  border: 1px solid var(--linie);
+  border: var(--linie-breite, 1px) solid var(--linie);
   border-radius: var(--radius-lg);
   background: var(--grund);
 }
@@ -74,7 +74,7 @@
 
 .abmelden {
   padding-top: var(--space-6);
-  border-top: 1px solid var(--linie);
+  border-top: var(--linie-breite, 1px) solid var(--linie);
 }
 
 .abmeldenKnopf {
@@ -91,4 +91,14 @@
 
 .abmeldenKnopf:hover {
   color: var(--error);
+}
+
+/* ---------- Black Ice ---------- */
+:global(:root:has([data-thema="blackice"])) .stoerung {
+  max-width: 560px;
+}
+@media (max-width: 359px) {
+  :global(:root:has([data-thema="blackice"])) .kacheln {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

@@ -55,13 +55,13 @@
   align-items: center;
   gap: var(--space-4);
   padding-block: var(--space-4);
-  border-top: 1.5px solid var(--linie);
+  border-top: var(--linie-breite, 1.5px) solid var(--linie);
   font-size: var(--fs-body-l);
   font-weight: var(--fw-bold);
 }
 
 .punkt:last-child {
-  border-bottom: 1.5px solid var(--linie);
+  border-bottom: var(--linie-breite, 1.5px) solid var(--linie);
 }
 
 .stern {

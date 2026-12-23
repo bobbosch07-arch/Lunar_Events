@@ -81,6 +81,7 @@ export default async function FAQ({
   return (
     <Textseite
       titel="Häufige Fragen"
+      seite="faq"
       vorspann="Kurz beantwortet. Fehlt etwas, schreib uns."
     >
       {FRAGEN.map(([frage, antworten]) => (

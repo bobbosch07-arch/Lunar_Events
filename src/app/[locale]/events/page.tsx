@@ -4,12 +4,16 @@ import { Kopfzeile } from "@/components/Kopfzeile";
 import { Fusszeile } from "@/components/Fusszeile";
 import { EventKarte } from "@/components/EventKarte";
 import { EventFilter } from "@/components/EventFilter";
+import { FlyerListe } from "@/components/flyer/FlyerListe";
+import { SeitenTitel } from "@/components/flyer/SeitenTitel";
+import { istBlackIce } from "@/lib/look";
+import { pruefeKuerzel } from "@/lib/promoter";
 import { holeKommendeEvents } from "@/lib/events";
 import css from "./liste.module.css";
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ k?: string }>;
+  searchParams: Promise<{ k?: string; promo?: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -22,7 +26,7 @@ export default async function EventListe({ params, searchParams }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const { k } = await searchParams;
+  const { k, promo } = await searchParams;
   const t = await getTranslations("events");
   const alle = await holeKommendeEvents();
 
@@ -43,7 +47,7 @@ export default async function EventListe({ params, searchParams }: Props) {
         <div className="seitenbreite">
           <header className={css.kopf}>
             <span className="eyebrow">{t("eyebrow")}</span>
-            <h1>{t("titel")}</h1>
+            <SeitenTitel seite="events">{t("titel")}</SeitenTitel>
             <p className={css.anzahl}>{t("anzahl", { anzahl: sichtbar.length })}</p>
           </header>
 
@@ -51,7 +55,9 @@ export default async function EventListe({ params, searchParams }: Props) {
             <EventFilter kategorien={kategorien} gewaehlt={gewaehlt} />
           ) : null}
 
-          {sichtbar.length > 0 ? (
+          {sichtbar.length > 0 && istBlackIce ? (
+            <FlyerListe events={sichtbar} promo={pruefeKuerzel(promo)} />
+          ) : sichtbar.length > 0 ? (
             <div className={css.raster}>
               {sichtbar.map((e, i) => (
                 <EventKarte key={e.id} event={e} prioritaet={i < 3} />

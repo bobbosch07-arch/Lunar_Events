@@ -37,7 +37,7 @@
 .textfeld {
   min-height: var(--tap);
   padding: 12px 14px;
-  border: 1px solid var(--linie);
+  border: var(--linie-breite, 1px) solid var(--linie);
   border-radius: var(--radius-md);
   background: var(--grund);
   color: var(--auf-grund);
@@ -97,7 +97,7 @@
 
 .stoerung {
   padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--error);
+  border: var(--linie-breite, 1px) solid var(--error);
   border-radius: var(--radius-md);
   background: var(--error-weich);
   color: var(--error);
@@ -112,7 +112,7 @@
   gap: var(--space-4);
   align-items: flex-start;
   padding: var(--space-12) var(--space-10);
-  border: 1px solid var(--border-gold);
+  border: var(--linie-breite, 1px) solid var(--border-gold);
   border-radius: var(--radius-lg);
   background: var(--grund-2);
 }
@@ -136,4 +136,16 @@
   .felder {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- Black Ice ---------- */
+:global(:root:has([data-thema="blackice"])) :is(.eingabe, .auswahl, .textfeld) {
+  width: 100%;
+  min-width: 0;
+}
+:global(:root:has([data-thema="blackice"])) .feld {
+  min-width: 0;
+}
+:global(:root:has([data-thema="blackice"])) .dankTitel {
+  overflow-wrap: anywhere;
 }

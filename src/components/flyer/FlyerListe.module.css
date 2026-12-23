@@ -1,0 +1,72 @@
+.liste {
+  list-style: none;
+  border-bottom: 3px solid var(--linie);
+}
+.zeile {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-top: 3px solid var(--linie);
+  color: var(--auf-grund);
+}
+.zeile time,
+.stand {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+}
+.zeile time {
+  grid-column: 1;
+}
+.stand {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: right;
+}
+.name {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.name b {
+  display: block;
+  font-size: clamp(1.4rem, 7vw, 2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.name small {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--auf-grund-2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .zeile:hover b {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+  }
+}
+@media (min-width: 960px) and (min-height: 500px) {
+  .zeile {
+    grid-template-columns: 200px 1fr auto;
+    gap: 40px;
+    padding: 30px 0;
+  }
+  .zeile :is(time, .name, .stand) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .zeile time,
+  .stand {
+    font-size: 1rem;
+  }
+  .name b {
+    font-size: 2.6rem;
+  }
+}

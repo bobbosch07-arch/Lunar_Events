@@ -1,0 +1,15 @@
+.flaeche {
+  position: relative;
+  margin-inline: calc(-1 * var(--rand-seite));
+  padding: 32px var(--rand-seite);
+  background: var(--grund);
+  color: var(--auf-grund);
+}
+.inhalt {
+  position: relative;
+}
+@media (min-width: 960px) {
+  .flaeche {
+    padding-block: 56px;
+  }
+}

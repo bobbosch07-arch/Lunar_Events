@@ -1,0 +1,11 @@
+/* Eine Seite ist kein Plakat: kleiner als auf der Startseite. Der Titel
+   steht sofort da, ohne Einblenden beim Scrollen. */
+.titel {
+  width: 100%;
+  max-width: 760px;
+  margin-block: 8px 12px;
+}
+.titel svg {
+  height: clamp(58px, 17vw, 120px);
+  animation: none;
+}

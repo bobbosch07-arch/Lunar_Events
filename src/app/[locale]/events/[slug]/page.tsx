@@ -28,9 +28,7 @@ import { Streichpreis } from "@/components/Streichpreis";
 import { EventPoster } from "@/components/EventPoster";
 import { Laufband } from "@/components/Laufband";
 import { Eckzeichen, Kosmos, Stern, akzent } from "@/components/Deko";
-import { EisCountdown } from "@/components/EisCountdown";
-import { Eisblock } from "@/components/Eisblock";
-import { TicketLeiste } from "@/components/TicketLeiste";
+import { FlyerEvent } from "@/components/flyer/FlyerEvent";
 import { istBlackIce } from "@/lib/look";
 import css from "./event.module.css";
 
@@ -50,6 +48,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const beschreibung =
     event.teaser ?? `${wann} · ${event.ort.name}, ${event.ort.stadt}`;
 
+  const foto = sichtbaresBild(event);
+
   return {
     title: event.titel,
     description: beschreibung,
@@ -58,10 +58,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: beschreibung,
       type: "website",
       siteName: t("titel"),
-      images: (() => {
-        const bild = sichtbaresBild(event);
-        return bild ? [{ url: bildUrl(bild.pfad) }] : undefined;
-      })(),
+      // Ohne Foto darf es den Schlüssel gar nicht geben: Schon `images:
+      // undefined` verdrängt das Bild aus opengraph-image.tsx.
+      ...(foto ? { images: [{ url: bildUrl(foto.pfad) }] } : {}),
     },
   };
 }
@@ -77,10 +76,11 @@ export default async function EventSeite({ params, searchParams }: Props) {
   const event = await holeEvent(slug);
   if (!event) notFound();
 
-  const [phasen, t, tl, f] = await Promise.all([
+  const [phasen, t, tl, tn, f] = await Promise.all([
     holePhasen(event.id),
     getTranslations("event"),
     getTranslations("laufband"),
+    getTranslations("nav"),
     getFormatter(),
   ]);
 
@@ -130,6 +130,61 @@ export default async function EventSeite({ params, searchParams }: Props) {
   infos.push({ name: t("veranstalter"), wert: event.veranstalter, breit: true });
 
   const ticketsZiel = `/events/${event.slug}${promo ? `?promo=${promo}` : ""}#tickets`;
+
+  // Black Ice: dieselben Abschnitte wie die Startseite, dazu die volle
+  // Ticketauswahl (23.12.2026). Alles darunter ist Violett-Nacht.
+  if (istBlackIce) {
+    return (
+      <>
+        <a href="#inhalt" className="sprunglink">
+          {tn("zumInhalt")}
+        </a>
+        <Kopfzeile ueberHero ticketZiel={ticketsZiel} />
+        <Zaehler art="event_gesehen" eventId={event.id} daten={{ titel: event.titel }} />
+        <main id="inhalt">
+          <FlyerEvent
+            event={event}
+            phasen={phasenAnzeige}
+            verkauf={verkauf}
+            ziel={ticketsZiel}
+            seite="event"
+            auswahl={
+              vergangen ? undefined : (
+                <>
+                  {flaggen.length > 0 ? (
+                    <ul className={css.flaggen}>
+                      {flaggen.map((fl) => (
+                        <li key={fl.art} className={css.flagge}>
+                          <span className={css.flaggeKurz}>{t("flaggeAlter", { jahre: fl.jahre })}</span>
+                          <span>{t("flaggeHinweis", { jahre: fl.jahre })}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  <Ticketauswahl
+                    eventId={event.id}
+                    eventSlug={event.slug}
+                    eventTitel={event.titel}
+                    phasen={phasenAnzeige}
+                    streichpreisCent={streichpreis}
+                    verkauf={verkauf}
+                    warteliste={versandEingerichtet()}
+                  />
+                  <p className={css.flyerKasse}>
+                    {event.abendkasse
+                      ? [event.abendkasse_hinweis, t("abendkasseText")].filter(Boolean).join(" ")
+                      : t("abendkasseKeine")}
+                  </p>
+                </>
+              )
+            }
+          />
+        </main>
+        <Fusszeile />
+      </>
+    );
+  }
+
   const hinweis = vergangen ? null : verkaufsHinweis(event);
   const sticker =
     hinweis === "presale"
@@ -148,7 +203,7 @@ export default async function EventSeite({ params, searchParams }: Props) {
       <a href="#inhalt" className="sprunglink">
         Zum Inhalt springen
       </a>
-      {!vergangen && !istBlackIce ? <Laufband events={[event]} /> : null}
+      {!vergangen ? <Laufband events={[event]} /> : null}
       {/* "Tickets" oben springt wie der Knopf im Hero zur Ticketauswahl
           und nimmt das Promoter-Kürzel mit. */}
       <Kopfzeile ueberHero ticketZiel={ticketsZiel} />
@@ -191,11 +246,6 @@ export default async function EventSeite({ params, searchParams }: Props) {
                 </li>
               </ul>
 
-              {/* Black Ice: Countdown bis zum Beginn (16.12.2026) */}
-              {istBlackIce && !vergangen ? (
-                <EisCountdown ziel={event.beginn} className={css.countdown} />
-              ) : null}
-
               {guenstigste !== null && !vergangen ? (
                 <p className={css.preis}>
                   <span className={css.preisAb}>ab</span> {preisText(guenstigste, locale)}
@@ -210,7 +260,7 @@ export default async function EventSeite({ params, searchParams }: Props) {
 
               {!vergangen ? (
                 <div className={css.heroKnopf}>
-                  <Knopf href={ticketsZiel} groesse="gross" ticket data-messen="event_tickets_kaufen" data-eisbruch>
+                  <Knopf href={ticketsZiel} groesse="gross" ticket data-messen="event_tickets_kaufen">
                     <Stern className={css.knopfStern} />
                     {t("ticketsKaufen")}
                   </Knopf>
@@ -218,7 +268,7 @@ export default async function EventSeite({ params, searchParams }: Props) {
               ) : null}
             </div>
 
-            <div className={`${css.posterRahmen} ${istBlackIce && !bild ? css.ohneRahmen : ""}`}>
+            <div className={css.posterRahmen}>
               {bild ? (
                 <Image
                   src={bildUrl(bild.pfad)}
@@ -229,18 +279,14 @@ export default async function EventSeite({ params, searchParams }: Props) {
                   className={css.posterBild}
                   style={{ objectPosition: bild.fokus ?? "center" }}
                 />
-              ) : istBlackIce ? (
-                <Eisblock className={css.eisblock} sizes="(max-width: 900px) 92vw, 440px" />
               ) : (
                 <EventPoster titel={event.titel} zeile={`${event.ort.name} · ${event.ort.stadt}`} />
               )}
-              {istBlackIce ? null : (
-                <span className={css.datum} aria-hidden="true">
-                  <b>{tag}</b>
-                  <span>{monat}</span>
-                </span>
-              )}
-              {sticker && (!istBlackIce || hinweis === "ausverkauft") ? (
+              <span className={css.datum} aria-hidden="true">
+                <b>{tag}</b>
+                <span>{monat}</span>
+              </span>
+              {sticker ? (
                 <span className={`sticker ${css.heroSticker}`}>
                   {sticker[0]}
                   <br />
@@ -379,14 +425,6 @@ export default async function EventSeite({ params, searchParams }: Props) {
         ) : null}
       </main>
 
-      {istBlackIce && !vergangen && guenstigste !== null ? (
-        <TicketLeiste
-          preis={`ab ${preisText(guenstigste, locale)}`}
-          knopf={t("ticketsKaufen")}
-          ziel={ticketsZiel}
-          messen="event_leiste"
-        />
-      ) : null}
       <Fusszeile />
     </>
   );

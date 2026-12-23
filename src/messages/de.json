@@ -336,7 +336,8 @@
       "zuSpaet": "Das Event hat begonnen. Namen lassen sich jetzt nicht mehr ändern.",
       "nichtGueltig": "Für dieses Ticket lässt sich der Name nicht mehr ändern.",
       "allgemein": "Das hat nicht geklappt. Lade die Seite neu und versuch es noch einmal."
-    }
+    },
+    "codeVorlesen": "Ticketcode {code}"
   },
   "konto": {
     "titel": "Account",
@@ -380,7 +381,8 @@
     "rechte": "© {jahr} Lunar Events",
     "newsletterKeinVersand": "Das hat gerade nicht geklappt.",
     "newsletterFehlerEmail": "Diese Adresse stimmt nicht.",
-    "newsletterAus": "Die Anmeldung ist gerade nicht möglich."
+    "newsletterAus": "Die Anmeldung ist gerade nicht möglich.",
+    "wege": "Weitere Seiten"
   },
   "allgemein": {
     "laden": "Einen Moment",
@@ -600,5 +602,109 @@
     "fastlane": "Mit Fast Lane",
     "namen": "Namen: {namen}",
     "promoter": "Promoter: {name}"
+  },
+  "flyer": {
+    "tag": "{wochentag} {datum}",
+    "abUhr": "Ab {zeit}",
+    "uhr": "{zeit} Uhr",
+    "jetztSichern": "Jetzt sichern",
+    "tickets": "Tickets",
+    "ticketsVorlesen": "Jetzt sichern: Tickets, {phase} {preis}",
+    "bald": "Bald",
+    "verkaufAb": "Ab {datum}",
+    "presale": "Presale läuft",
+    "presaleFrei": "Presale für dich offen",
+    "warteliste": "Warteliste",
+    "ausverkauft": "Ausverkauft",
+    "onlineWeg": "Online ist alles weg",
+    "zumEvent": "Zum Event",
+    "danach": "Danach {preis}",
+    "abendkassePreis": "Abendkasse {preis}",
+    "letztePhase": "Das ist die letzte Phase.",
+    "vorbei": "Diese Nacht ist vorbei.",
+    "preiseTeurer": "WARTEN|WIRD TEURER",
+    "preiseSchlicht": "DEIN|TICKET",
+    "preiseWeg": "SOLD|OUT",
+    "giltJetzt": "Gilt jetzt",
+    "giltJetztGebuehr": "Gilt jetzt, {gebuehr} Gebühr inklusive",
+    "nurDann": "Sobald {phase} weg ist",
+    "preisFolgt": "Preis folgt",
+    "phaseWeg": "Ausverkauft",
+    "phaseAb": "Ab {datum}",
+    "abendkasse": "Abendkasse",
+    "abendkasseNur": "Nur, wenn noch Platz ist. Der Preis kann abweichen.",
+    "auswahlTitel": "DEINE|TICKETS",
+    "nachtTitel": "EINE NACHT|EISKALT",
+    "nachtText": "Wir begrenzen, wie viele Tickets es gibt. Ein Online-Ticket sichert dir deinen Platz.",
+    "wann": "Wann",
+    "wo": "Wo",
+    "einlassBeginn": "Einlass und Beginn um {zeit}",
+    "einlassUndBeginn": "Einlass um {einlass}, Beginn um {beginn}",
+    "beginnUm": "Beginn um {zeit}",
+    "lineup": "Line-up",
+    "einlass": "Einlass",
+    "einlassText": "Nur mit Lichtbildausweis",
+    "dresscode": "Dresscode",
+    "veranstalter": "Veranstalter",
+    "ab": "Ab {jahre}",
+    "djNr": "DJ {nr}",
+    "djFolgt": "Name folgt",
+    "medien": "Bilder aus unseren Nächten",
+    "weitereTitel": "MEHR|NÄCHTE",
+    "weitereLeer": "Zurzeit ist nichts Weiteres angekündigt.",
+    "vipTitel": "FLASCHEN|AUF EIS",
+    "vipText": "Euer eigener Tisch, Bottle Service am Platz und Einlass ohne Anstehen.",
+    "fragenTitel": "FRAGEN?",
+    "alleFragen": "Alle Fragen",
+    "fragen": [
+      {
+        "f": "Kann ich mein Ticket weitergeben?",
+        "a": "Ja. Auf jedem Ticket steht der Name der Person, die damit kommt, und am Einlass kontrollieren wir Ausweise. Den Namen kannst du bis zum Eventbeginn ändern."
+      },
+      {
+        "f": "Wo finde ich meine Tickets?",
+        "a": "Direkt nach dem Kauf auf der Bestätigungsseite und per Mail. Meldest du dich mit derselben Adresse an, liegen sie auch unter „Meine Tickets“."
+      },
+      {
+        "f": "Gibt es eine Abendkasse?",
+        "a": "Bei manchen Events, dann steht es dort. Der Preis kann abweichen, und einen Anspruch auf Einlass gibt es nicht. Nur ein online gekauftes Ticket sichert dir den Platz."
+      },
+      {
+        "f": "Kann ich stornieren?",
+        "a": "Bei Veranstaltungen mit festem Termin gibt es kein gesetzliches Widerrufsrecht. Fällt ein Event aus, erstatten wir den vollen Preis samt Gebühren. Wird es verschoben, gilt dein Ticket für den Ersatztermin."
+      },
+      {
+        "f": "Ab welchem Alter komme ich rein?",
+        "a": "Das steht bei jedem Event. Bring einen Lichtbildausweis mit. Ohne kommt niemand rein, auch nicht mit Ticket."
+      }
+    ],
+    "nochTage": "NOCH {tage}|TAGE",
+    "morgen": "SCHON|MORGEN",
+    "heute": "HEUTE|NACHT",
+    "bisBald": "BIS|BALD",
+    "leerTitel": "SEE YOU|AFTER DARK",
+    "blattTitel": "Dein Ticket",
+    "blattSchliessen": "Schließen",
+    "blattWeniger": "Ein Ticket weniger",
+    "blattMehr": "Ein Ticket mehr",
+    "blattWeiter": "Weiter zur Kasse, {preis}",
+    "blattGebuehr": "inkl. {gebuehr} Gebühr je Ticket",
+    "blattNamen": "Name und E-Mail kommen im nächsten Schritt.",
+    "deinName": "Dein Name",
+    "dabei": "DU BIST|DABEI",
+    "eisGebrochen": "Eis gebrochen!",
+    "kalender": "In den Kalender",
+    "kalenderText": "Ausweis mitbringen.",
+    "seite": {
+      "events": "ALLE|NÄCHTE",
+      "about": "WER WIR|SIND",
+      "kontakt": "SCHREIB|UNS",
+      "faq": "FRAGEN?",
+      "vip": "EUER|TISCH",
+      "konto": "DEIN|KONTO",
+      "meineTickets": "DEINE|TICKETS",
+      "nichtGefunden": "FALSCHE|TÜR",
+      "fehler": "KURZ|DUNKEL"
+    }
   }
 }

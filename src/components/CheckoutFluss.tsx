@@ -31,6 +31,7 @@ import {
   uebernimmAngebot,
   type ReservierungErgebnis,
 } from "@/app/aktionen/bestellung";
+import { TicketBuehne, type FlyerTicket } from "./flyer/TicketBuehne";
 import css from "./Checkout.module.css";
 
 export type Posten = {
@@ -78,6 +79,8 @@ type Props = {
    * Angebot ist genau das, was für diese Person zurückgelegt wurde.
    */
   warteliste: { token: string; email: string; vorname: string | null; bis: string } | null;
+  /** Black Ice: das Ticket neben dem Formular (nur Anschauung) */
+  flyer: FlyerTicket | null;
 };
 
 type GueltigerCode = Extract<CodeVorschau, { ergebnis: "ok" }>;
@@ -577,9 +580,15 @@ export function CheckoutFluss(props: Props) {
     router.push(`/checkout/bestaetigung?b=${bestellung.id}`);
   }
 
+  // Black Ice: Das Eis auf dem Ticket reißt mit jedem Schritt weiter.
+  const emailGueltig = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(formular.email.trim());
+  const namenVoll = ticketNamen.every((n) => istTicketname(bereinigeName(n)));
+  const riss = schritt === 1 ? 0.25 : !namenVoll ? 0.25 : emailGueltig ? 0.85 : 0.55;
+  const ersterName = bereinigeName(ticketNamen[0] ?? "");
+
   const schritte = [t("schritt1"), t("schritt2"), t("schritt3"), t("schritt4")];
 
-  return (
+  const inhalt = (
     <>
       <Zaehler art="kasse_begonnen" eventId={props.eventId} daten={{ titel: props.eventTitel }} />
       {angebot ? (
@@ -1166,6 +1175,25 @@ export function CheckoutFluss(props: Props) {
           </div>
         </aside>
       </div>
+    </>
+  );
+
+  if (!props.flyer) return inhalt;
+  return (
+    <>
+      <TicketBuehne
+        className={css.flyerBuehne}
+        riss={riss}
+        ticket={{
+          ...props.flyer,
+          inhalt: {
+            ...props.flyer.inhalt,
+            name: ersterName || props.flyer.inhalt.name,
+            fuss: anzahl > 1 ? `${anzahl} × ${props.flyer.inhalt.fuss}` : props.flyer.inhalt.fuss,
+          },
+        }}
+      />
+      <main className={css.flyerInhalt}>{inhalt}</main>
     </>
   );
 }

@@ -1,0 +1,232 @@
+/* Ticket auf Schwarz mit Monogramm, die Auswahl als Blatt von unten */
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--grund);
+  color: var(--auf-grund);
+}
+.dialog::backdrop {
+  background: none;
+}
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.buehne {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 120px;
+  display: grid;
+  place-items: center;
+  padding: 14px 0;
+}
+.ticket {
+  position: relative;
+  height: 100%;
+  max-width: 88vw;
+  min-height: 0;
+  aspect-ratio: 1080 / 1600;
+}
+.ticket canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wuerfel {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  touch-action: none;
+}
+.eisplatz {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.eisplatz canvas {
+  width: 100%;
+  height: 100%;
+}
+.schliessen {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: none;
+  color: inherit;
+  transition: transform 160ms var(--ease-aus);
+}
+.schliessen:active {
+  transform: scale(0.92);
+}
+.blatt {
+  position: relative;
+  z-index: 2;
+  flex: 0 1 auto;
+  min-height: 0;
+  display: grid;
+  gap: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--rand-seite) calc(18px + env(safe-area-inset-bottom, 0px));
+  transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.zu .blatt {
+  transform: translateY(100%);
+}
+.geht .blatt {
+  transition-duration: 200ms;
+}
+.zieht.blatt {
+  transition: none;
+}
+.griff {
+  height: 28px;
+  margin: 0 calc(-1 * var(--rand-seite)) -12px;
+  touch-action: none;
+  cursor: grab;
+}
+.griff::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 11px;
+  width: 48px;
+  height: 5px;
+  margin-left: -24px;
+  background: var(--auf-grund);
+}
+.blatt h2 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  outline: none;
+}
+.menge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.menge b {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.menge small,
+.hinweis {
+  font-size: 0.74rem;
+  color: var(--auf-grund-2);
+}
+.stufen {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.stufen button {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: var(--signal);
+  color: var(--auf-signal);
+  font-size: 1.3rem;
+  font-weight: 700;
+  transition: transform 160ms var(--ease-aus);
+}
+.stufen button:active:not(:disabled) {
+  transform: scale(0.93);
+}
+.stufen button:disabled {
+  background: var(--grund-3);
+  color: var(--auf-grund-2);
+}
+.stufen output {
+  min-width: 46px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+@media (min-width: 600px) {
+  .blatt {
+    width: 560px;
+    margin-inline: auto;
+  }
+}
+@media (min-width: 560px) and (max-height: 499px) {
+  .buehne {
+    position: absolute;
+    inset: 0 400px 0 0;
+  }
+  .blatt {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 400px;
+    align-content: center;
+  }
+  .zu .blatt {
+    transform: translateX(100%);
+  }
+  .griff {
+    display: none;
+  }
+  .schliessen {
+    right: 12px;
+    color: var(--schwarz);
+  }
+}
+@media (min-width: 960px) and (min-height: 500px) {
+  .buehne {
+    position: absolute;
+    inset: 0 clamp(440px, 40vw, 640px) 0 0;
+    padding: 4dvh 0;
+  }
+  .ticket {
+    max-width: 50vw;
+  }
+  .blatt {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: clamp(440px, 40vw, 640px);
+    margin: 0;
+    padding: 0 clamp(32px, 3.6vw, 60px);
+    gap: 26px;
+    align-content: center;
+  }
+  .zu .blatt {
+    transform: translateX(100%);
+  }
+  .griff {
+    display: none;
+  }
+  .schliessen {
+    right: 16px;
+    top: 16px;
+    color: var(--schwarz);
+  }
+  .blatt h2 {
+    font-size: 2.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blatt,
+  .schliessen {
+    transition: none;
+  }
+}

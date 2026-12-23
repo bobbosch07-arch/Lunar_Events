@@ -1,0 +1,164 @@
+.ticket {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--auf-grund);
+}
+.kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 12px;
+}
+.kopf img {
+  flex: none;
+}
+.marken {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: right;
+  text-transform: uppercase;
+}
+.marken b {
+  white-space: nowrap;
+  padding: 4px 8px;
+  background: var(--signal);
+  color: var(--auf-signal);
+}
+.titel {
+  display: grid;
+  gap: 6px;
+  padding: 0 18px;
+}
+.titel svg {
+  display: block;
+  width: 100%;
+  height: 92px;
+  fill: currentColor;
+  overflow: visible;
+}
+.titel[data-zeilen="1"] svg {
+  height: 150px;
+}
+.titel[data-zeilen="3"] svg {
+  height: 62px;
+}
+.daten {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 0;
+  padding: 18px;
+}
+.daten dt {
+  font-size: 0.72rem;
+  color: var(--auf-grund-2);
+}
+.daten dd {
+  margin: 2px 0 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+/* Kerben links und rechts, dazwischen Punkte. Das Ticket liegt auf Schwarz. */
+.abriss {
+  position: relative;
+  height: 20px;
+  margin-top: auto;
+  background:
+    radial-gradient(circle at 0 50%, var(--schwarz) 10px, transparent 10.5px),
+    radial-gradient(circle at 100% 50%, var(--schwarz) 10px, transparent 10.5px);
+}
+.abriss::before {
+  content: "";
+  position: absolute;
+  inset: 8px 20px auto;
+  border-top: 4px dotted var(--auf-grund);
+}
+.fuss {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px 14px;
+}
+.code {
+  flex: none;
+  padding: 14px;
+  background: var(--qr-grund);
+  line-height: 0;
+}
+.code svg {
+  display: block;
+  width: 124px;
+  height: 124px;
+}
+.text {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.klein {
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--auf-grund-2);
+  overflow-wrap: anywhere;
+}
+.nummern {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 0 18px 18px;
+}
+/* Eingelöst oder storniert: Balken mit Wort und durchgestrichener Code */
+.status {
+  justify-self: start;
+  padding: 6px 10px;
+  background: var(--signal);
+  color: var(--auf-signal);
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.ticket[data-weg] :is(.titel, .daten) {
+  opacity: 0.45;
+}
+.ticket[data-weg] .code {
+  position: relative;
+}
+.ticket[data-weg] .code svg {
+  opacity: 0.25;
+}
+.ticket[data-weg] .code::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top right, transparent calc(50% - 4px), var(--schwarz) calc(50% - 4px) calc(50% + 4px), transparent calc(50% + 4px));
+}
+@media (max-width: 374px) {
+  .fuss {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 374px) {
+  .kopf img {
+    width: auto;
+    height: 20px;
+  }
+}

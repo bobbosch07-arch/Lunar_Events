@@ -8,7 +8,7 @@
 }
 
 .kopf {
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: var(--linie-breite, 1px) solid var(--border-light);
 }
 
 .kopfReihe {
@@ -27,7 +27,7 @@
   flex-wrap: wrap;
   margin-bottom: var(--space-10);
   padding-bottom: var(--space-5);
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: var(--linie-breite, 1px) solid var(--border-light);
 }
 
 .schritt {
@@ -116,7 +116,7 @@
 .eingabe {
   min-height: var(--tap);
   padding: 12px 14px;
-  border: 1px solid var(--border-light);
+  border: var(--linie-breite, 1px) solid var(--border-light);
   border-radius: var(--radius-md);
   background: var(--grund-2);
   color: var(--text-primary);
@@ -177,7 +177,7 @@
 
 .zustimmung a {
   color: var(--text-primary);
-  border-bottom: 1px solid var(--border-gold);
+  border-bottom: var(--linie-breite, 1px) solid var(--border-gold);
 }
 
 /* ---------- Flaggen (18.09.2026) ----------
@@ -190,8 +190,8 @@
   gap: var(--space-4);
   margin-top: var(--space-2);
   padding: var(--space-3) var(--space-5);
-  border: 1px solid var(--border-light);
-  border-left: 2px solid var(--akzent);
+  border: var(--linie-breite, 1px) solid var(--border-light);
+  border-left: var(--linie-breite, 2px) solid var(--akzent);
   border-radius: var(--radius-md);
   background: var(--grund-2);
   font-size: var(--fs-body-s);
@@ -202,7 +202,7 @@
 .flaggeKurz {
   flex: none;
   padding: 2px 8px;
-  border: 1px solid var(--border-gold);
+  border: var(--linie-breite, 1px) solid var(--border-gold);
   border-radius: var(--radius-sm);
   font-family: var(--font-display);
   font-weight: var(--fw-display);
@@ -220,7 +220,7 @@
   flex-direction: column;
   gap: var(--space-4);
   padding-top: var(--space-6);
-  border-top: 1px solid var(--border-light);
+  border-top: var(--linie-breite, 1px) solid var(--border-light);
 }
 
 .namenTitel {
@@ -246,8 +246,8 @@
   justify-content: space-between;
   gap: var(--space-4);
   padding: var(--space-4) 0;
-  border-top: 1px solid var(--border-light);
-  border-bottom: 1px solid var(--border-light);
+  border-top: var(--linie-breite, 1px) solid var(--border-light);
+  border-bottom: var(--linie-breite, 1px) solid var(--border-light);
 }
 
 .zusatzText {
@@ -306,7 +306,7 @@
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-3);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--border-light);
+  border: var(--linie-breite, 1px) solid var(--border-light);
   border-radius: var(--radius-md);
   background: var(--grund-2);
   font-size: var(--fs-body-s);
@@ -340,7 +340,7 @@
   flex-direction: column;
   gap: var(--space-5);
   padding: var(--space-6);
-  border: 1px solid var(--border-light);
+  border: var(--linie-breite, 1px) solid var(--border-light);
   border-radius: var(--radius-lg);
   background: var(--grund-2);
 }
@@ -397,7 +397,7 @@
   flex-direction: column;
   gap: var(--space-1);
   padding-bottom: var(--space-5);
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: var(--linie-breite, 1px) solid var(--border-light);
 }
 
 .zfTitel {
@@ -479,7 +479,7 @@
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--text-secondary);
-  border-bottom: 1px solid var(--border-gold);
+  border-bottom: var(--linie-breite, 1px) solid var(--border-gold);
   align-self: flex-start;
   padding-bottom: 2px;
 }
@@ -513,7 +513,7 @@
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-5);
-  border: 1.5px solid var(--border-light);
+  border: var(--linie-breite, 1.5px) solid var(--border-light);
   border-radius: var(--radius-lg);
   background: var(--grund);
   cursor: pointer;
@@ -551,7 +551,7 @@
 
 .testhinweis {
   padding: var(--space-4) var(--space-5);
-  border: 1px dashed var(--border-light);
+  border: var(--linie-breite, 1px) dashed var(--border-light);
   border-radius: var(--radius-md);
   background: var(--warning-weich);
   color: var(--text-secondary);
@@ -576,7 +576,7 @@
 
 .stoerung {
   padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--error);
+  border: var(--linie-breite, 1px) solid var(--error);
   border-radius: var(--radius-md);
   background: var(--error-weich);
   color: var(--error);
@@ -687,7 +687,159 @@ button.zfAendern {
   margin-left: var(--space-2);
   padding: 0;
   border: 0;
-  border-bottom: 1px solid var(--border-gold);
+  border-bottom: var(--linie-breite, 1px) solid var(--border-gold);
   background: none;
   cursor: pointer;
+}
+
+/* ============================================================
+   Black Ice: Ticket auf Schwarz, Formular auf Papier
+   ============================================================ */
+.flyerRahmen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.flyerKopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 64px;
+  padding: 12px var(--rand-seite);
+}
+.flyerKopf .sicher {
+  font-weight: 700;
+  color: var(--auf-grund);
+}
+.flyerBuehne {
+  height: 236px;
+  padding: 14px 0;
+}
+.flyerInhalt {
+  min-width: 0;
+  padding: 28px var(--rand-seite) 72px;
+}
+@media (min-width: 960px) {
+  .flyerRahmen {
+    grid-template: auto 1fr / minmax(0, 36vw) minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+  .flyerBuehne {
+    grid-area: 1 / 1 / 3 / 2;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    padding: 5dvh 3vw;
+  }
+  .flyerKopf {
+    grid-area: 1 / 2;
+    min-height: 88px;
+  }
+  .flyerInhalt {
+    grid-area: 2 / 2;
+    max-width: 1080px;
+    padding-block: 24px 96px;
+  }
+}
+/* Quer am Handy: Ticket links, wie im Kaufblatt */
+@media (min-width: 560px) and (max-width: 959px) and (max-height: 499px) {
+  .flyerRahmen {
+    grid-template: auto 1fr / 250px minmax(0, 1fr);
+  }
+  .flyerBuehne {
+    grid-area: 1 / 1 / 3 / 2;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+  }
+  .flyerKopf {
+    grid-area: 1 / 2;
+  }
+  .flyerInhalt {
+    grid-area: 2 / 2;
+  }
+}
+
+:global(:root:has([data-thema="blackice"])) .titel {
+  text-transform: uppercase;
+  line-height: var(--lh-heading);
+}
+:global(:root:has([data-thema="blackice"])) .spalten {
+  gap: 40px;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+}
+:global(:root:has([data-thema="blackice"])) .felder {
+  grid-template-columns: repeat(auto-fit, minmax(max(210px, 40%), 1fr));
+}
+:global(:root:has([data-thema="blackice"])) .feld {
+  min-width: 0;
+}
+:global(:root:has([data-thema="blackice"])) .feld .eingabe {
+  width: 100%;
+}
+:global(:root:has([data-thema="blackice"])) .schritte {
+  border-bottom-width: 3px;
+}
+:global(:root:has([data-thema="blackice"])) .zfTrenner {
+  height: 3px;
+}
+:global(:root:has([data-thema="blackice"])) .eingabe {
+  min-height: 52px;
+  background: var(--feld);
+}
+:global(:root:has([data-thema="blackice"])) .eingabe:focus {
+  outline: 3px solid var(--fokus);
+  outline-offset: 0;
+}
+/* Ohne Fehlerfarbe trägt die Meldung ein Zeichen und Gewicht */
+:global(:root:has([data-thema="blackice"])) .eingabeFehler {
+  outline: 3px solid var(--fokus);
+}
+:global(:root:has([data-thema="blackice"])) .fehlertext {
+  font-weight: 700;
+}
+:global(:root:has([data-thema="blackice"])) .fehlertext:not([role="alert"])::before,
+:global(:root:has([data-thema="blackice"])) .stoerung::before {
+  content: "! ";
+  font-weight: 800;
+}
+:global(:root:has([data-thema="blackice"])) .stoerung {
+  font-weight: 600;
+}
+:global(:root:has([data-thema="blackice"])) .zahlartGewaehlt {
+  box-shadow: none;
+  outline: 3px solid var(--auf-grund);
+}
+:global(:root:has([data-thema="blackice"])) .zahlartName {
+  font-weight: 700;
+}
+:global(:root:has([data-thema="blackice"])) .zustimmung input,
+:global(:root:has([data-thema="blackice"])) .zahlart input {
+  width: 24px;
+  height: 24px;
+  margin-top: 0;
+}
+:global(:root:has([data-thema="blackice"])) .testhinweis {
+  border-style: dashed;
+}
+@media (max-width: 1279px) {
+  :global(:root:has([data-thema="blackice"])) .spalten {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  /* Wie am Handy: über dem Formular, eingeklappt, Summe immer zu sehen */
+  :global(:root:has([data-thema="blackice"])) .zusammenfassung {
+    position: static;
+    order: -1;
+    padding: var(--space-2) var(--space-4);
+  }
+  :global(:root:has([data-thema="blackice"])) .zusammenfassung[data-offen] {
+    padding-bottom: var(--space-5);
+  }
+  :global(:root:has([data-thema="blackice"])) .zfKnopf {
+    display: flex;
+  }
+  :global(:root:has([data-thema="blackice"])) .zusammenfassung:not([data-offen]) .zfInhalt {
+    display: none;
+  }
 }

@@ -130,7 +130,7 @@
   gap: var(--space-5);
   margin-top: auto;
   padding: var(--space-5);
-  border-top: 2px dashed var(--linie-stark);
+  border-top: var(--linie-breite, 2px) dashed var(--linie-stark);
 }
 
 /* Sitzt mittig auf der gestrichelten Kante, wie ein Stern in der Perforation. */
@@ -154,20 +154,6 @@
   height: 64px;
   object-fit: contain;
   pointer-events: none;
-}
-
-/* Black Ice: feine Linie statt hartem Schatten; die Sichel neben dem Logo
-   wäre doppelt. */
-:global(:root:has([data-thema="blackice"])) .ticket {
-  box-shadow: 0 0 0 1px var(--linie-stark);
-}
-
-:global(:root:has([data-thema="blackice"])) .vip {
-  box-shadow: 0 0 0 1px var(--mondgelb-500);
-}
-
-:global(:root:has([data-thema="blackice"])) .kopf::after {
-  display: none;
 }
 
 .code {

@@ -1,0 +1,40 @@
+.mono {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mono i {
+  position: absolute;
+  inset: -15vw -45%;
+  transform: rotate(-14deg);
+  overflow: hidden;
+  background: var(--muster);
+  -webkit-mask: url("/flyer/muster.svg") 50% 0 / var(--muster-kachel, 178px);
+  mask: url("/flyer/muster.svg") 50% 0 / var(--muster-kachel, 178px);
+}
+.mono i::before {
+  content: "";
+  position: absolute;
+  inset: -10% -60%;
+  background: linear-gradient(112deg, transparent 38%, var(--muster-licht) 50%, transparent 62%);
+  animation: schein 11s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+@keyframes schein {
+  from {
+    transform: translateX(-46%);
+  }
+  to {
+    transform: translateX(46%);
+  }
+}
+@media (min-width: 960px) and (min-height: 500px) {
+  .mono {
+    --muster-kachel: 292px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mono i::before {
+    animation: none;
+  }
+}

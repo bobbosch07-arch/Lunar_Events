@@ -87,7 +87,7 @@
 
 .tag {
   padding: 6px 9px;
-  border: 1.5px solid currentColor;
+  border: var(--linie-breite, 1.5px) solid currentColor;
   border-radius: var(--radius-sm);
   font-size: var(--fs-caption);
   font-weight: var(--fw-bold);
@@ -278,7 +278,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5px;
-  border: 1.5px solid var(--linie);
+  border: var(--linie-breite, 1.5px) solid var(--linie);
   border-radius: var(--radius-md);
   background: var(--linie);
   overflow: hidden;
@@ -334,7 +334,7 @@
   gap: var(--space-6) var(--space-10);
   margin-top: var(--space-6);
   padding: var(--space-5) var(--space-6);
-  border: 1px solid var(--linie);
+  border: var(--linie-breite, 1px) solid var(--linie);
   border-radius: var(--radius-lg);
   background: var(--grund-2);
 }
@@ -397,7 +397,7 @@
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-3) var(--space-5);
-  border: 1px solid var(--linie);
+  border: var(--linie-breite, 1px) solid var(--linie);
   border-left: 3px solid var(--akzent);
   border-radius: var(--radius-md);
   background: var(--grund-2);
@@ -409,7 +409,7 @@
 .flaggeKurz {
   flex: none;
   padding: 2px 8px;
-  border: 1.5px solid var(--hl);
+  border: var(--linie-breite, 1.5px) solid var(--hl);
   border-radius: var(--radius-sm);
   font-family: var(--font-display);
   font-weight: var(--fw-display);
@@ -419,7 +419,7 @@
 
 .vergangen {
   padding: var(--space-5) var(--space-6);
-  border: 1px solid var(--linie);
+  border: var(--linie-breite, 1px) solid var(--linie);
   border-radius: var(--radius-lg);
   background: var(--grund-2);
   color: var(--auf-grund-2);
@@ -445,7 +445,7 @@
   font-weight: var(--fw-display);
   text-transform: uppercase;
   padding-bottom: var(--space-2);
-  border-bottom: 1.5px solid var(--linie);
+  border-bottom: var(--linie-breite, 1.5px) solid var(--linie);
 }
 
 @media (max-width: 900px) {
@@ -469,31 +469,10 @@
   }
 }
 
-/* ---------- Black Ice ---------- */
-:global(:root:has([data-thema="blackice"])) .posterRahmen {
-  box-shadow: 0 0 0 1px var(--linie);
-}
-
-/* Ohne Foto steht der Eisblock frei, ohne Rahmen und Karte */
-:global(:root:has([data-thema="blackice"])) .ohneRahmen {
-  aspect-ratio: auto;
-  overflow: visible;
-  background: none;
-  box-shadow: none;
-}
-
-.eisblock {
-  width: 100%;
-  height: auto;
-}
-
-@media (max-width: 900px) {
-  .eisblock {
-    width: min(100%, 46svh);
-    margin: 0 auto -3rem;
-  }
-  /* Preis und Knopf stehen schon in der festen Leiste */
-  :global(:root:has([data-thema="blackice"])) .heroKnopf {
-    display: none;
-  }
+/* Black Ice: Zeile unter der Ticketauswahl (der Rest steht in flyer/) */
+.flyerKasse {
+  margin-top: var(--space-5);
+  max-width: 60ch;
+  font-size: var(--fs-body-s);
+  color: var(--auf-grund-2);
 }

@@ -19,6 +19,7 @@ export default async function Kontakt({
   return (
     <Textseite
       titel="Kontakt"
+      seite="kontakt"
       vorspann="Wir antworten meist am selben Tag."
     >
       <Block titel="Worum geht es?">

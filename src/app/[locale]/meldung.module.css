@@ -54,3 +54,16 @@
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------- Black Ice ---------- */
+.flyerTitel {
+  width: 100%;
+  max-width: 640px;
+}
+.flyerTitel svg {
+  height: clamp(66px, 19vw, 130px);
+  animation: none;
+}
+:global(:root:has([data-thema="blackice"])) .zahl {
+  display: none;
+}

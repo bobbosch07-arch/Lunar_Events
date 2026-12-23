@@ -9,7 +9,7 @@ import {
   useStripe,
 } from "@stripe/react-stripe-js";
 import { useTranslations } from "next-intl";
-import { inEisFarben, istBlackIce } from "@/lib/look";
+import { istBlackIce, PAPIER_FARBEN } from "@/lib/look";
 import { Knopf } from "./Knopf";
 import {
   starteZahlung,
@@ -41,6 +41,39 @@ function stripeLaden() {
   );
   return stripeVersprechen;
 }
+
+/** Black Ice: schwarz auf Papier, 3 px Rand, keine runden Ecken. */
+const RAND = `3px solid ${PAPIER_FARBEN.text}`;
+const DOPPELT = `0 0 0 3px ${PAPIER_FARBEN.text}`;
+const PAPIER: StripeElementsOptions["appearance"] = {
+  theme: "flat",
+  variables: {
+    colorPrimary: PAPIER_FARBEN.text,
+    colorBackground: PAPIER_FARBEN.feld,
+    colorText: PAPIER_FARBEN.text,
+    colorTextSecondary: PAPIER_FARBEN.text2,
+    colorTextPlaceholder: PAPIER_FARBEN.text2,
+    colorIcon: PAPIER_FARBEN.text,
+    colorDanger: PAPIER_FARBEN.text,
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    fontSizeBase: "16px",
+    borderRadius: "0px",
+    spacingUnit: "4px",
+  },
+  rules: {
+    ".Input": { border: RAND, boxShadow: "none", padding: "12px 14px" },
+    ".Input:focus": { border: RAND, outline: RAND, outlineOffset: "0px" },
+    // Fehler ohne Farbe: doppelter Rand und fette Meldung
+    ".Input--invalid": { border: RAND, boxShadow: DOPPELT },
+    ".Error": { fontWeight: "700" },
+    ".Label": { fontSize: "13px", fontWeight: "600", color: PAPIER_FARBEN.text },
+    ".Tab": { border: RAND, boxShadow: "none" },
+    ".Tab--selected": { border: RAND, boxShadow: DOPPELT },
+    ".Block": { border: RAND, boxShadow: "none" },
+    ".AccordionItem": { border: RAND, boxShadow: "none", color: PAPIER_FARBEN.text },
+    ".AccordionItem--selected": { boxShadow: DOPPELT, fontWeight: "700" },
+  },
+};
 
 type Props = {
   bestellungId: string;
@@ -104,60 +137,60 @@ export function StripeZahlung({
   const optionen: StripeElementsOptions = {
     clientSecret,
     locale: "de",
-    appearance: {
+    appearance: istBlackIce ? PAPIER : {
       theme: "flat",
       variables: {
-        colorPrimary: inEisFarben("#ffe14a"),
-        colorBackground: inEisFarben("#2d1260"),
-        colorText: inEisFarben("#f7f0ff"),
-        colorTextSecondary: inEisFarben("#c4b9d5"),
-        colorTextPlaceholder: inEisFarben("#9788b0"),
-        colorIcon: inEisFarben("#c4b9d5"),
-        colorDanger: inEisFarben("#ff9a9a"),
+        colorPrimary: "#ffe14a",
+        colorBackground: "#2d1260",
+        colorText: "#f7f0ff",
+        colorTextSecondary: "#c4b9d5",
+        colorTextPlaceholder: "#9788b0",
+        colorIcon: "#c4b9d5",
+        colorDanger: "#ff9a9a",
         // Im Stripe-Rahmen gibt es unsere CSS-Variablen nicht — eine
         // var() machte die ganze Angabe ungültig, und Stripe fiel auf eine
         // Serifenschrift zurück. Systemschrift ist der ehrliche Ersatz.
         fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
         fontSizeBase: "16px",
-        borderRadius: istBlackIce ? "10px" : "3px",
+        borderRadius: "3px",
         spacingUnit: "4px",
       },
       rules: {
         ".Input": {
-          border: inEisFarben("1px solid #4d3579"),
+          border: "1px solid #4d3579",
           boxShadow: "none",
           padding: "12px 14px",
         },
         ".Input:focus": {
-          border: inEisFarben("1px solid #f7f0ff"),
-          outline: inEisFarben("2px solid #ffe14a"),
+          border: "1px solid #f7f0ff",
+          outline: "2px solid #ffe14a",
           outlineOffset: "1px",
         },
         ".Label": {
           fontSize: "12px",
           letterSpacing: "0.2em",
           textTransform: "uppercase",
-          color: inEisFarben("#c4b9d5"),
+          color: "#c4b9d5",
         },
-        ".Tab": { border: inEisFarben("1px solid #4d3579"), boxShadow: "none", backgroundColor: inEisFarben("#2d1260") },
+        ".Tab": { border: "1px solid #4d3579", boxShadow: "none", backgroundColor: "#2d1260" },
         ".Tab--selected": {
-          border: inEisFarben("1px solid #ffe14a"),
-          boxShadow: istBlackIce ? "none" : inEisFarben("4px 4px 0 #ffe14a"),
+          border: "1px solid #ffe14a",
+          boxShadow: "4px 4px 0 #ffe14a",
         },
-        ".TabLabel--selected": { color: inEisFarben("#ffe14a") },
-        ".TabIcon--selected": { fill: inEisFarben("#ffe14a") },
-        ".Block": { backgroundColor: inEisFarben("#2d1260"), border: inEisFarben("1px solid #4d3579"), boxShadow: "none" },
+        ".TabLabel--selected": { color: "#ffe14a" },
+        ".TabIcon--selected": { fill: "#ffe14a" },
+        ".Block": { backgroundColor: "#2d1260", border: "1px solid #4d3579", boxShadow: "none" },
         // Die Zahlarten als aufklappbare Liste (Accordion) malt Stripe sonst weiß
         ".AccordionItem": {
-          backgroundColor: inEisFarben("#2d1260"),
-          border: inEisFarben("1px solid #4d3579"),
+          backgroundColor: "#2d1260",
+          border: "1px solid #4d3579",
           boxShadow: "none",
-          color: inEisFarben("#f7f0ff"),
+          color: "#f7f0ff",
         },
         ".AccordionItem--selected": {
-          border: inEisFarben("1px solid #ffe14a"),
-          boxShadow: istBlackIce ? "none" : inEisFarben("4px 4px 0 #ffe14a"),
-          color: inEisFarben("#ffe14a"),
+          border: "1px solid #ffe14a",
+          boxShadow: "4px 4px 0 #ffe14a",
+          color: "#ffe14a",
         },
       },
     },

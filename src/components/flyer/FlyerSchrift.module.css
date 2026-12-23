@@ -1,0 +1,53 @@
+/* Jede Zeile füllt ihre Fläche ganz, wie auf dem Flyer. */
+.satz {
+  display: grid;
+  gap: 8px;
+  color: var(--auf-grund);
+}
+.satz svg {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: clamp(84px, 25vw, 150px);
+  fill: currentColor;
+  overflow: visible;
+}
+/* Fehlt ein Zeichen als Umriss, steht der Text normal da */
+.ersatz {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2rem, 11vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 960px) and (min-height: 500px) {
+  .satz {
+    width: 68%;
+    gap: 14px;
+  }
+  .satz svg {
+    height: 14vw;
+    max-height: 260px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .satz svg {
+      transform-origin: 50% 100%;
+      animation: ziehen linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 130%;
+    }
+    @keyframes ziehen {
+      from {
+        transform: scaleY(0.12);
+      }
+      to {
+        transform: none;
+      }
+    }
+  }
+}

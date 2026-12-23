@@ -1,0 +1,191 @@
+/* Kerben, Perforation und ein Abriss, der alle 5,5 Sekunden kurz aufreißt */
+.pass {
+  --ph: 104px;
+  --k: 10px;
+  display: grid;
+  grid-template-columns: 1fr 34%;
+  width: 100%;
+  height: var(--ph);
+  color: var(--auf-signal);
+  text-align: left;
+  transition: transform 160ms var(--ease-aus);
+}
+.ohneAbriss {
+  grid-template-columns: 1fr;
+}
+.pass > span {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 14px 16px 15px;
+  background: var(--signal);
+  overflow: hidden;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.pass > .haupt {
+  padding-left: 20px;
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 20px);
+  -webkit-mask-image:
+    radial-gradient(circle at 100% 0, #0000 var(--k), #000 calc(var(--k) + 0.5px)),
+    radial-gradient(circle at 100% 100%, #0000 var(--k), #000 calc(var(--k) + 0.5px));
+  mask-image:
+    radial-gradient(circle at 100% 0, #0000 var(--k), #000 calc(var(--k) + 0.5px)),
+    radial-gradient(circle at 100% 100%, #0000 var(--k), #000 calc(var(--k) + 0.5px));
+}
+.ohneAbriss > .haupt {
+  clip-path: var(--schnitt);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.abriss {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 16px) 100%, 0 100%);
+  transform-origin: 0 100%;
+  transition: transform 220ms var(--ease-aus);
+  -webkit-mask-image:
+    radial-gradient(circle at 0 0, #0000 var(--k), #000 calc(var(--k) + 0.5px)),
+    radial-gradient(circle at 0 100%, #0000 var(--k), #000 calc(var(--k) + 0.5px));
+  mask-image:
+    radial-gradient(circle at 0 0, #0000 var(--k), #000 calc(var(--k) + 0.5px)),
+    radial-gradient(circle at 0 100%, #0000 var(--k), #000 calc(var(--k) + 0.5px));
+}
+.abriss::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(var(--k) + 5px);
+  bottom: calc(var(--k) + 5px);
+  width: 3px;
+  background: repeating-linear-gradient(var(--auf-signal) 0 6px, transparent 6px 11px);
+}
+.pass small {
+  flex: none;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Lange Phasennamen werden kleiner statt abgeschnitten */
+.abriss {
+  container-type: inline-size;
+}
+.pass .abriss small {
+  font-size: min(0.74rem, calc(128cqw / var(--zeichen)));
+}
+.pass .gross {
+  display: block;
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  fill: currentColor;
+  overflow: visible;
+  font-size: 1.6rem;
+}
+.haupt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 38%, color-mix(in srgb, var(--auf-signal) 42%, transparent) 50%, transparent 62%);
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+.pass:active {
+  transform: scale(0.97);
+}
+.pass:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 4px;
+}
+
+.klein {
+  --ph: 74px;
+  --k: 8px;
+}
+.klein > span {
+  gap: 6px;
+  padding-block: 11px;
+}
+
+@media (max-width: 389px) {
+  .pass:not(.ohneAbriss) {
+    grid-template-columns: 1fr 38%;
+  }
+  .pass > span {
+    padding-inline: 12px;
+  }
+  .pass small {
+    font-size: 0.68rem;
+  }
+}
+@media (min-width: 960px) and (min-height: 500px) {
+  .pass:not(.klein) {
+    --ph: 148px;
+    --k: 13px;
+  }
+  .pass:not(.klein) > span {
+    gap: 13px;
+    padding: 20px 24px 22px;
+  }
+  .pass:not(.klein) > .haupt {
+    padding-left: 28px;
+  }
+  .pass:not(.klein) small {
+    font-size: 1rem;
+  }
+  .pass:not(.klein) .abriss small {
+    font-size: min(1rem, calc(128cqw / var(--zeichen)));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .haupt::after {
+    animation: glanz 5.5s 1.2s linear infinite;
+  }
+  .abriss {
+    animation: abreissen 5.5s 1.2s var(--ease-aus) infinite;
+  }
+  @keyframes glanz {
+    0% {
+      transform: translateX(-100%);
+    }
+    13%,
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes abreissen {
+    0%,
+    9% {
+      transform: none;
+    }
+    14%,
+    22% {
+      transform: rotate(4.5deg);
+    }
+    29%,
+    100% {
+      transform: none;
+    }
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .pass:hover .abriss {
+    animation: none;
+    transform: rotate(4.5deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .haupt::after {
+    display: none;
+  }
+  .pass,
+  .abriss {
+    transition: none;
+  }
+}

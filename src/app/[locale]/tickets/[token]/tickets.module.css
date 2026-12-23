@@ -7,7 +7,7 @@
 
 .kopf {
   padding-block: var(--space-5);
-  border-bottom: 1px solid var(--border-dark);
+  border-bottom: var(--linie-breite, 1px) solid var(--border-dark);
 }
 
 .inhalt {
@@ -103,13 +103,13 @@
 }
 
 .abgesagt {
-  border: 1px solid var(--error);
+  border: var(--linie-breite, 1px) solid var(--error);
   background: var(--error-weich);
   color: var(--error);
 }
 
 .hinweisBand {
-  border: 1px solid var(--border-dark);
+  border: var(--linie-breite, 1px) solid var(--border-dark);
   color: var(--text-on-dark-muted);
 }
 
@@ -117,7 +117,7 @@
    "Name fehlt noch" unter dem Ticket. Sonst ein ruhiger Satz. */
 .namenBand {
   padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--hl);
+  border: var(--linie-breite, 1px) solid var(--hl);
   border-radius: var(--radius-md);
   margin-bottom: var(--space-6);
   font-size: var(--fs-body-s);
@@ -140,7 +140,7 @@
   gap: var(--space-3);
   margin-top: var(--space-10);
   padding-top: var(--space-6);
-  border-top: 1px solid var(--border-dark);
+  border-top: var(--linie-breite, 1px) solid var(--border-dark);
 }
 
 .warnung {
@@ -178,4 +178,37 @@
   width: 26px;
   right: 12%;
   top: 36px;
+}
+
+/* ---------- Black Ice: die Seite ist Papier, nur die Tickets liegen auf Schwarz ---------- */
+.kalender {
+  margin-top: var(--space-6);
+}
+:global(:root:has([data-thema="blackice"])) :is(.rahmen, .wann, .abschnittTitel) {
+  color: var(--auf-grund);
+}
+:global(:root:has([data-thema="blackice"])) :is(.ort, .einlass, .hinweisBand, .namenHinweis, .warnung, .nummer, .gastLinkWert) {
+  color: var(--auf-grund-2);
+}
+:global(:root:has([data-thema="blackice"])) :is(.kopf, .hinweisBand, .fuss) {
+  border-color: var(--auf-grund);
+}
+:global(:root:has([data-thema="blackice"])) .kopf {
+  border-bottom: 0;
+}
+:global(:root:has([data-thema="blackice"])) .inhalt {
+  padding-top: var(--space-4);
+}
+:global(:root:has([data-thema="blackice"])) :is(.abgesagt, .namenBand) {
+  font-weight: 700;
+}
+@media (min-width: 700px) {
+  :global(:root:has([data-thema="blackice"])) .raster {
+    grid-template-columns: repeat(auto-fill, minmax(360px, 460px));
+  }
+}
+@media (max-width: 699px) {
+  :global(:root:has([data-thema="blackice"])) .raster {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

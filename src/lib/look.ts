@@ -3,8 +3,8 @@
  *
  * - `"violett-nacht"`: unser Standard seit 30.09.2026 (tokens.css, :root).
  *   Er bleibt unangetastet und ist jederzeit zurückholbar.
- * - `"blackice"`: Kapitel 2 im Januar 2027. Fast schwarz, Gold, ein
- *   Eisblock mit der Sichel als einziges Motiv (seit 18.12.2026). Schreibt
+ * - `"blackice"`: Kapitel 2 im Januar 2027. Der Flyer: Off-White und
+ *   Schwarz, gestreckte Schrift, ein Eiswürfel (seit 23.12.2026). Schreibt
  *   Tokens um (`:root:has([data-thema="blackice"])` in tokens.css).
  *
  * Die Werkzeuge des Personals behalten „Klassisch“, die Crew-App ihren Skin.
@@ -21,25 +21,35 @@ export const istBlackIce = (GAESTE_LOOK as string) === "blackice";
  * in tokens.css — ändert sich dort eine Stufe, muss sie hier mit.
  */
 export const EIS_FARBEN: Record<string, string> = {
-  "#14062e": "#050108", // nacht-950
-  "#1a0840": "#08030f", // nacht-900
-  "#220a4f": "#0a0413", // nacht-800
-  "#2d1260": "#140a22", // nacht-700
-  "#2d1266": "#140a22",
-  "#3a1a73": "#2d1c47", // nacht-600, als Linie etwas heller
-  "#4d3579": "#3a2b52",
-  "#2e0e6b": "#0a0413",
-  "#3a128a": "#140a22",
-  "#5a3d9e": "#4a3570",
-  "#5b21c9": "#1b0d31", // Kopfflächen
-  "#8a4dff": "#3a1d6e",
-  "#ffe14a": "#e3b75f", // mondgelb → Gold
-  "#ff8fd6": "#b69cff", // rosa → Flieder
-  "#f7f0ff": "#f4f0fa",
-  "#c4b9d5": "#c5bdd1", // Text 2
-  "#9788b0": "#978da8", // Text 3
-  "#2a0b5e": "#150a05", // tinte
+  "#14062e": "#050505", // nacht-950
+  "#1a0840": "#050505", // nacht-900
+  "#220a4f": "#050505", // nacht-800
+  "#2d1260": "#161616", // nacht-700
+  "#2d1266": "#161616",
+  "#3a1a73": "#333333", // nacht-600, Linien
+  "#4d3579": "#333333",
+  "#2e0e6b": "#050505",
+  "#3a128a": "#161616",
+  "#5a3d9e": "#333333",
+  "#5b21c9": "#050505", // Kopfflächen
+  "#8a4dff": "#161616",
+  "#ffe14a": "#e8e8e8", // mondgelb → Off-White
+  "#ff8fd6": "#e8e8e8", // rosa → Off-White
+  "#f7f0ff": "#e8e8e8",
+  "#c4b9d5": "#b0b0b0", // Text 2
+  "#9788b0": "#b0b0b0", // Text 3
+  "#2a0b5e": "#050505", // tinte
 };
+
+/**
+ * Dasselbe für das Stripe-Formular: Es steht in der Kasse auf Papier, also
+ * dunkle Schrift auf hellen Feldern (--feld, --schwarz, --auf-grund-2).
+ */
+export const PAPIER_FARBEN = {
+  feld: "#fafafa",
+  text: "#050505",
+  text2: "#4b4b4b",
+} as const;
 
 /** Ersetzt in einem Text (HTML, SVG, JSON) jede Nachtfarbe durch ihr Eis. */
 export function inEisFarben(text: string): string {

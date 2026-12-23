@@ -318,71 +318,127 @@ hr {
   .cosmos-deco--hide-mobile { display: none; }
 }
 
-/* ---------- Black Ice (src/lib/look.ts, tokens.css) ----------
-   Ruhig: ein schwaches Licht hinter der Seite, violett von links, Gold von
-   rechts, wie am Eisblock. Feste Verläufe, nichts bewegt sich. */
-.eis-himmel {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 45% at 0% 25%, rgba(90, 47, 194, 0.16), transparent 70%),
-    radial-gradient(50% 40% at 100% 75%, rgba(227, 183, 95, 0.05), transparent 70%);
+/* ---------- Black Ice als Flyer (src/lib/look.ts, tokens.css) ----------
+   Papier mit Körnung, Schwarz mit Monogramm, sonst nichts. */
+:root:has([data-thema="blackice"]) {
+  background: var(--papier);
+}
+:root:has([data-thema="blackice"]) body {
+  background: var(--papier) var(--koernung) 0 0 / 320px;
+  overflow-x: clip;
+}
+
+/* Jede Fläche, die Papier über Schwarz legt */
+:root:has([data-thema="blackice"]) .papier {
+  background: var(--papier) var(--koernung) 0 0 / 320px;
+  color: var(--auf-grund);
+}
+
+/* Der Inhalt liegt über dem Monogramm, kleine Texte drücken das Muster um
+   sich herum weg (Klasse `freigestellt`). */
+.mit-monogramm {
+  position: relative;
+  background: var(--grund);
+  color: var(--auf-grund);
+}
+.mit-monogramm > :not([data-monogramm]) {
+  position: relative;
+}
+.mit-monogramm .freigestellt {
+  text-shadow: 0 0 3px var(--grund), 0 0 6px var(--grund), 0 0 10px var(--grund), 0 0 14px var(--grund);
+}
+
+/* Häkchen und Auswahlpunkte: kräftiger Rand, gefüllt wenn gewählt */
+:root:has([data-thema="blackice"]) input:is([type="checkbox"], [type="radio"]) {
+  appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 3px solid var(--auf-grund);
+  border-radius: 0;
+  background: var(--feld) center / 16px 16px no-repeat;
+}
+:root:has([data-thema="blackice"]) input[type="radio"] {
+  border-radius: 50%;
+}
+:root:has([data-thema="blackice"]) input[type="checkbox"]:checked {
+  background-color: var(--schwarz);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8.5 6.2 13 14 3.5' fill='none' stroke='%23e8e8e8' stroke-width='3'/%3E%3C/svg%3E");
+}
+:root:has([data-thema="blackice"]) input[type="radio"]:checked {
+  box-shadow: inset 0 0 0 4px var(--feld);
+  background: var(--auf-grund);
 }
 
 /* Unter 16px zoomt das iPhone beim Antippen in jedes Eingabefeld */
 :root:has([data-thema="blackice"]) :is(input, select, textarea) {
   font-size: 1rem;
 }
-
-/* Goldglanz auf allem, was golden gefüllt ist (Klasse `vereist`). Doppelte
-   Klasse, damit :hover der Knöpfe ihn nicht wegnimmt. */
-:root:has([data-thema="blackice"]) .vereist.vereist:not(:disabled) {
-  background-image: linear-gradient(100deg, rgba(90, 50, 0, 0.18) 0%, rgba(255, 240, 200, 0.2) 45%, rgba(90, 50, 0, 0.2) 100%);
+:root:has([data-thema="blackice"]) :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  border: var(--linie-breite) solid var(--linie-stark);
+  border-radius: 0;
+  background-color: var(--feld);
+  color: var(--auf-grund);
+  font-weight: 600;
+}
+:root:has([data-thema="blackice"]) :is(input, select, textarea)::placeholder {
+  color: var(--auf-grund-3);
+  opacity: 1;
+}
+/* Falsch ausgefüllt: gestrichelter Rahmen und ein Ausrufezeichen, keine Farbe */
+:root:has([data-thema="blackice"]) :is(input, select, textarea)[aria-invalid="true"] {
+  border-style: dashed;
+}
+:root:has([data-thema="blackice"]) :is([type="checkbox"], [type="radio"]) {
+  accent-color: var(--signal);
+}
+:root:has([data-thema="blackice"]) [role="alert"] {
+  font-weight: 800;
+}
+:root:has([data-thema="blackice"]) [role="alert"]:not(:empty)::before {
+  content: "! ";
 }
 
-/* Der Ticketknopf trägt auch in Black Ice das Lunar-Gelb statt Gold (Wunsch
-   Bobbo, 18.12.2026), ohne Goldglanz. Form und Schrift wie alle Knöpfe.
-   Werte wie in tokens.css für Violett-Nacht, dort tut die Klasse nichts. */
-:root:has([data-thema="blackice"]) .lunar-knopf {
-  --signal: #ffe14a;
-  --signal-hover: #fff09a;
+:root:has([data-thema="blackice"]) :focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 4px;
 }
 
-/* Das Akzentwort ohne Balken, einfach in Gold */
+/* Kein eigenes Akzentwort: Die Überschrift trägt sich selbst */
 :root:has([data-thema="blackice"]) .akzentwort {
+  display: inline;
   font-style: normal;
-  font-weight: var(--fw-display);
+  font-weight: inherit;
   font-size: 1em;
+  line-height: inherit;
+  letter-spacing: inherit;
   text-transform: uppercase;
   padding: 0;
   background: none;
-  color: var(--akzent-text);
-  font-size: 1em;
+  color: inherit;
   transform: none;
+}
+
+:root:has([data-thema="blackice"]) .eyebrow {
+  font-weight: 700;
 }
 
 :root:has([data-thema="blackice"]) .cosmos-divider {
   display: none;
 }
 
-/* Die Sichel wie im Logo: violett oben, golden unten */
-:root:has([data-thema="blackice"]) .sichel {
-  background: linear-gradient(170deg, #7a3cff 15%, #cdb6ea 52%, #e9b552 85%);
-}
-
-/* Karten über die volle Breite gibt es nicht mehr, der Abschnitt läuft durch */
-:root:has([data-thema="blackice"]) .abschnitt:is([data-grund="gelb"], [data-grund="rosa"]) {
+/* Papier läuft durch, die Körnung liegt auf dem body */
+:root:has([data-thema="blackice"]) .abschnitt[data-grund="gedaempft"] {
   background: transparent;
 }
 
-/* Platz für die feste Ticketleiste (TicketLeiste), damit sie unten nichts
-   verdeckt; „Tickets“ im Kopf wäre daneben doppelt. */
+/* Platz für die feste Kaufleiste (TicketLeiste), damit sie unten im Fuß
+   nichts verdeckt; „Tickets“ im Kopf wäre daneben doppelt. */
+body:has([data-ticketleiste]) {
+  padding-bottom: 0;
+}
 @media (max-width: 900px) {
-  body:has([data-ticketleiste]) {
-    padding-bottom: 84px;
-  }
   body:has([data-ticketleiste]) [data-messen="kopf_tickets"] {
     display: none;
   }

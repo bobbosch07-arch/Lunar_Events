@@ -8,8 +8,8 @@ import { Warteliste } from "./Warteliste";
 import { zaehle } from "./Zaehler";
 import { preisText } from "@/lib/format";
 import { istBlackIce } from "@/lib/look";
+import { checkoutZiel, MAX_JE_PHASE } from "@/lib/checkout-ziel";
 import { gemerkteEinladung, gemerkterCode, merkeCode, normalisiereCode } from "@/lib/rabatt";
-import { promoAusAdresse } from "@/lib/promoter";
 import { pruefePresaleZugang } from "@/app/aktionen/bestellung";
 import {
   phasenZustaende,
@@ -36,11 +36,6 @@ type Props = {
   /** Dezent durchgestrichen neben den sichtbaren Preisen (0030). */
   streichpreisCent: number | null;
 };
-
-/** Mehr als zwanzig Tickets auf einmal ist keine Bestellung, das ist eine
- *  Gruppenanfrage — die läuft über VIP. Zwanzig laut Fragebogen vom
- *  16.09.2026; dieselbe Grenze prüft die Kasse (checkout/page.tsx). */
-const MAX_JE_PHASE = 20;
 
 export function Ticketauswahl(props: Props) {
   const { eventSlug, phasen } = props;
@@ -157,22 +152,7 @@ export function Ticketauswahl(props: Props) {
   }
 
   function weiter() {
-    // Die Auswahl steht in der Adresse, damit sie einen Neuladen des
-    // Browsers übersteht und sich weiterreichen lässt.
-    const teile = Object.entries(auswahl)
-      .map(([id, menge]) => `${id}:${menge}`)
-      .join(",");
-    // Ein Code aus einem Link reist mit; eintragen muss ihn niemand.
-    const code = gemerkterCode();
-    // Das Promoter-Kürzel reist nur in der Adresse — gespeichert wird es nie.
-    const promo = promoAusAdresse();
-    const einladung = verkauf.verkauf === "presale" ? gemerkteEinladung() : null;
-    router.push(
-      `/checkout?event=${eventSlug}&p=${teile}` +
-        (code ? `&code=${encodeURIComponent(code)}` : "") +
-        (promo ? `&promo=${promo}` : "") +
-        (einladung ? `&einladung=${einladung}` : ""),
-    );
+    router.push(checkoutZiel(eventSlug, auswahl, verkauf.verkauf === "presale"));
   }
 
   return (

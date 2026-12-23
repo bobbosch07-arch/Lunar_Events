@@ -75,7 +75,7 @@
   display: flex;
   justify-content: center;
   padding-block: var(--space-12) var(--space-4);
-  border-bottom: 1px solid var(--border-dark);
+  border-bottom: var(--linie-breite, 1px) solid var(--border-dark);
 }
 
 /* Auf schmalen Schirmen schrumpft das Bild mit, statt überzustehen */
@@ -106,7 +106,7 @@
   justify-content: center;
   width: var(--tap);
   height: var(--tap);
-  border: 1px solid var(--border-dark);
+  border: var(--linie-breite, 1px) solid var(--border-dark);
   border-radius: var(--radius-md);
   color: var(--text-on-dark-muted);
   transition:

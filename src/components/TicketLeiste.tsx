@@ -1,31 +1,51 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Knopf } from "./Knopf";
+import { TicketKnopf, type TicketKnopfText } from "./flyer/TicketKnopf";
 import css from "./TicketLeiste.module.css";
 
 /**
- * Die feste Leiste am unteren Rand (Black Ice, nur Handy): Preis links,
- * „Ticket kaufen“ rechts. Auf der Eventseite tritt sie zurück, solange die
- * Ticketauswahl zu sehen ist, denn dort hat die Summe ihre eigene Leiste.
+ * Die Kaufleiste am unteren Rand (Black Ice). Sie ist nur da, wenn gerade
+ * kein anderer Kaufknopf im Bild ist, und tritt vor der Ticketauswahl zurück:
+ * Dort hat die Summe ihre eigene Leiste.
  */
-export function TicketLeiste({ preis, knopf, ziel, messen }: { preis: string | null; knopf: string; ziel: string; messen: string }) {
-  const [versteckt, setVersteckt] = useState(false);
+export function TicketLeiste({
+  titel,
+  wann,
+  text,
+  ziel,
+  messen,
+  kaufblatt,
+}: {
+  titel: string;
+  wann: string;
+  text: TicketKnopfText;
+  ziel: string;
+  messen: string;
+  kaufblatt: boolean;
+}) {
+  const [an, setAn] = useState(false);
 
   useEffect(() => {
-    const auswahl = document.getElementById("tickets");
-    if (!auswahl) return;
-    const waechter = new IntersectionObserver(([e]) => setVersteckt(e.isIntersecting));
-    waechter.observe(auswahl);
+    const zu = new Set<Element>();
+    const waechter = new IntersectionObserver((es) => {
+      for (const e of es) {
+        if (e.isIntersecting) zu.add(e.target);
+        else zu.delete(e.target);
+      }
+      setAn(zu.size === 0);
+    });
+    for (const n of document.querySelectorAll("[data-kaufknopf], #tickets, footer")) waechter.observe(n);
     return () => waechter.disconnect();
   }, []);
 
   return (
-    <div className={css.leiste} data-ticketleiste data-versteckt={versteckt ? "" : undefined} inert={versteckt}>
-      {preis ? <span className={css.preis}>{preis}</span> : null}
-      <Knopf href={ziel} groesse="gross" ticket data-messen={messen} data-eisbruch>
-        {knopf}
-      </Knopf>
+    <div className={css.leiste} data-ticketleiste="" data-an={an ? "" : undefined} data-grund="dunkel" inert={!an}>
+      <p>
+        <b>{titel}</b>
+        <span>{wann}</span>
+      </p>
+      <TicketKnopf text={text} href={ziel} klein className={css.pass} data-messen={messen} data-kaufen={kaufblatt ? "" : undefined} />
     </div>
   );
 }

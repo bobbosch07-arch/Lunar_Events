@@ -336,7 +336,8 @@
       "zuSpaet": "The event has started. Names can no longer be changed.",
       "nichtGueltig": "The name on this ticket can no longer be changed.",
       "allgemein": "That didn’t work. Reload the page and try again."
-    }
+    },
+    "codeVorlesen": "Ticket code {code}"
   },
   "konto": {
     "titel": "Account",
@@ -380,7 +381,8 @@
     "rechte": "© {jahr} Lunar Events",
     "newsletterKeinVersand": "That didn’t work just now.",
     "newsletterFehlerEmail": "That address doesn’t look right.",
-    "newsletterAus": "Sign-up isn’t available right now."
+    "newsletterAus": "Sign-up isn’t available right now.",
+    "wege": "More pages"
   },
   "allgemein": {
     "laden": "One moment",
@@ -600,5 +602,109 @@
     "fastlane": "With Fast Lane",
     "namen": "Names: {namen}",
     "promoter": "Promoter: {name}"
+  },
+  "flyer": {
+    "tag": "{wochentag} {datum}",
+    "abUhr": "From {zeit}",
+    "uhr": "{zeit}",
+    "jetztSichern": "Get yours",
+    "tickets": "Tickets",
+    "ticketsVorlesen": "Get your tickets now: {phase} {preis}",
+    "bald": "Soon",
+    "verkaufAb": "From {datum}",
+    "presale": "Presale is on",
+    "presaleFrei": "Presale open for you",
+    "warteliste": "Waitlist",
+    "ausverkauft": "Sold out",
+    "onlineWeg": "All gone online",
+    "zumEvent": "See event",
+    "danach": "Then {preis}",
+    "abendkassePreis": "At the door {preis}",
+    "letztePhase": "This is the last phase.",
+    "vorbei": "This night is over.",
+    "preiseTeurer": "WAITING|COSTS MORE",
+    "preiseSchlicht": "YOUR|TICKET",
+    "preiseWeg": "SOLD|OUT",
+    "giltJetzt": "On sale now",
+    "giltJetztGebuehr": "On sale now, {gebuehr} fee included",
+    "nurDann": "Once {phase} is gone",
+    "preisFolgt": "Price to follow",
+    "phaseWeg": "Sold out",
+    "phaseAb": "From {datum}",
+    "abendkasse": "At the door",
+    "abendkasseNur": "Only if there is space left. The price may differ.",
+    "auswahlTitel": "YOUR|TICKETS",
+    "nachtTitel": "ONE NIGHT|ICE COLD",
+    "nachtText": "We limit how many tickets there are. An online ticket secures your spot.",
+    "wann": "When",
+    "wo": "Where",
+    "einlassBeginn": "Doors and start at {zeit}",
+    "einlassUndBeginn": "Doors at {einlass}, start at {beginn}",
+    "beginnUm": "Starts at {zeit}",
+    "lineup": "Line-up",
+    "einlass": "Entry",
+    "einlassText": "Photo ID required",
+    "dresscode": "Dress code",
+    "veranstalter": "Organiser",
+    "ab": "{jahre} plus",
+    "djNr": "DJ {nr}",
+    "djFolgt": "Name to follow",
+    "medien": "Pictures from our nights",
+    "weitereTitel": "MORE|NIGHTS",
+    "weitereLeer": "Nothing else announced right now.",
+    "vipTitel": "BOTTLES|ON ICE",
+    "vipText": "Your own table, bottle service at your seat and entry without queuing.",
+    "fragenTitel": "QUESTIONS?",
+    "alleFragen": "All questions",
+    "fragen": [
+      {
+        "f": "Can I pass on my ticket?",
+        "a": "Yes. Every ticket carries the name of the person using it, and we check IDs at the door. You can change the name until the event starts."
+      },
+      {
+        "f": "Where do I find my tickets?",
+        "a": "Right after your purchase on the confirmation page and by email. If you sign in with the same address, they are also under “My tickets”."
+      },
+      {
+        "f": "Can I buy at the door?",
+        "a": "At some events, and then it says so there. The price may differ and there is no right to entry. Only a ticket bought online secures your spot."
+      },
+      {
+        "f": "Can I cancel?",
+        "a": "For events with a fixed date there is no statutory right of withdrawal. If an event is cancelled, we refund the full price including fees. If it is postponed, your ticket is valid for the new date."
+      },
+      {
+        "f": "How old do I have to be?",
+        "a": "It says so for every event. Bring a photo ID. Nobody gets in without one, not even with a ticket."
+      }
+    ],
+    "nochTage": "{tage} DAYS|TO GO",
+    "morgen": "IT IS|TOMORROW",
+    "heute": "IT IS|TONIGHT",
+    "bisBald": "SEE YOU|SOON",
+    "leerTitel": "SEE YOU|AFTER DARK",
+    "blattTitel": "Your ticket",
+    "blattSchliessen": "Close",
+    "blattWeniger": "One ticket less",
+    "blattMehr": "One ticket more",
+    "blattWeiter": "To checkout, {preis}",
+    "blattGebuehr": "incl. {gebuehr} fee per ticket",
+    "blattNamen": "Name and email come in the next step.",
+    "deinName": "Your name",
+    "dabei": "YOU ARE|IN",
+    "eisGebrochen": "Ice broken!",
+    "kalender": "Add to calendar",
+    "kalenderText": "Bring your ID.",
+    "seite": {
+      "events": "ALL|NIGHTS",
+      "about": "WHO|WE ARE",
+      "kontakt": "WRITE|TO US",
+      "faq": "QUESTIONS?",
+      "vip": "YOUR|TABLE",
+      "konto": "YOUR|ACCOUNT",
+      "meineTickets": "YOUR|TICKETS",
+      "nichtGefunden": "WRONG|DOOR",
+      "fehler": "LIGHTS|OUT"
+    }
   }
 }

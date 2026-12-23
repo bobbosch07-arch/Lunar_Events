@@ -4,7 +4,7 @@
   display: inline-flex;
   align-items: center;
   flex: none;
-  border: 1px solid var(--linie-stark);
+  border: var(--linie-breite, 1px) solid var(--linie-stark);
   border-radius: var(--radius-md);
   overflow: hidden;
 }
@@ -40,4 +40,21 @@
   font-weight: var(--fw-bold);
   font-variant-numeric: tabular-nums;
   color: var(--auf-grund);
+}
+
+/* ---------- Black Ice: wie im Kaufblatt ---------- */
+:global(:root:has([data-thema="blackice"])) .menge {
+  border: 0;
+}
+:global(:root:has([data-thema="blackice"])) .knopf {
+  width: 48px;
+  height: 48px;
+  background: var(--signal);
+  color: var(--auf-signal);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+:global(:root:has([data-thema="blackice"])) .knopf:disabled {
+  background: var(--grund-3);
+  color: var(--auf-grund-2);
 }

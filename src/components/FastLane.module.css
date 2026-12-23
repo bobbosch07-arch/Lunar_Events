@@ -3,7 +3,7 @@
   max-height: calc(100dvh - 2 * var(--space-4));
   margin: auto;
   padding: 0;
-  border: 1px solid var(--border-light);
+  border: var(--linie-breite, 1px) solid var(--border-light);
   border-radius: var(--radius-lg);
   background: var(--grund);
   color: var(--text-primary);
@@ -165,4 +165,14 @@
   width: 16px;
   height: 16px;
   flex: none;
+}
+
+/* ---------- Black Ice ---------- */
+:global(:root:has([data-thema="blackice"])) .marke {
+  border-radius: 0;
+  clip-path: var(--schnitt-klein);
+}
+:global(:root:has([data-thema="blackice"])) .ohne {
+  color: var(--auf-grund);
+  font-weight: 600;
 }

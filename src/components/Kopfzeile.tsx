@@ -6,7 +6,9 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { Logo } from "./Logo";
 import { Stern } from "./Deko";
+import { istBlackIce } from "@/lib/look";
 import { browserClient } from "@/lib/supabase/client";
+import { zugangVorhanden } from "@/lib/supabase/umgebung";
 import css from "./Kopfzeile.module.css";
 
 type Props = {
@@ -43,6 +45,7 @@ export function Kopfzeile({ ueberHero = false, ticketZiel = "/events" }: Props) 
   // machte jede davon dynamisch. Die Verknüpfung ist nur ein Wegweiser —
   // was dahinter sichtbar ist, entscheidet weiterhin das Backoffice selbst.
   useEffect(() => {
+    if (!zugangVorhanden()) return;
     let aktiv = true;
     const db = browserClient();
     db.auth.getSession().then(async ({ data }) => {
@@ -103,14 +106,14 @@ export function Kopfzeile({ ueberHero = false, ticketZiel = "/events" }: Props) 
   // Offen und nach dem Scrollen wird der Kasten dicht: Das Menü hat keinen
   // eigenen Grund, und darunter läuft der Inhalt durch.
   const dicht = gescrollt || offen || !ueberHero;
-  const klassen = [css.kopf, dicht ? css.dicht : null].filter(Boolean).join(" ");
+  const klassen = [css.kopf, dicht ? css.dicht : null, ueberHero ? css.ueberHero : null].filter(Boolean).join(" ");
 
   return (
     <header ref={kopfRef} className={klassen}>
       <div className={css.kasten}>
         <div className={css.reihe}>
           <Link href="/" className={css.markeLink} aria-label="Lunar Events">
-            <Logo ton="farbig" hoehe={50} prioritaet />
+            {istBlackIce ? <Logo ton="zeile" hoehe={46} prioritaet className={css.flyerLogo} /> : <Logo ton="farbig" hoehe={50} prioritaet />}
           </Link>
 
           <nav className={css.mitte} aria-label={t("events")}>
@@ -157,7 +160,7 @@ export function Kopfzeile({ ueberHero = false, ticketZiel = "/events" }: Props) 
                 </Link>
               ))}
             </span>
-            <Link href={ticketZiel} className={`${css.ticketsKnopf} lunar-knopf`} data-messen="kopf_tickets" data-eisbruch>
+            <Link href={ticketZiel} className={`${css.ticketsKnopf} lunar-knopf`} data-messen="kopf_tickets" data-kaufen={ticketZiel === "/events" ? undefined : ""}>
               <Stern className={css.knopfStern} />
               {t("tickets")}
             </Link>
@@ -180,6 +183,18 @@ export function Kopfzeile({ ueberHero = false, ticketZiel = "/events" }: Props) 
           className={`${css.schublade} ${offen ? css.schubladeOffen : ""}`}
           hidden={!offen}
         >
+          {/* In Black Ice fehlt "Tickets" auf dem Handy in der Kopfzeile, dort
+              ist nur Platz für Logo, Ticket-Symbol und Menü. */}
+          {istBlackIce ? (
+            <Link
+              href={ticketZiel}
+              className={css.schubladePunkt}
+              onClick={() => setOffen(false)}
+              data-kaufen={ticketZiel === "/events" ? undefined : ""}
+            >
+              {t("tickets")}
+            </Link>
+          ) : null}
           {ZIELE.map((z) => (
             <Link
               key={z.href}

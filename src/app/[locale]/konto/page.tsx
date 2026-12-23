@@ -7,6 +7,7 @@ import { Knopf } from "@/components/Knopf";
 import { holeAngemeldeten } from "@/lib/konto";
 import { serverClient } from "@/lib/supabase/server";
 import { meldeAb } from "@/app/aktionen/konto";
+import { SeitenTitel } from "@/components/flyer/SeitenTitel";
 import css from "./konto.module.css";
 
 export const metadata: Metadata = {
@@ -54,7 +55,9 @@ export default async function Konto({
             <div className={css.uebersicht}>
               <header className={css.kopf}>
                 <span className="eyebrow">{t("uebersicht")}</span>
-                <h1 className={css.titel}>{t("titel")}</h1>
+                <SeitenTitel seite="konto" klasse={css.titel}>
+                  {t("titel")}
+                </SeitenTitel>
                 <p className={css.adresse}>{angemeldet.email}</p>
               </header>
 

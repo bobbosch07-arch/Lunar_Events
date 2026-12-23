@@ -31,7 +31,7 @@
   min-width: 0;
   min-height: var(--tap);
   padding: 11px 13px;
-  border: 1px solid var(--border-dark);
+  border: var(--linie-breite, 1px) solid var(--border-dark);
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--text-on-dark);
@@ -55,7 +55,7 @@
 .knopf {
   min-height: var(--tap);
   padding: 11px 18px;
-  border: 1px solid var(--border-gold);
+  border: var(--linie-breite, 1px) solid var(--border-gold);
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--akzent-text);
@@ -89,4 +89,20 @@
 .fehler {
   font-size: var(--fs-body-s);
   color: var(--error);
+}
+
+/* ---------- Black Ice ---------- */
+:global(:root:has([data-thema="blackice"])) .block {
+  min-width: 0;
+  max-width: 100%;
+}
+:global(:root:has([data-thema="blackice"])) .eingabe {
+  flex-basis: 130px;
+  background: var(--feld);
+}
+:global(:root:has([data-thema="blackice"])) :is(.eingabe, .knopf) {
+  min-height: 52px;
+}
+:global(:root:has([data-thema="blackice"])) .eingabe::placeholder {
+  color: var(--auf-grund-2);
 }

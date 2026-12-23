@@ -8,28 +8,25 @@ import { Laufband } from "@/components/Laufband";
 import { Kosmos, Stern, akzent } from "@/components/Deko";
 import { holeFeaturedEvents, holeKommendeEvents } from "@/lib/events";
 import { sichtbaresBild, verkaufsHinweis } from "@/lib/typen";
-import { EisHero } from "@/components/EisHero";
 import { istBlackIce } from "@/lib/look";
-import type { ReactNode } from "react";
-import Image from "next/image";
-import { Gletscherspalte, type SpaltenDj, type SpaltenKarte } from "@/components/Gletscherspalte";
-import { holeSpaltenMedien, type SpaltenMedien } from "@/lib/spalte-medien";
-import { istDjPlatzhalter } from "@/lib/typen";
-import { bildUrl } from "@/lib/bilder";
-import { preisText } from "@/lib/format";
+import { FlyerStart } from "@/components/flyer/FlyerStart";
+import { pruefeKuerzel } from "@/lib/promoter";
 import css from "./start.module.css";
 
 export default async function Startseite({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ promo?: string }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  // Black Ice: der Flyer (23.12.2026). Alles darunter ist Violett-Nacht.
+  if (istBlackIce) return <FlyerStart promo={pruefeKuerzel((await searchParams).promo)} />;
 
   const t = await getTranslations("start");
   const tl = await getTranslations("laufband");
-  const ts = await getTranslations("spalte");
   const f = await getFormatter();
   const [featured, kommend] = await Promise.all([
     holeFeaturedEvents(),
@@ -43,8 +40,7 @@ export default async function Startseite({
   // Tickets hat (Wunsch 30.09.2026). Ohne kommendes Event zur Eventliste.
   const naechstes = kommend.find((e) => !e.ausverkauft) ?? kommend[0] ?? null;
   const ticketZiel = naechstes ? `/events/${naechstes.slug}#tickets` : "/events";
-  // In Black Ice ist das nächste Event schon der ganze Hero samt Eisblöcken.
-  const ausgewaehlt = istBlackIce ? featured.filter((e) => e.id !== naechstes?.id) : featured;
+  const ausgewaehlt = featured;
   const hinweis = naechstes ? verkaufsHinweis(naechstes) : null;
   const sticker =
     hinweis === "presale"
@@ -54,69 +50,6 @@ export default async function Startseite({
         : hinweis === "ausverkauft"
           ? [tl("stickerAusOben"), tl("stickerAusUnten")]
           : null;
-
-  // Black Ice: „INTO THE ICE.“ zeigt das Wichtigste zum nächsten Event als
-  // Eisblöcke, die beim Scrollen einblenden. Nur, was es wirklich gibt.
-  // Im Eis: Plakat, DJs (ohne Namen mit „?“) und Fotos und Clips der Partys.
-  const spaltenKarten: SpaltenKarte[] = [];
-  const spaltenDjs: SpaltenDj[] = [];
-  let spaltenMedien: SpaltenMedien = { allgemein: [], djs: {} };
-  let spaltenVorlesen: string | undefined;
-  let spaltenPoster: ReactNode = null;
-  if (istBlackIce && naechstes) {
-    spaltenMedien = await holeSpaltenMedien();
-    naechstes.lineup.forEach((name, i) => {
-      const offen = istDjPlatzhalter(name);
-      spaltenDjs.push({
-        name: offen ? null : name,
-        label: ts("djLabel", { nr: i + 1 }),
-        unten: offen ? ts("djFolgt") : undefined,
-        medium: spaltenMedien.djs[i + 1],
-      });
-    });
-    const bild = sichtbaresBild(naechstes);
-    spaltenPoster = bild ? (
-      <Image
-        src={bildUrl(bild.pfad)}
-        alt=""
-        fill
-        sizes="(max-width: 599px) 50vw, (max-width: 899px) 33vw, 280px"
-        style={{ objectFit: "cover", objectPosition: bild.fokus ?? "center" }}
-      />
-    ) : null; // ohne Foto kein Plakat: Der Eisblock steht schon im Hero
-    const bekannt = naechstes.lineup.filter((n) => !istDjPlatzhalter(n));
-    if (naechstes.lineup.length > 0) {
-      spaltenVorlesen =
-        bekannt.length === naechstes.lineup.length
-          ? ts("lineupSr", { namen: bekannt.join(", ") })
-          : ts("djsSr", { anzahl: naechstes.lineup.length });
-    }
-    const beginn = new Date(naechstes.beginn);
-    const zeit = f.dateTime(new Date(naechstes.einlass ?? naechstes.beginn), {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-    spaltenKarten.push({
-      art: "datum",
-      label: ts("datum"),
-      zeilen: [
-        f.dateTime(beginn, { weekday: "short", day: "2-digit", month: "2-digit" }),
-        `${ts("einlass", { zeit })} · ${naechstes.ort.name}`,
-      ],
-    });
-    if (naechstes.dresscode) {
-      spaltenKarten.push({ art: "dresscode", label: ts("dresscode"), zeilen: [naechstes.dresscode] });
-    }
-    const zuHaben = !naechstes.ausverkauft && naechstes.ab_preis_cent !== null;
-    spaltenKarten.push({
-      art: "tickets",
-      label: ts("tickets"),
-      zeilen: [zuHaben ? ts("ab", { preis: preisText(naechstes.ab_preis_cent!, locale) }) : ts("ausverkauft")],
-      knopf: zuHaben
-        ? { href: ticketZiel, text: t("ticketsSichern") }
-        : { href: `/events/${naechstes.slug}`, text: ts("zumEvent") },
-    });
-  }
 
   const sozial = (
     <div className={css.heroSozial}>
@@ -153,13 +86,10 @@ export default async function Startseite({
       <a href="#inhalt" className="sprunglink">
         Zum Inhalt springen
       </a>
-      {istBlackIce ? null : <Laufband events={kommend} />}
+      <Laufband events={kommend} />
       <Kopfzeile ueberHero ticketZiel={ticketZiel} />
 
       <main id="inhalt">
-        {istBlackIce ? (
-          <EisHero event={naechstes} ziel={ticketZiel} />
-        ) : (
           <section className={css.hero}>
             <span className={css.geist} aria-hidden="true">
               After dark
@@ -199,7 +129,7 @@ export default async function Startseite({
               ) : null}
               <div className={css.heroKnoepfe}>
                 {naechstes ? (
-                  <Knopf href={ticketZiel} groesse="gross" data-messen="start_tickets_sichern" data-eisbruch>
+                  <Knopf href={ticketZiel} groesse="gross" data-messen="start_tickets_sichern">
                     <Stern className={css.knopfStern} />
                     {t("ticketsSichern")}
                   </Knopf>
@@ -216,19 +146,6 @@ export default async function Startseite({
               {sozial}
             </div>
           </section>
-        )}
-
-        {spaltenKarten.length > 0 ? (
-          <Gletscherspalte
-            label={ts("label")}
-            titel={ts("titel")}
-            karten={spaltenKarten}
-            djs={spaltenDjs}
-            medien={spaltenMedien.allgemein}
-            poster={spaltenPoster}
-            vorlesen={spaltenVorlesen}
-          />
-        ) : null}
 
         {ausgewaehlt.length > 0 ? (
           <section className={`abschnitt ${css.featured}`}>
@@ -314,10 +231,9 @@ export default async function Startseite({
               </div>
               <div className={css.markeSpalte}>
                 <p className={css.markeText}>{t("markeText")}</p>
-                <Knopf href="/about" stil={istBlackIce ? "linie" : "primaer"}>
+                <Knopf href="/about" stil="primaer">
                   {t("heroCtaZwei")}
                 </Knopf>
-                {istBlackIce ? sozial : null}
               </div>
             </div>
           </div>

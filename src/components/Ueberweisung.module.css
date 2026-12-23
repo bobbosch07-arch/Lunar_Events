@@ -8,7 +8,7 @@
   width: 100%;
   max-width: 560px;
   padding: clamp(var(--space-5), 4vw, var(--space-8));
-  border: 1px solid var(--linie);
+  border: var(--linie-breite, 1px) solid var(--linie);
   border-radius: var(--radius-lg);
   background: var(--grund);
   color: var(--auf-grund);
@@ -35,7 +35,7 @@
   grid-template-columns: minmax(120px, 34%) 1fr;
   gap: var(--space-4);
   padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--linie);
+  border-bottom: var(--linie-breite, 1px) solid var(--linie);
 }
 
 .zeile:last-child {
@@ -69,7 +69,7 @@
 
 .wichtig {
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--warning);
+  border: var(--linie-breite, 1px) solid var(--warning);
   border-radius: var(--radius-md);
   font-size: var(--fs-body-s);
   line-height: var(--lh-body);
@@ -87,4 +87,8 @@
     grid-template-columns: 1fr;
     gap: 2px;
   }
+}
+
+:global(:root:has([data-thema="blackice"])) .block {
+  box-shadow: none;
 }

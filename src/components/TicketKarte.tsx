@@ -1,6 +1,7 @@
 import QRCode from "qrcode";
 import { getTranslations } from "next-intl/server";
 import { istBlackIce } from "@/lib/look";
+import { FlyerTicketKarte } from "./flyer/FlyerTicketKarte";
 import { Logo } from "./Logo";
 import { WalletKnoepfe } from "./WalletKnoepfe";
 import css from "./TicketKarte.module.css";
@@ -42,6 +43,7 @@ async function qrSvg(inhalt: string): Promise<string> {
 
 export async function TicketKarte({ ticket }: { ticket: TicketAnzeige }) {
   const svg = await qrSvg(ticket.code);
+  if (istBlackIce) return <FlyerTicketKarte ticket={ticket} svg={svg} />;
   const t = await getTranslations("ticket");
   const entwertet = ticket.status !== "gueltig";
 
@@ -99,16 +101,11 @@ export async function TicketKarte({ ticket }: { ticket: TicketAnzeige }) {
       <div className={css.fuss}>
         {/* Cosmos (01.10.2026): ein Funkeln auf der Abrisskante, ein
             Ringplanet angeschnitten in der Ecke. Beide liegen nie über Text
-            oder dem QR-Code; die Kamera am Einlass soll nichts anderes sehen.
-            Black Ice kommt ohne aus. */}
-        {istBlackIce ? null : (
-          <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/cosmos/sparkle-yellow.svg" alt="" aria-hidden="true" className={css.funkeln} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/cosmos/planet-ringed.svg" alt="" aria-hidden="true" className={css.planet} />
-          </>
-        )}
+            oder dem QR-Code; die Kamera am Einlass soll nichts anderes sehen. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/cosmos/sparkle-yellow.svg" alt="" aria-hidden="true" className={css.funkeln} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/cosmos/planet-ringed.svg" alt="" aria-hidden="true" className={css.planet} />
         <div
           className={css.code}
           // Das SVG stammt aus der QR-Bibliothek auf dem Server, nicht aus

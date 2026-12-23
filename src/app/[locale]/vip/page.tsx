@@ -4,6 +4,9 @@ import { Kopfzeile } from "@/components/Kopfzeile";
 import { Fusszeile } from "@/components/Fusszeile";
 import { VipFormular, type EventWahl } from "@/components/VipFormular";
 import { holeKommendeEvents } from "@/lib/events";
+import { SeitenTitel } from "@/components/flyer/SeitenTitel";
+import { Monogramm } from "@/components/flyer/Monogramm";
+import { istBlackIce } from "@/lib/look";
 import css from "./vip.module.css";
 import { akzent } from "@/components/Deko";
 
@@ -48,13 +51,19 @@ export default async function VipSeite({ params, searchParams }: Props) {
       <Kopfzeile />
 
       <main id="inhalt">
-        <section className={css.kopfbereich} data-grund="tief">
+        <section
+          className={istBlackIce ? `mit-monogramm ${css.kopfbereich}` : css.kopfbereich}
+          data-grund="tief"
+        >
+          {istBlackIce ? <Monogramm /> : null}
           <div className="seitenbreite">
             <div className={css.kopfInhalt}>
               <span className="eyebrow">{t("eyebrow")}</span>
-              <h1 className={css.titel}>{t.rich("titel", { akzent })}</h1>
-              <p className={css.text}>{t("text")}</p>
-              <ul className={css.leistungen}>
+              <SeitenTitel seite="vip" klasse={css.titel}>
+                {t.rich("titel", { akzent })}
+              </SeitenTitel>
+              <p className={`freigestellt ${css.text}`}>{t("text")}</p>
+              <ul className={`freigestellt ${css.leistungen}`}>
                 {LEISTUNGEN.map((schluessel, i) => (
                   <li key={schluessel} className={css.leistung}>
                     <span className={css.nummer}>

@@ -1,0 +1,32 @@
+.buehne {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  overflow: hidden;
+  background: var(--grund);
+}
+.ticket {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1080 / 1600;
+}
+.ticket canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wuerfel {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.buehne .eis {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

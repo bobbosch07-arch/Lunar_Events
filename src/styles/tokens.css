@@ -327,127 +327,234 @@
 }
 
 /* ============================================================
-   Black Ice — Kapitel 2, Januar 2027.
+   Black Ice — Kapitel 2, Januar 2027, seit 23.12.2026 als Flyer.
    Eingeschaltet über src/lib/look.ts (GAESTE_LOOK) und <BlackIceLook />,
    das ein Element mit data-thema="blackice" setzt. Schreibt nur Tokens um;
    Flächen ([data-grund]) und Komponenten folgen von selbst.
    Violett-Nacht oben bleibt der Standard.
 
-   Seit 18.12.2026 „dunkler und simpler“ (Entwurf von Bobbo): fast
-   schwarzes Violett, Gold für alles Anklickbare, Violett nur als Licht,
-   schmale Schrift, runde Knöpfe. Das einzige große Motiv ist der Eisblock
-   mit der Sichel (Startseite, Eventseite ohne Foto). Kein Rosa, kein
-   Türkis, kein Raureif, kein Schnee. Die Fassung davor (Gletscher, Frost
-   auf Gelb und Rosa) steht in Commit ad8119a.
-   Gleiche Werte als Literale: look.ts (EIS_FARBEN), wallet/typen.ts.
+   Nur zwei Farben: Off-White (#e8e8e8, mit Papierkörnung) und Schwarz
+   (#050505). Grau nur für Nebentexte. Keine Radien, keine weichen Schatten,
+   Linien 3 px, Knöpfe mit zwei schrägen Ecken. Normalfall ist Papier;
+   data-grund="dunkel", "tief", "gelb" und "rosa" sind schwarze Flächen.
+   Die Fassung davor (violett-gold, Eisblock) steht in Commit db95b94.
+   Gleiche Werte als Literale: look.ts (EIS_FARBEN, PAPIER_FARBEN),
+   wallet/typen.ts.
    ============================================================ */
 :root:has([data-thema="blackice"]) {
-  --nacht-950: #050108;
-  --nacht-900: #08030f;
-  --nacht-800: #0a0413;
-  --nacht-700: #140a22;
-  --nacht-600: #211335;
-  --violett-500: #5a2fc2;
-  --violett-400: #8b54ff;
-  /* Die Namen stammen aus Violett-Nacht: Gelb ist hier Gold, Rosa Flieder */
-  --mondgelb-500: #e3b75f;
-  --mondgelb-300: #f1d08a;
-  --rosa-400: #b69cff;
-  --rosa-300: #d6c8ff;
-  --lila-weiss: #f4f0fa;
-  --tinte: #150a05;
-  --eis-weiss: #f4f0fa;
-  --eis-lavendel: #b69cff;
+  --papier: #e8e8e8;
+  --schwarz: #050505;
+  /* Muster und Licht des Monogramms auf Schwarz */
+  --muster: #1d1d1d;
+  --muster-licht: #4a4a4a;
+  --koernung: url("/flyer/koernung.webp");
+  /* Zwei schräge Ecken, wie das L und R im Logo */
+  --schnitt: polygon(16px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 16px) 100%, 0 100%, 0 20px);
+  --schnitt-klein: polygon(10px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 10px) 100%, 0 100%, 0 12px);
+  --linie-breite: 3px;
+  color-scheme: light;
+
+  /* Die Namen stammen aus Violett-Nacht. Bauteile, die sie direkt
+     benutzen, meinen damit "die dunkle Fläche" und "was darauf leuchtet". */
+  --nacht-950: var(--schwarz);
+  --nacht-900: var(--schwarz);
+  --nacht-800: var(--schwarz);
+  --nacht-700: #161616;
+  --nacht-600: #333333;
+  --violett-500: var(--schwarz);
+  --violett-400: var(--schwarz);
+  --mondgelb-500: var(--papier);
+  --mondgelb-300: #ffffff;
+  --rosa-400: var(--papier);
+  --rosa-300: #ffffff;
+  --lila-weiss: var(--papier);
+  --tinte: var(--schwarz);
+  --tinte-akzent: var(--schwarz);
 
   --verlauf-himmel: none;
-  --verlauf-poster:
-    radial-gradient(90% 70% at 15% 10%, rgba(139, 84, 255, 0.42), transparent 70%),
-    radial-gradient(80% 60% at 95% 95%, rgba(227, 183, 95, 0.2), transparent 70%),
-    linear-gradient(160deg, #1b0d31 0%, #0a0413 100%);
+  --verlauf-poster: linear-gradient(var(--schwarz), var(--schwarz));
   --sternenstaub: none;
+  --uebergang: 0px;
 
-  --text-primary: var(--lila-weiss);
-  --text-secondary: #c5bdd1;
-  --text-muted: #978da8;
-  --text-on-dark-muted: #c5bdd1;
-  --auf-grund-2: #c5bdd1;
-  --auf-grund-3: #978da8;
-  --linie: rgba(244, 240, 250, 0.12);
-  --linie-stark: rgba(244, 240, 250, 0.24);
-  --border-light: rgba(244, 240, 250, 0.12);
-  --border-dark: rgba(244, 240, 250, 0.12);
-  --border-gold: rgba(227, 183, 95, 0.55);
-  --antipp: rgba(139, 84, 255, 0.22);
+  --text-primary: var(--schwarz);
+  --text-secondary: #4b4b4b;
+  --text-muted: #4b4b4b;
+  --text-on-dark: var(--papier);
+  --text-on-dark-muted: #b0b0b0;
 
-  /* Marken und Etiketten: tiefes Violett statt Rosa. Harte Schatten aus. */
-  --hl: #2b1850;
-  --auf-hl: #eae0ff;
+  --grund: var(--papier);
+  --grund-2: var(--papier);
+  --grund-3: #cfcfcf;
+  --feld: #fafafa;
+  --auf-grund: var(--schwarz);
+  --auf-grund-2: #4b4b4b;
+  --auf-grund-3: #4b4b4b;
+  --linie: var(--schwarz);
+  --linie-stark: var(--schwarz);
+  --border-light: var(--schwarz);
+  --border-dark: #333333;
+  --border-gold: var(--schwarz);
+  --akzent: var(--schwarz);
+  --akzent-text: var(--schwarz);
+  --signal: var(--schwarz);
+  --signal-hover: #333333;
+  --auf-signal: var(--papier);
+  --hl: var(--schwarz);
+  --auf-hl: var(--papier);
+  --hl-text: var(--schwarz);
+  --fokus: var(--schwarz);
+  --auswahl: var(--schwarz);
+  --auf-auswahl: var(--papier);
+  --antipp: rgba(5, 5, 5, 0.12);
   --schatten-hart: transparent;
-  --kartenkante: 0 0 0 1px var(--linie-stark);
+  --schatten-karte: none;
+  --schatten-hoch: none;
+  --kartenkante: none;
+  --qr-grund: #ffffff;
 
-  /* Schrift: alles in Unbounded, auch Fließtext, Etiketten und das
-     Akzentwort (19.12.2026). Nicht tauschen. Unbounded läuft etwa ein
-     Drittel breiter als DM Sans, deshalb kleinere Stufen und weniger
-     Sperrung. */
+  /* Status trägt hier nie Farbe, sondern Zeichen, Gewicht und Rahmen */
+  --success: var(--schwarz);
+  --warning: var(--schwarz);
+  --error: var(--schwarz);
+  --info: var(--schwarz);
+  --success-weich: transparent;
+  --warning-weich: transparent;
+  --error-weich: transparent;
+  --info-weich: transparent;
+
+  /* Schrift: alles in Unbounded, auch Fließtext und Etiketten. Nicht
+     tauschen (Ansage Bobbo, 19.12.2026). Sie läuft breit, deshalb eng
+     gesetzt und nicht zu groß. */
   --font-body: var(--font-unbounded);
   --font-akzent: var(--font-unbounded);
-  --fw-body: 300;
-  --fw-medium: 400;
-  --fw-bold: 600;
-  --fs-body-l: 0.9375rem;
-  --fs-body: 0.875rem;
-  --fs-body-s: 0.75rem;
-  --fs-label: 0.6875rem;
-  --fs-caption: 0.625rem;
-  /* Höher als sonst: Umlautpunkte stießen an die Zeile darüber */
+  --fw-display: 800;
+  --fw-display-leicht: 700;
+  --fw-body: 500;
+  --fw-medium: 600;
+  --fw-bold: 700;
+  --fs-display: clamp(2.1rem, 9.5vw, 5.5rem);
+  --fs-hero: clamp(2.1rem, 9.5vw, 5.5rem);
+  --fs-h1: clamp(1.7rem, 5.4vw, 3.4rem);
+  --fs-h2: clamp(1.4rem, 3.4vw, 2.2rem);
+  --fs-h3: clamp(1.1rem, 2vw, 1.4rem);
+  --fs-h4: 1rem;
+  --fs-body-l: 1.05rem;
+  --fs-body: 0.9375rem;
+  --fs-body-s: 0.8125rem;
+  --fs-label: 0.75rem;
+  --fs-caption: 0.72rem;
+  /* Höher als in der Vorlage: Umlautpunkte stoßen sonst an die Zeile darüber */
   --lh-display: 1.08;
-  --lh-heading: 1.15;
-  --ls-nav: 0.02em;
-  --ls-label: 0.06em;
-  --ls-eyebrow: 0.1em;
-  --ls-datum: 0.06em;
+  --lh-heading: 1.12;
+  --lh-body: 1.55;
+  --lh-weit: 1.6;
+  --ls-display: -0.045em;
+  --ls-heading: -0.04em;
+  --ls-body: -0.02em;
+  --ls-nav: -0.03em;
+  --ls-label: -0.02em;
+  --ls-eyebrow: -0.02em;
+  --ls-datum: -0.03em;
 
-  --knopf-rand: 1px;
+  --knopf-ls: -0.035em;
+  --knopf-fs: 0.875rem;
+  --knopf-fs-klein: 0.75rem;
+  --knopf-fs-gross: 1rem;
+  --knopf-lh: 1.2;
+  --knopf-rand: 3px;
   --knopf-versatz: 0px;
-  --knopf-hub: translateY(-1px);
-  --knopf-radius: var(--radius-pille);
-  --knopf-hl-rand: var(--mondgelb-500);
+  --knopf-hub: none;
+  --knopf-radius: 0;
+  --knopf-hl-rand: currentColor;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pille: 0px;
+
+  --breite-seite: 1920px;
+  --rand-seite: 19px;
+  --ease-aus: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-:root:has([data-thema="blackice"]) :is([data-grund="dunkel"], [data-grund="tief"], [data-grund="gedaempft"]) {
-  --auf-grund-2: #c5bdd1;
-  --auf-grund-3: #978da8;
-  --linie: rgba(244, 240, 250, 0.12);
-  --linie-stark: rgba(244, 240, 250, 0.24);
+@media (min-width: 960px) and (min-height: 500px) {
+  :root:has([data-thema="blackice"]) {
+    --rand-seite: clamp(36px, 3.6vw, 64px);
+  }
 }
 
-/* Gelbe und rosa Flächen gibt es hier nicht: Sie werden dunkle Karten mit
-   feiner Linie, Gold bleibt den Knöpfen. */
-:root:has([data-thema="blackice"]) :is([data-grund="gelb"], [data-grund="rosa"]) {
-  --grund: var(--nacht-700);
-  --grund-2: var(--nacht-600);
-  --grund-3: #2d1c47;
-  --auf-grund: var(--lila-weiss);
-  --auf-grund-2: #c5bdd1;
-  --auf-grund-3: #978da8;
-  --linie: rgba(244, 240, 250, 0.12);
-  --linie-stark: rgba(244, 240, 250, 0.24);
-  --akzent: var(--mondgelb-500);
-  --akzent-text: var(--mondgelb-500);
-  --signal: var(--mondgelb-500);
-  --signal-hover: var(--mondgelb-300);
-  --auf-signal: var(--tinte);
+/* Schwarze Flächen. Gelb und Rosa gibt es hier nicht, sie sind auch schwarz. */
+:root:has([data-thema="blackice"])
+  :is([data-grund="dunkel"], [data-grund="tief"], [data-grund="gelb"], [data-grund="rosa"]) {
+  --sternenstaub: none;
+  --grund: var(--schwarz);
+  --grund-2: var(--schwarz);
+  --grund-3: #333333;
+  --feld: #161616;
+  --text-primary: var(--papier);
+  --text-secondary: #b0b0b0;
+  --text-muted: #b0b0b0;
+  --border-light: var(--papier);
+  --auf-grund: var(--papier);
+  --auf-grund-2: #b0b0b0;
+  --auf-grund-3: #b0b0b0;
+  --linie: #333333;
+  --linie-stark: var(--papier);
+  --border-gold: var(--papier);
+  --akzent: var(--papier);
+  --akzent-text: var(--papier);
+  --signal: var(--papier);
+  --signal-hover: #ffffff;
+  --auf-signal: var(--schwarz);
   --schatten-hart: transparent;
-  --hl: #2b1850;
-  --auf-hl: #eae0ff;
-  --fokus: var(--mondgelb-500);
+  --hl: var(--papier);
+  --auf-hl: var(--schwarz);
+  --hl-text: var(--papier);
+  --fokus: var(--papier);
+  --auswahl: var(--papier);
+  --auf-auswahl: var(--schwarz);
+  --success: var(--papier);
+  --warning: var(--papier);
+  --error: var(--papier);
+  --info: var(--papier);
   --schatten-karte: none;
-  --schatten-hoch: 0 18px 50px rgba(0, 0, 0, 0.5);
+  --schatten-hoch: none;
   color-scheme: dark;
+}
+
+/* Papier, auch mitten auf Schwarz: das Blatt der Kasse, die aktuelle Phase */
+:root:has([data-thema="blackice"]) :is([data-grund="gedaempft"], [data-grund="papier"]) {
+  --sternenstaub: none;
+  --text-primary: var(--schwarz);
+  --text-secondary: #4b4b4b;
+  --text-muted: #4b4b4b;
+  --border-light: var(--schwarz);
+  --grund: var(--papier);
+  --grund-2: var(--papier);
+  --grund-3: #cfcfcf;
+  --feld: #fafafa;
+  --auf-grund: var(--schwarz);
+  --auf-grund-2: #4b4b4b;
+  --auf-grund-3: #4b4b4b;
+  --linie: var(--schwarz);
+  --linie-stark: var(--schwarz);
+  --border-gold: var(--schwarz);
+  --akzent: var(--schwarz);
+  --akzent-text: var(--schwarz);
+  --signal: var(--schwarz);
+  --signal-hover: #333333;
+  --auf-signal: var(--papier);
+  --hl: var(--schwarz);
+  --auf-hl: var(--papier);
+  --hl-text: var(--schwarz);
+  --fokus: var(--schwarz);
+  --auswahl: var(--schwarz);
+  --auf-auswahl: var(--papier);
+  --success: var(--schwarz);
+  --warning: var(--schwarz);
+  --error: var(--schwarz);
+  --info: var(--schwarz);
+  color-scheme: light;
 }
 
 /* ============================================================

@@ -6,6 +6,8 @@ import { Anmeldung } from "@/components/Anmeldung";
 import { TicketKarte } from "@/components/TicketKarte";
 import { Knopf } from "@/components/Knopf";
 import { holeAngemeldeten, holeMeineTickets } from "@/lib/konto";
+import { SeitenTitel } from "@/components/flyer/SeitenTitel";
+import { TicketFlaeche } from "@/components/flyer/TicketFlaeche";
 import css from "./tickets.module.css";
 
 export const metadata: Metadata = {
@@ -62,7 +64,9 @@ export default async function MeineTickets({
         <div className="seitenbreite">
           <header className={css.kopf}>
             <span className="eyebrow">{angemeldet.email}</span>
-            <h1 className={css.titel}>{t("titel")}</h1>
+            <SeitenTitel klasse={css.titel} seite="meineTickets">
+              {t("titel")}
+            </SeitenTitel>
           </header>
 
           {tickets.length === 0 ? (
@@ -75,22 +79,26 @@ export default async function MeineTickets({
               {kommende.length > 0 ? (
                 <section className={css.gruppe}>
                   <h2 className={css.gruppenTitel}>{t("kommende")}</h2>
+                  <TicketFlaeche>
                   <div className={css.raster}>
                     {kommende.map((ticket) => (
                       <TicketKarte key={ticket.code} ticket={ticket} />
                     ))}
                   </div>
+                  </TicketFlaeche>
                 </section>
               ) : null}
 
               {vergangene.length > 0 ? (
                 <section className={`${css.gruppe} ${css.vergangen}`}>
                   <h2 className={css.gruppenTitel}>{t("vergangene")}</h2>
+                  <TicketFlaeche>
                   <div className={css.raster}>
                     {vergangene.map((ticket) => (
                       <TicketKarte key={ticket.code} ticket={ticket} />
                     ))}
                   </div>
+                  </TicketFlaeche>
                 </section>
               ) : null}
             </>

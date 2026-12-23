@@ -55,7 +55,7 @@
   align-items: baseline;
   gap: var(--space-4);
   padding-block: var(--space-4);
-  border-top: 1px solid var(--border-dark);
+  border-top: var(--linie-breite, 1px) solid var(--border-dark);
   font-size: var(--fs-body);
 }
 
@@ -94,4 +94,22 @@
   .leistungen {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- Black Ice ---------- */
+:global(:root:has([data-thema="blackice"])) .kopfbereich {
+  padding-block: 48px;
+}
+:global(:root:has([data-thema="blackice"])) .kopfbereich::before {
+  content: none;
+}
+:global(:root:has([data-thema="blackice"])) .text {
+  color: var(--auf-grund-2);
+}
+:global(:root:has([data-thema="blackice"])) .leistung {
+  border-color: var(--auf-grund);
+  font-weight: 700;
+}
+:global(:root:has([data-thema="blackice"])) .nummer {
+  display: none;
 }

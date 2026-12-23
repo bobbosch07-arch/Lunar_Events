@@ -40,7 +40,7 @@
   font-size: var(--fs-h3);
   letter-spacing: var(--ls-heading);
   padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--linie);
+  border-bottom: var(--linie-breite, 1px) solid var(--linie);
 }
 
 .absatz {
@@ -90,7 +90,7 @@
 .luecke {
   display: inline-block;
   padding: 2px 8px;
-  border: 1px dashed var(--warning);
+  border: var(--linie-breite, 1px) dashed var(--warning);
   border-radius: var(--radius-sm);
   background: var(--warning-weich);
   color: var(--warning);
@@ -100,7 +100,7 @@
 
 .warnung {
   padding: var(--space-5) var(--space-6);
-  border: 1px solid var(--warning);
+  border: var(--linie-breite, 1px) solid var(--warning);
   border-radius: var(--radius-lg);
   background: var(--warning-weich);
   color: var(--auf-grund);
@@ -121,7 +121,7 @@
 .stand {
   margin-top: var(--space-12);
   padding-top: var(--space-5);
-  border-top: 1px solid var(--linie);
+  border-top: var(--linie-breite, 1px) solid var(--linie);
   font-size: var(--fs-body-s);
   color: var(--auf-grund-3);
   max-width: var(--breite-text);
@@ -135,4 +135,24 @@
   .defName {
     margin-top: var(--space-3);
   }
+}
+
+/* ---------- Black Ice ---------- */
+:global(:root:has([data-thema="blackice"])) .punktMarke {
+  width: 9px;
+  height: 9px;
+  margin-top: 0.5em;
+  background: currentColor;
+  color: transparent;
+  overflow: hidden;
+}
+:global(:root:has([data-thema="blackice"])) .inhalt a:not([class]) {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+:global(:root:has([data-thema="blackice"])) :is(.warnungTitel, .luecke) {
+  color: var(--auf-grund);
+}
+:global(:root:has([data-thema="blackice"])) .defWert {
+  margin: 0;
 }

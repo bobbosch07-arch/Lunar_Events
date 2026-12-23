@@ -138,3 +138,62 @@
 .voll {
   width: 100%;
 }
+
+/* ---------- Black Ice: zwei schräge Ecken, 3 px Rand ----------
+   Die Randknöpfe sind eine volle Form mit einer zweiten darin, sonst fehlte
+   der Rand an den schrägen Ecken. */
+:global(:root:has([data-thema="blackice"])) .knopf {
+  clip-path: var(--schnitt-klein);
+  white-space: normal;
+}
+:global(:root:has([data-thema="blackice"])) .gross {
+  min-height: 64px;
+  padding: 14px 24px;
+  clip-path: var(--schnitt);
+}
+:global(:root:has([data-thema="blackice"])) .knopf:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -10px;
+}
+:global(:root:has([data-thema="blackice"])) .knopf:active:not(:disabled) {
+  transform: scale(0.97);
+}
+:global(:root:has([data-thema="blackice"])) .knopf:is(.primaer, .hell):disabled {
+  background: var(--grund-3);
+  color: var(--auf-grund-2);
+}
+:global(:root:has([data-thema="blackice"])) .knopf:is(.linie, .linieHell, .gold) {
+  position: relative;
+  isolation: isolate;
+  border-color: var(--auf-grund);
+  background: var(--auf-grund);
+  color: var(--auf-grund);
+}
+:global(:root:has([data-thema="blackice"])) .knopf:is(.linie, .linieHell, .gold)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--grund);
+  clip-path: var(--schnitt-klein);
+}
+:global(:root:has([data-thema="blackice"])) .gross:is(.linie, .linieHell, .gold)::before {
+  clip-path: var(--schnitt);
+}
+:global(:root:has([data-thema="blackice"])) .knopf:is(.linie, .linieHell, .gold):disabled {
+  opacity: 0.55;
+}
+@media (hover: hover) and (pointer: fine) {
+  :global(:root:has([data-thema="blackice"])) .knopf:is(.linie, .linieHell, .gold):hover:not(:disabled) {
+    color: var(--grund);
+  }
+  :global(:root:has([data-thema="blackice"])) .knopf:is(.linie, .linieHell, .gold):hover:not(:disabled)::before {
+    opacity: 0;
+  }
+}
+:global(:root:has([data-thema="blackice"])) .still {
+  clip-path: none;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}

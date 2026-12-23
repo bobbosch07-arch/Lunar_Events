@@ -21,6 +21,10 @@ import {
 } from "@/lib/typen";
 import { appleEingerichtet } from "@/lib/wallet/apple";
 import { googleEingerichtet } from "@/lib/wallet/google";
+import { KalenderKnopf } from "@/components/flyer/KalenderKnopf";
+import { SeitenTitel } from "@/components/flyer/SeitenTitel";
+import { TicketFlaeche } from "@/components/flyer/TicketFlaeche";
+import { istBlackIce } from "@/lib/look";
 import css from "./tickets.module.css";
 import { Kosmos } from "@/components/Deko";
 
@@ -55,7 +59,7 @@ export default async function TicketAnsicht({ params }: Props) {
       `id, nummer, status, vorkasse, rabatt_cent, gesamt_cent, reserviert_bis, nachbuchung_zu,
        garderobe_menge, abendkasse,
        kunde:kunden(vorname, nachname),
-       event:events(titel, beginn, einlass, ende, status, garderobe_aktiv, garderobe_preis_cent,
+       event:events(slug, titel, beginn, einlass, ende, status, garderobe_aktiv, garderobe_preis_cent,
                     garderobe_kontingent, garderobe_verkauft,
                     ort:orte(name, stadt, strasse, plz))`,
     )
@@ -80,6 +84,7 @@ export default async function TicketAnsicht({ params }: Props) {
   const [t, f] = await Promise.all([getTranslations("ticket"), getFormatter()]);
 
   const event = bestellung.event as unknown as {
+    slug: string;
     titel: string;
     beginn: string;
     einlass: string | null;
@@ -141,7 +146,7 @@ export default async function TicketAnsicht({ params }: Props) {
         <header className={css.kopf}>
           <div className="seitenbreite">
             <Link href="/" aria-label="Lunar Events">
-              <Logo ton="farbig" hoehe={44} prioritaet />
+              <Logo ton="zeile" hoehe={44} prioritaet />
             </Link>
           </div>
         </header>
@@ -151,7 +156,9 @@ export default async function TicketAnsicht({ params }: Props) {
           <div className="seitenbreite">
             <div className={css.kopfzeile}>
               <span className="eyebrow">Zahlung ausstehend</span>
-              <h1 className={css.titel}>{event.titel}</h1>
+              <SeitenTitel klasse={css.titel} event={event.titel}>
+              {event.titel}
+            </SeitenTitel>
               <p className={css.wann}>{wann}</p>
             </div>
             <UeberweisungsDaten
@@ -190,7 +197,7 @@ export default async function TicketAnsicht({ params }: Props) {
       <header className={css.kopf}>
         <div className="seitenbreite">
           <Link href="/" aria-label="Lunar Events">
-            <Logo ton="farbig" hoehe={44} prioritaet />
+            <Logo ton="zeile" hoehe={44} prioritaet />
           </Link>
         </div>
       </header>
@@ -201,7 +208,9 @@ export default async function TicketAnsicht({ params }: Props) {
         <div className="seitenbreite">
           <div className={css.kopfzeile}>
             <span className="eyebrow">{t("titel")}</span>
-            <h1 className={css.titel}>{event.titel}</h1>
+            <SeitenTitel klasse={css.titel} event={event.titel}>
+              {event.titel}
+            </SeitenTitel>
             <p className={css.wann}>{wann}</p>
             <p className={css.ort}>
               {event.ort.name}
@@ -229,6 +238,7 @@ export default async function TicketAnsicht({ params }: Props) {
             <p className={css.namenHinweis}>{t("name.hinweis")}</p>
           ) : null}
 
+          <TicketFlaeche>
           <div className={css.raster}>
             {tickets.map((ticket) =>
               namenAenderbar && ticket.status === "gueltig" ? (
@@ -241,6 +251,19 @@ export default async function TicketAnsicht({ params }: Props) {
               ),
             )}
           </div>
+          </TicketFlaeche>
+
+          {istBlackIce && !vorbei && event.status !== "abgesagt" ? (
+            <div className={css.kalender}>
+              <KalenderKnopf
+                slug={event.slug}
+                titel={event.titel}
+                start={event.einlass ?? event.beginn}
+                ende={eventEnde(event).toISOString()}
+                ort={[event.ort.name, event.ort.strasse, `${event.ort.plz ?? ""} ${event.ort.stadt}`.trim()].filter(Boolean).join(", ")}
+              />
+            </div>
+          ) : null}
 
           {garderobe.marken.length > 0 || garderobe.nachbuchbar ? (
             <section className={css.abschnitt} aria-labelledby="garderobe-titel">
@@ -519,7 +542,7 @@ async function ListenTickets({
       <header className={css.kopf}>
         <div className="seitenbreite">
           <Link href="/" aria-label="Lunar Events">
-            <Logo ton="farbig" hoehe={44} prioritaet />
+            <Logo ton="zeile" hoehe={44} prioritaet />
           </Link>
         </div>
       </header>
@@ -530,7 +553,9 @@ async function ListenTickets({
         <div className="seitenbreite">
           <div className={css.kopfzeile}>
             <span className="eyebrow">{eyebrow}</span>
-            <h1 className={css.titel}>{event.titel}</h1>
+            <SeitenTitel klasse={css.titel} event={event.titel}>
+              {event.titel}
+            </SeitenTitel>
             <p className={css.wann}>{wann}</p>
             <p className={css.ort}>
               {event.ort.name}
@@ -554,6 +579,8 @@ async function ListenTickets({
             <p className={css.hinweisBand}>{t("vorbei")}</p>
           ) : null}
 
+          {eintraege.length > 0 ? (
+          <TicketFlaeche>
           <div className={css.raster}>
             {eintraege.map(({ ticket: z, ersatzName, link }) => (
               <div key={z.code as string} className={css.eintrag}>
@@ -585,6 +612,8 @@ async function ListenTickets({
               </div>
             ))}
           </div>
+          </TicketFlaeche>
+          ) : null}
 
           <div className={css.fuss}>
             <p className={css.warnung}>

@@ -3,7 +3,7 @@
   flex-wrap: wrap;
   gap: var(--space-2);
   padding: var(--space-4) var(--space-5);
-  border-top: 1px solid var(--border-dark);
+  border-top: var(--linie-breite, 1px) solid var(--border-dark);
 }
 
 /* Apple und Google geben für ihre Knöpfe Gestaltungsvorgaben vor. Statt
@@ -16,7 +16,7 @@
   gap: var(--space-2);
   min-height: 40px;
   padding: 9px 16px;
-  border: 1px solid var(--border-dark);
+  border: var(--linie-breite, 1px) solid var(--border-dark);
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.06);
   color: var(--text-on-dark);
@@ -37,4 +37,19 @@
 .zeichen {
   flex: none;
   opacity: 0.9;
+}
+
+/* ---------- Black Ice ---------- */
+:global(:root:has([data-thema="blackice"])) .reihe {
+  border-top: 0;
+  padding: 0 18px 20px;
+}
+:global(:root:has([data-thema="blackice"])) .knopf {
+  min-height: 48px;
+  border: 0;
+  background: var(--signal);
+  color: var(--auf-signal);
+  font-weight: 700;
+  letter-spacing: var(--ls-label);
+  clip-path: var(--schnitt-klein);
 }

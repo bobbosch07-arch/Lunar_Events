@@ -1,0 +1,89 @@
+.fuss {
+  padding: 8px var(--rand-seite) calc(32px + env(safe-area-inset-bottom, 0px));
+  border-top: 3px solid var(--linie);
+  font-size: 0.8rem;
+  font-weight: 600;
+  overflow: hidden;
+}
+/* Mit der festen Kaufleiste endet die Seite erst über ihr */
+.zeichen {
+  padding: 64px 0 40px;
+}
+.logo {
+  display: block;
+  width: min(74vw, 300px) !important;
+  height: auto !important;
+  max-width: none;
+  margin: auto;
+  padding: 22px 26px;
+  box-sizing: content-box;
+  background: radial-gradient(closest-side, var(--grund) 72%, transparent);
+}
+.newsletter {
+  display: grid;
+  justify-items: center;
+  margin-bottom: 40px;
+}
+.newsletter > * {
+  width: 100%;
+  max-width: 480px;
+  padding: 22px 19px;
+  border: 3px solid var(--auf-grund);
+  background: var(--grund);
+}
+.wege {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+}
+.wege ul {
+  list-style: none;
+}
+.wege :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--auf-grund);
+  text-align: left;
+  text-shadow: 0 0 3px var(--grund), 0 0 6px var(--grund), 0 0 10px var(--grund), 0 0 14px var(--grund);
+}
+.textknopf {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.rechte {
+  margin-top: 20px;
+  color: var(--auf-grund-2);
+  font-size: 0.74rem;
+}
+@media (hover: hover) {
+  .wege :is(a, button):hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
+  }
+}
+@media (min-width: 700px) {
+  .wege {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+}
+@media (min-width: 960px) and (min-height: 500px) {
+  .fuss {
+    padding-block: 24px 40px;
+    font-size: 0.95rem;
+  }
+  .zeichen {
+    padding: 90px 0 70px;
+  }
+  .logo {
+    width: 460px !important;
+  }
+  .newsletter {
+    margin-bottom: 90px;
+  }
+}

@@ -166,7 +166,7 @@
   min-height: var(--tap);
   padding: 8px 14px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--linie-stark);
+  border: var(--linie-breite, 1px) solid var(--linie-stark);
   background: rgba(20, 6, 46, 0.3);
   color: var(--auf-grund);
   text-decoration: none;
