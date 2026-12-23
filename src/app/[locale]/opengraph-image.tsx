@@ -1,4 +1,5 @@
-import { inEisFarben, istBlackIce } from "@/lib/look";
+import { flyerTeilenBild } from "@/components/flyer/teilenBild";
+import { istBlackIce } from "@/lib/look";
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -13,7 +14,8 @@ export const contentType = "image/png";
  * eigenes Poster (events/[slug]/opengraph-image.tsx).
  */
 export default async function Bild() {
-  const slogan = await readFile(join(process.cwd(), "public", "logo", istBlackIce ? "slogan-blackice.png" : "lunar-slogan.png"));
+  if (istBlackIce) return flyerTeilenBild(null, size);
+  const slogan = await readFile(join(process.cwd(), "public", "logo", "lunar-slogan.png"));
   const quelle = `data:image/png;base64,${slogan.toString("base64")}`;
 
   return new ImageResponse(
@@ -28,9 +30,9 @@ export default async function Bild() {
           justifyContent: "center",
           gap: 36,
           background:
-            istBlackIce ? "#050108" : inEisFarben("radial-gradient(70% 60% at 10% 0%, rgba(255,143,214,0.45) 0%, rgba(255,143,214,0) 70%), radial-gradient(110% 90% at 92% 12%, #8a4dff 0%, #5b21c9 38%, #2e0e6b 72%, #1a0840 100%)"),
+            "radial-gradient(70% 60% at 10% 0%, rgba(255,143,214,0.45) 0%, rgba(255,143,214,0) 70%), radial-gradient(110% 90% at 92% 12%, #8a4dff 0%, #5b21c9 38%, #2e0e6b 72%, #1a0840 100%)",
           fontFamily: "sans-serif",
-          color: inEisFarben("#c4b9d5"),
+          color: "#c4b9d5",
         }}
       >
         <img src={quelle} width={840} height={313} alt="" />

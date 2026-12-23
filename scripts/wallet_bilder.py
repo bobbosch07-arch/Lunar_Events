@@ -28,9 +28,20 @@ ZIELE = ["assets/wallet", "public/wallet"]
 NACHT = (34, 10, 79, 255)
 
 
-# Black Ice (18.12.2026): eigener Satz in public/wallet/blackice, damit der
-# Standard-Look unangetastet bleibt. Aufruf erzeugt immer beide.
+# Black Ice (23.12.2026: Schwarz und Off-White wie der Flyer): eigener Satz in
+# public/wallet/blackice, damit der Standard-Look unangetastet bleibt. Aufruf erzeugt immer beide.
 EIS = False
+
+
+def flyer_mond() -> Image.Image:
+    """Die Sichel aus dem Flyer-Symbol, freigestellt (Helligkeit wird Deckkraft)."""
+    symbol = Image.open(os.path.join(QUELLE, "flyer-symbol.png")).convert("RGBA")
+    grund = Image.new("RGBA", symbol.size, (5, 5, 5, 255))
+    grau = Image.alpha_composite(grund, symbol).convert("L")
+    alpha = grau.point(lambda v: max(0, min(255, round((v - 5) * 255 / 227))))
+    mond = Image.new("RGBA", grau.size, (232, 232, 232, 255))
+    mond.putalpha(alpha)
+    return mond.crop(alpha.getbbox())
 
 
 def lade(name: str) -> Image.Image:
@@ -65,7 +76,7 @@ def verlauf(breite: int, hoehe: int) -> Image.Image:
     """Der violette Himmel: von Violett oben links zur Nacht unten rechts."""
     oben, mitte, unten = (138, 77, 255), (91, 33, 201), (34, 10, 79)
     if EIS:
-        oben, mitte, unten = (58, 28, 128), (26, 13, 52), (10, 4, 19)
+        oben, mitte, unten = (5, 5, 5), (5, 5, 5), (5, 5, 5)
     bild = Image.new("RGBA", (breite, hoehe))
     px = bild.load()
     for y in range(hoehe):
@@ -83,8 +94,8 @@ def main() -> None:
     for ziel in ZIELE:
         os.makedirs(ziel, exist_ok=True)
 
-    marke = lade("mark-blackice.png" if EIS else "mark-farbig.png")   # gelbe Sichel mit rosa Sternen
-    voll = lade("lunar-blackice.png" if EIS else "lunar-farbig.png")   # Lockup mit Schriftzug
+    marke = flyer_mond() if EIS else lade("mark-farbig.png")   # gelbe Sichel mit rosa Sternen
+    voll = lade("flyer-hell.png" if EIS else "lunar-farbig.png")   # Lockup mit Schriftzug
 
     print("Symbol (auf Nacht, damit es auf hellem Grund sichtbar bleibt):")
     for faktor, endung in ((1, ""), (2, "@2x"), (3, "@3x")):
@@ -115,7 +126,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-    EIS, NACHT, ZIELE = True, (10, 4, 19, 255), ["public/wallet/blackice"]
+    EIS, NACHT, ZIELE = True, (5, 5, 5, 255), ["public/wallet/blackice"]
     main()
-    auf_flaeche(lade("mark-blackice.png"), 180, 180, NACHT, 0.74).save(
-        os.path.join(QUELLE, "symbol-blackice.png"), "PNG", optimize=True)

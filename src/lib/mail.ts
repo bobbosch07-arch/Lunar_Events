@@ -238,21 +238,22 @@ export async function pruefeVersand(): Promise<Versandpruefung> {
  * er, bleibt die Nachtfarbe, und es fehlt nichts.
  */
 function huelle(inhalt: string): string {
-  // Black Ice (src/lib/look.ts): dieselbe Mail, Nachtfarben gegen Eis getauscht.
+  // Black Ice (src/lib/look.ts): dieselbe Mail, Nachtfarben gegen den Flyer getauscht.
   const html = huelleViolett(inhalt);
   if (!istBlackIce) return html;
-  // Black Ice ist ruhig: Logo in Violett-Gold, keine Cosmos-Bilder, keine
-  // harten Schattenkanten, runde goldene Knöpfe.
+  // Black Ice ist der Flyer: Schwarz und Off-White, das neue Logo, keine
+  // Cosmos-Bilder, keine Verläufe, keine Schattenkanten, keine runden Ecken.
   return inEisFarben(
     html
-      .replace(/\/logo\/lunar-farbig\.png" width="110" height="70"/g, '/logo/lunar-blackice.png" width="110" height="79"')
-      .replace(/\/logo\/mark-farbig\.png/g, "/logo/mark-blackice.png")
+      .replace(/\/logo\/lunar-farbig\.png" width="110" height="70"/g, '/logo/flyer-hell.png" width="110" height="79"')
+      .replace(/\/logo\/mark-farbig\.png/g, "/logo/flyer-symbol.png")
       .replace(/<img src="[^"]*\/mail\/[^"]*"[^>]*>/g, "")
       .replace(/ background="[^"]*\/mail\/[^"]*"/g, "")
       .replace(/background-image:url\('[^']*\/mail\/[^']*'\);background-repeat:repeat;/g, "")
+      .replace(/background-image:linear-gradient\([^;]*;/g, "")
       .replace(/border-(?:right|bottom):[45]px solid #ff8fd6;?/g, "")
-      .replace(/background:#ffe14a;border-radius:3px/g, "background:#ffe14a;border-radius:999px")
-      .replace(/border-radius:(3px 3px 0 0|[34]px)/g, (_, r) => (r.includes(" ") ? "border-radius:12px 12px 0 0" : "border-radius:12px")),
+      .replace(/border-radius:[^;"]*;?/g, "")
+      .replace(/font-family:Georgia,'Times New Roman',serif;font-style:italic;/g, ""),
   );
 }
 
