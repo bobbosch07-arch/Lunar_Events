@@ -541,3 +541,16 @@
     white-space: nowrap;
   }
 }
+/* 320 px: Zähler und Preis nebeneinander brauchen jeden Pixel */
+@media (max-width: 359px) {
+  :global(:root:has([data-thema="blackice"])) .mengeKnopf {
+    width: 44px;
+  }
+  :global(:root:has([data-thema="blackice"])) .mengeWert {
+    min-width: 34px;
+  }
+  :global(:root:has([data-thema="blackice"])) .phase {
+    padding-inline: 14px;
+    column-gap: 8px;
+  }
+}

@@ -320,6 +320,10 @@ hr {
 
 /* ---------- Black Ice als Flyer (src/lib/look.ts, tokens.css) ----------
    Papier mit Körnung, Schwarz mit Monogramm, sonst nichts. */
+/* Links und Codes im Fließtext: ohne das nähme der Browser seine Schreibmaschinenschrift */
+:root:has([data-thema="blackice"]) code {
+  font-family: var(--font-body);
+}
 :root:has([data-thema="blackice"]) {
   background: var(--papier);
 }

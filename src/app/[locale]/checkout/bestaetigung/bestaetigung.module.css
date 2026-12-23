@@ -208,6 +208,10 @@
 :global(:root:has([data-thema="blackice"])) .kopf {
   border-bottom: 0;
 }
+:global(:root:has([data-thema="blackice"])) .titel {
+  /* Unbounded ist breit: „ABGESCHLOSSEN“ muss auch bei 320 px passen. */
+  font-size: min(var(--fs-display), 8.2vw);
+}
 :global(:root:has([data-thema="blackice"])) .inhalt {
   padding-top: 0;
 }

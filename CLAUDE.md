@@ -68,8 +68,8 @@ Seite über `preview_start` mit `url` öffnen.
 (Ansage Bobbo, 19.12.2026): Überschriften, Knöpfe, Schriftzüge auf allem, was
 Gäste sehen. Auch wenn eine Vorlage eine andere Schrift zeigt, wird nur der
 Rest übernommen. Farben und Motive dürfen je Kapitel wechseln, die Schrift nicht.
-**In Black Ice steht alles darin**, auch Fließtext, Etiketten, Felder und das
-Akzentwort (Wunsch Bobbo, 19.12.; als Alternative nannte Bobbo Archivo Black).
+**In Black Ice steht alles darin**, auch Fließtext, Etiketten und Felder
+(Wunsch Bobbo, 19.12.).
 
 ### Violett-Nacht (seit 30.09.2026) — alles, was Gäste sehen
 
@@ -166,120 +166,76 @@ Runden davor in `docs/redesign-boards*.html`.
   auf `:root` wird dort aufgelöst und wechselt auf Gelb nicht mit.
   Komponenten benutzen deshalb `var(--signal)` direkt.
 
-### Black Ice — Kapitel 2, Januar 2027 (seit 15.12.2026, Umbau 18.12.2026)
+### Black Ice — Kapitel 2, Januar 2027 (seit 23.12.2026: der Flyer)
 
 Dritter Look neben Violett-Nacht, für alle Gästeseiten, Ticketkarte, Mails,
 Wallet und Teilen-Bilder. **Violett-Nacht bleibt unser Standard** und ist
 nicht angefasst: Schalter `GAESTE_LOOK` in `src/lib/look.ts`
 (`"violett-nacht"` | `"blackice"`), zurück heißt umstellen und deployen.
+Eingeschaltet durch `<BlackIceLook />` im Layout (`data-thema="blackice"`),
+außer auf Personal-Pfaden, `/partner` und `/crew`. `/kasse/zahlen/…` ist eine
+Gästeseite (der Gast zahlt an der Tür am eigenen Handy).
 
-**Am 18.12. dunkler und einfacher gemacht** (Vorlage und Wunsch Bobbo: „der
-Mond so eingefroren als einziges krasses Asset“, „bisschen dunkler und
-simpler“). Die Fassung davor (Gletscher, Schnee, Scherben, Raureif auf Gelb
-und Rosa, gelber Mond, Lila/Türkis/Dunkelblau) steht in Commit ad8119a; ihre
-Bilder liegen noch unbenutzt in `public/blackice`. Nichts davon ungefragt
-zurückholen.
+Vorlage ist der von Bobbo freigegebene Entwurf in `D:\Lunar events
+alternative` (Attrappe mit erfundenen Daten: nur die Optik übernehmen). Die
+Fassung davor (Violett und Gold, Eisblock, `EisHero`, `Gletscherspalte`,
+`EisBruch`, `EisSchrift`) steht in Commit db95b94; ihre Bauteile liegen
+unbenutzt im Code. Nichts davon ungefragt zurückholen.
 
-- **Ein Motiv: der Eisblock mit gefrorener Sichel** (`<Eisblock />`, Bild von
-  Bobbo in `assets/blackice/eisblock-quelle.webp`). Nur im Hero der
-  Startseite (`EisHero`), auf der Eventseite, solange es kein Eventfoto gibt,
-  und auf den Teilen-Bildern. `python scripts/eisblock.py` stellt ihn frei und
-  erzeugt auch die Füllung der Schrift und das Logo.
-- **Farben:** fast schwarzes Violett (`--nacht-950` `#050108` bis `-600`
-  `#211335`), Violett als Licht, **Gold (`#e3b75f`) = alles Anklickbare**,
-  Flieder statt Rosa. Kein Türkis, kein Pink, keine harten Schatten. Knöpfe
-  sind Pillen mit leichtem Goldverlauf (Klasse `vereist`). Flächen mit
-  `data-grund="gelb"|"rosa"` sind hier dunkle Karten.
-- **Literale Farben** stehen in `EIS_FARBEN` (look.ts: Mails, Teilen-Bilder,
-  Stripe über `inEisFarben()`), `PASS_FARBEN` (Wallet) und
-  `scripts/eisblock.py`. Wer ein Token ändert, zieht sie dort mit. Google
-  Wallet übernimmt die Farbe nur bei neuen Event-Klassen.
-- **Schrift: Unbounded, wie überall.** Bebas Neue war vom 18. auf den 19.12.
-  drin und flog raus (siehe Regel unter „Gestaltung“). `<EisSchrift text=… />`
-  zeichnet „BLACK ICE“ als SVG in Unbounded 900, gefüllt mit
-  `eis-schrift.webp`. `--font-body` und `--font-akzent` zeigen hier auch auf
-  Unbounded, mit kleineren Stufen, weil sie breiter läuft (tokens.css).
-  Eingabefelder bleiben bei 16 px, sonst zoomt das iPhone. Neue Flächen bei
-  320 px prüfen. Ausnahmen: Stripe-Formular, Mails, Teilen-Bilder. Das Bild ist fertig gefärbt, damit das Handy keine
-  Mischmodi rechnet.
-- **Ticketknopf im Lunar-Gelb** `#ffe14a` statt Gold (Wunsch Bobbo 18.12.),
-  nur die Farbe, Form und Schrift wie die anderen. `<Knopf ticket>` bzw.
-  Klasse `lunar-knopf` (globals.css), an allen Knöpfen zum Ticketkauf und
-  „Tickets“ in der Kopfzeile. Alle anderen Knöpfe bleiben gold.
-- **Logo** violett-gold, ohne Sterne: von Bobbo am 18.12. geliefert
-  (`assets/logo/lunar-blackice-quelle.webp`), nur freigestellt. Daraus
-  `public/logo/*-blackice.png` (`eisblock.py`, im Slogan-Logo mit derselben
-  Sichel) sowie Browser-Symbol und Wallet-Bilder in `public/wallet/blackice`
-  (`wallet_bilder.py`, danach ausführen).
-- **`TicketLeiste`**: feste Leiste unten auf dem Handy (bis 900 px) mit
-  „ab“-Preis und Knopf, auf Start- und Eventseite. Sie verschwindet, sobald
-  die Ticketauswahl zu sehen ist, und liegt unter dem Cookie-Banner. Solange
-  es sie gibt, fehlt „Tickets“ in der Kopfzeile.
-- Im Black-Ice-Look aus: Laufband, Sterne und Cosmos-Deko, Sticker (außer
-  „Ausverkauft“), Countdown auf der Startseite. Eventkarten ohne Foto zeigen
-  die Sichel mit Verlauf violett-gold.
-- **Eingeschaltet** durch `<BlackIceLook />` im Layout: setzt
-  `data-thema="blackice"`, außer auf Personal-Pfaden und `/crew`.
-- **Teaser:** `LOCH_LOOK` in `pause.ts` wählt das Loch (`SchwarzesLochEis`).
-- **Ideenliste Black Ice (16.12.2026, „alles nach und nach“).** Bobbo hat
-  für Black Ice **Countdown und Scroll-Effekt ausdrücklich erlaubt**, obwohl
-  das Briefing beides ausschließt („keine Countdown-Uhren“, „Dauerbewegung“);
-  beides mit einfacher Fassung für schwache Handys und „Bewegung
-  reduzieren“. Gebaut:
-  - **`EisCountdown`**: seit 18.12. schlicht und nur noch auf der Eventseite, zählt bis zum echten Beginn
-    des Events (nie bis zu einem Verkaufsende). Nach Beginn weg. Nur mit `istBlackIce`.
-  - **`EisBruch`** (in `BlackIceLook`): Alles mit `data-eisbruch` bricht beim
-    Antippen 240 ms lang (feine Risse vom Tippunkt aus, `eisRisse()`, Scherben fliegen, Android vibriert,
-    iPhone kann das nicht), dann läuft der Klick normal weiter. Gesetzt an
-    „Tickets“ in der Kopfzeile (die klebt oben, ist also immer sichtbar),
-    „Tickets sichern“ und „Tickets kaufen“. Bei „Bewegung reduzieren“ und
-    Klicks mit Zusatztaste nichts.
-  - **Eisleiste**: die Verkaufsleiste der Ticketauswahl, violett
-    nach gold, wächst beim Laden. Erst ab 70 % wie bisher (`LEISTE_AB`,
-    bestätigt 16.12.), und sie nennt **keinen Preis der nächsten Phase** mehr
-    („Danach Standard“, `fomoDanachEis`). Im Standard-Look bleibt alles alt.
-  - **`Gletscherspalte`** („INTO THE ICE.“, Startseite, zwischen Hero und
-    Eventkarten). **Seit 17.12. einfach** (Wunsch Bobbo: „auf dem Handy
-    brutal laggy“, „nur eine simple Scroll-Animation, wo die Eisblöcke
-    reinfaden, ohne dass etwas splittert“): ein normaler Abschnitt mit Titel
-    und einem Raster aus Eisblöcken, jeder blendet beim Scrollen einmal ein
-    (Deckkraft und 32 px von unten, leicht versetzt). Kein Kleben, keine
-    Risse, keine Scherben, keine Unschärfe dahinter. Die Fassung mit
-    zerspringender Eisdecke steht in Commit d113863. Reihen seit 19.12.:
-    Eventfoto, Datum, Dresscode; **die DJs immer zusammen in einer Reihe, auch
-    am Handy** (Wunsch Bobbo); Fotos und Clips (drei je Reihe, am Handy zwei);
-    Tickets (Knopf mit `data-eisbruch`). Nur Karten mit echten Daten.
-    - **DJs** kommen aus `events.lineup`. **„?“ ist ein Platzhalter**
-      (`istDjPlatzhalter` in `typen.ts`): Rahmen „DJ 1“, großes Fragezeichen,
-      „Name folgt“; auf der Eventseite „???“ (vorgelesen „Name folgt“).
-      Drei DJs, Namen offen: lineup `{?,?,?}`.
-    - **Fotos und Clips** liegen im öffentlichen Speicher `events/spalte/`,
-      ohne Tabelle (`src/lib/spalte-medien.ts`, fünf Minuten gemerkt, also
-      ohne Deploy). Hochladen: `node scripts/spalte-medien.mjs hoch
-      <datei…> [--dj n]` (verkleinert, Clips stumm, höchstens 15 s, mit
-      Standbild, Metadaten entfernt), dazu `liste` und `weg <name>`.
-      `dj-<n>.*` gehört in den Rahmen von DJ n. Höchstens sechs Rahmen; bei
-      mehr Medien wechseln sie im Rahmen alle 4,2 s. Nur Bilder, mit denen
-      die Gäste darauf einverstanden sind. Lokal ohne Speicher:
-      `public/spalte-test/` (ignoriert, nur in der Entwicklung).
-    - **Gemessen** (Chrome ohne Fenster über das DevTools-Protokoll, echte
-      Grafikkarte, Handy 390 px mit vierfach gedrosselter CPU): ohne Medien,
-      wie live am 17.12., durchgehend 60 Bilder pro Sekunde ohne ein langes
-      Bild. Drei Dinge waren dafür nötig: **Blöcke warten mit Deckkraft
-      0,01** statt 0, sonst malt der Browser jeden erst beim Einblenden
-      (mit Fotos ruckelte genau das). **Ein Clip ist bis zu seinem ersten
-      Bild ganz aus dem Aufbau** (`display: none`, davor das Standbild als
-      normales Bild): Schon ein unsichtbares Video-Element über einem Bild
-      kostete lange Bilder. **Es läuft höchstens ein Clip**, der am meisten zu
-      sehen ist, erst nach dem Einblenden und erst, wenn das Scrollen 280 ms
-      ruht; zwei Clips gleichzeitig halbierten die Bildrate. Das Anhalten
-      eines Clips kostete in diesem Chrome unter Windows noch ein langes
-      Bild; mit echten Clips am Handy nachprüfen.
-    - Bei „Bewegung reduzieren“ steht alles still da, im Datensparmodus
-      laufen keine Clips. Ohne Skript ist alles sichtbar (`data-bereit`).
-    - Bildzeiten aus dem verborgenen Vorschaufenster taugen nicht
-      (Hintergrundseite). Die Seite hat `scroll-behavior: smooth`, vor
-      `scrollTo` auf `auto` stellen, sonst stimmen die Positionen nicht.
+- **Nur Off-White mit Papierkörnung (`#e8e8e8`) und Schwarz (`#050505`)**,
+  Grau nur für Nebentexte. Kein Violett, kein Gold, kein Gelb, keine runden
+  Ecken, keine weichen Schatten. Linien 3 px, Knöpfe mit zwei schrägen Ecken
+  (`--schnitt-klein`). Flächen über `data-grund` (`dunkel` = Schwarz,
+  `papier` = Off-White), nie mit festen Farben im Bauteil.
+- **Monogramm** (`<Monogramm />` in einer Fläche `mit-monogramm`) nur auf
+  großen schwarzen Flächen. Text darauf bekommt `freigestellt`.
+- **Schrift: Unbounded, auch Fließtext.** Große Titel sind Unbounded als
+  Umrisse, auf die Breite gezogen (`FlyerSchrift`, `SeitenTitel`,
+  `flyer/schrift.ts`; Umrisse aus `scripts/flyer_glyphen.py`). Fehlt ein
+  Zeichen, steht dort normaler Text. Seitentitel stehen in `flyer.seite.*`,
+  `|` trennt die Zeilen. Eingabefelder bleiben bei 16 px (iPhone-Zoom). Neue
+  Flächen bei 320 px prüfen, Unbounded ist breit.
+- **Der Eiswürfel** (`flyer/eis/wuerfel.js`, WebGL2, ohne Paket) friert einen
+  Buchstaben des Titels ein: ein C, sonst einen passenden aus der Mitte. Der
+  Titel steht ohne JavaScript und ohne WebGL vollständig da. **Immer nur ein
+  Würfel je Seite**, beim Verlassen `destroy()`.
+- **Kaufblatt** (`Eisbuehne`): Der Ticket-Knopf (`TicketKnopf`,
+  `data-kaufen`) öffnet es nur im freien Verkauf und bleibt darunter ein
+  echter Link auf `/events/<slug>#tickets`. Den Weg zur Kasse baut
+  `checkoutZiel()` (`src/lib/checkout-ziel.ts`) für Kaufblatt und
+  Ticketauswahl gleich, samt `code` und `promo`.
+- **Kasse:** links (am Handy oben) das Ticket mit dem Namen, den der Gast
+  tippt (`TicketBuehne`), ohne Code. Das Eis reißt mit jedem Schritt weiter
+  und **bricht erst auf der Bestätigungsseite und nur bei bezahlter
+  Bestellung**, nie bei offener Zahlung oder Überweisung.
+- **Tickets** (`FlyerTicketKarte`) liegen in einer `TicketFlaeche` auf
+  Schwarz. Der QR-Code steht dunkel auf Weiß, nichts liegt darüber.
+  „In den Kalender“ (`KalenderKnopf`) macht eine .ics im Browser.
+- **Verborgene Preise** gehen als „???“ schon vom Server heraus, auch
+  „Danach …“ gibt es nur bei sichtbarem Preis.
+- **Literale Farben** stehen in `EIS_FARBEN` und `PAPIER_FARBEN` (look.ts:
+  Mails, Teilen-Bilder, Stripe), `PASS_FARBEN` (Wallet) und
+  `scripts/wallet_bilder.py`. Google Wallet übernimmt Farbe und Logo nur bei
+  neuen Event-Klassen.
+- **Logo:** Töne `farbig` (schwarz, gestapelt), `zeile` (schwarz, eine Zeile),
+  `hell` (auf Schwarz); `partner` behält das alte für `/partner`.
+- **DJs** kommen aus `events.lineup`, **immer zusammen in einer Reihe, auch
+  am Handy** (Wunsch Bobbo). „?“ ist ein Platzhalter (`istDjPlatzhalter`):
+  „???“ und „Name folgt“.
+- **Fotos und Clips** liegen im öffentlichen Speicher `events/spalte/`, ohne
+  Tabelle (`src/lib/spalte-medien.ts`, fünf Minuten gemerkt, also ohne
+  Deploy). Hochladen: `node scripts/spalte-medien.mjs hoch <datei…> [--dj n]`,
+  dazu `liste` und `weg <name>`. Nur Bilder, mit denen die Gäste darauf
+  einverstanden sind. Lokal: `public/spalte-test/` (ignoriert).
+- Bei „Bewegung reduzieren“ steht alles still. Animiert werden nur
+  `transform` und `opacity`.
+- **`[...rest]/page.tsx`** fängt unbekannte Adressen ab, sonst zeigt Next
+  seine eigene nackte 404.
+- **Teaser:** `LOCH_LOOK` in `pause.ts` wählt das Loch (`SchwarzesLochEis`);
+  er ist noch im alten Black-Ice-Look und aus.
+- **Zum Gestalten ohne Live-Datenbank:** Dev-Server mit leeren
+  `NEXT_PUBLIC_SUPABASE_*` starten, dann gilt `beispieldaten.ts` (mit einem
+  Event je Zustand). Vorher `/api/status` ansehen.
 
 ### „See you next year“ — die Seite hinter dem schwarzen Loch (29.11. bis 16.12.2026)
 

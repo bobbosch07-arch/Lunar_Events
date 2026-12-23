@@ -316,6 +316,10 @@
 :global(:root:has([data-thema="blackice"])) .balken {
   background: var(--grund-3);
 }
+:global(:root:has([data-thema="blackice"])) .balken {
+  /* Die letzte Marke sitzt auf dem Ende, nicht daneben */
+  margin-right: 9px;
+}
 :global(:root:has([data-thema="blackice"])) .marke {
   border-radius: 0;
   background: var(--auf-grund-2);

@@ -95,6 +95,7 @@ export const BEISPIEL_EVENTS: Veranstaltung[] = [
     lineup: ["?", "?", "?"],
     streichpreis_cent: 1600,
     featured: true,
+    fastlane: { preis_cent: 599, rest: 40, beschreibung: null },
   },
   {
     ...FALL,
