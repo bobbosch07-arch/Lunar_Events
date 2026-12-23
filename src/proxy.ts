@@ -2,6 +2,7 @@ import createMiddleware from "next-intl/middleware";
 import { createServerClient } from "@supabase/ssr";
 import { NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
+import { COUNTDOWN_PFAD, hinterDemCountdown } from "./lib/countdown";
 import { hinterDemLoch, LOCH_PFAD } from "./lib/pause";
 import { SUPABASE_URL, SUPABASE_OEFFENTLICH } from "./lib/supabase/umgebung";
 
@@ -23,10 +24,20 @@ export default async function proxy(eingang: NextRequest) {
   // „See you next year“ (pause.ts): Öffentliche Seiten zeigen das schwarze
   // Loch. Umgeschrieben, nicht umgeleitet — die Adresse im Browser bleibt,
   // und nach dem Abschalten führt jeder alte Link wieder dorthin.
+  // Der Countdown (countdown.ts) geht denselben Weg. Dort bleiben POSTs
+  // unberührt: Das sind Server-Aktionen, und wer beim Start der Sperre schon
+  // in der Kasse steht, soll zu Ende zahlen können.
   let anfrage = eingang;
-  if (hinterDemLoch(eingang.nextUrl.pathname)) {
+  const lesen = eingang.method === "GET" || eingang.method === "HEAD";
+  const sperre =
+    lesen && hinterDemCountdown(eingang.nextUrl.pathname)
+      ? COUNTDOWN_PFAD
+      : hinterDemLoch(eingang.nextUrl.pathname)
+        ? LOCH_PFAD
+        : null;
+  if (sperre) {
     const ziel = eingang.nextUrl.clone();
-    ziel.pathname = (/^\/en(?:\/|$)/.test(eingang.nextUrl.pathname) ? "/en" : "") + LOCH_PFAD;
+    ziel.pathname = (/^\/en(?:\/|$)/.test(eingang.nextUrl.pathname) ? "/en" : "") + sperre;
     anfrage = new NextRequest(ziel, eingang);
   }
 

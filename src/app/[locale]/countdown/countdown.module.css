@@ -1,0 +1,183 @@
+/* Ein Bildschirm, kein Scrollen: Uhr oben, der Würfel hängt hinein. */
+.buehne {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  min-height: 100svh;
+  padding: 14px var(--rand-seite) 16px;
+  overflow: hidden;
+  color: var(--auf-grund);
+}
+.logo {
+  display: grid;
+}
+.huelle {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  padding-top: 16px;
+}
+.uhr {
+  --hoch: clamp(84px, 18svh, 170px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+.gruppe {
+  position: relative;
+}
+/* Doppelpunkt aus zwei Klötzen, mittig in der Lücke */
+.gruppe + .gruppe::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  bottom: 0;
+  width: max(8px, calc(var(--hoch) * 0.07));
+  height: var(--hoch);
+  translate: -50% 0;
+  background:
+    linear-gradient(currentColor 0 0) 0 30% / 100% 13% no-repeat,
+    linear-gradient(currentColor 0 0) 0 74% / 100% 13% no-repeat;
+}
+.gruppe > span {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.ziffern {
+  display: flex;
+  gap: 4px;
+  height: var(--hoch);
+}
+.ziffern svg {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  fill: currentColor;
+}
+/* Der Würfel füllt nur gut vier Fünftel seiner Fläche, deshalb darf sie
+   über die Ränder und in die Ziffern ragen. */
+.wuerfel {
+  --seite: min(98vw, 50svh);
+  position: relative;
+  justify-self: center;
+  align-self: center;
+  width: var(--seite);
+  margin: -1svh calc(-1 * var(--rand-seite)) -1svh;
+  aspect-ratio: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.wuerfel svg {
+  position: absolute;
+  inset: 24%;
+  width: 52%;
+  height: 52%;
+  fill: currentColor;
+}
+.wuerfel[data-gefroren] svg {
+  visibility: hidden;
+}
+.eis {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.text {
+  display: grid;
+  gap: 12px;
+}
+.text .satz {
+  width: 100%;
+}
+.text .satz svg {
+  height: clamp(40px, 7svh, 64px);
+  animation: none;
+}
+.wann {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.rand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-top: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--auf-grund-2);
+}
+.rand a {
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+}
+.rand a:hover {
+  color: var(--auf-grund);
+}
+
+/* Breit oder quer: Würfel links, Zeit und Satz rechts */
+@media (min-width: 900px), (orientation: landscape) and (max-height: 500px) {
+  .buehne {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto auto 1fr auto;
+    column-gap: 3vw;
+  }
+  .huelle {
+    display: contents;
+  }
+  .logo {
+    grid-area: 1 / 1 / auto / span 2;
+  }
+  .uhr {
+    --hoch: clamp(90px, 28svh, 300px);
+    grid-area: 3 / 2;
+  }
+  .wuerfel {
+    --seite: min(45vw, 88svh);
+    grid-area: 1 / 1 / -1 / 1;
+    margin: 0;
+  }
+  .text {
+    grid-area: 4 / 2;
+    margin-top: 28px;
+  }
+  .text .satz svg {
+    height: clamp(40px, 11svh, 110px);
+  }
+  .rand {
+    grid-area: 6 / 2;
+    z-index: 2;
+  }
+}
+@media (min-width: 900px) {
+  .gruppe > span,
+  .rand {
+    font-size: 0.85rem;
+  }
+  .wann {
+    font-size: 1.2rem;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .uhr {
+    --hoch: 30svh;
+  }
+  .wuerfel {
+    --seite: min(43vw, 84svh);
+    translate: 0 5svh;
+  }
+  .text {
+    margin-top: 12px;
+    gap: 8px;
+  }
+}

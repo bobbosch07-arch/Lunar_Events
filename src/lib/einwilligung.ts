@@ -16,6 +16,7 @@
  * Kein "use client": Geteilt zwischen Banner, Messung und Datenschutzseite.
  */
 
+import { hinterDemCountdown } from "./countdown";
 import { hinterDemLoch } from "./pause";
 
 export type Kategorie = "statistik" | "marketing";
@@ -111,7 +112,7 @@ const INTERN = /^\/(?:en\/)?(?:backoffice|kasse|einlass|crew|garderobe|plan|styl
 export function istInternerPfad(pfad: string): boolean {
   // Hinter dem schwarzen Loch (pause.ts) kein Banner: Es zerstörte die
   // Stimmung, und gezählt wird dort ohnehin nichts.
-  return INTERN.test(pfad) || hinterDemLoch(pfad);
+  return INTERN.test(pfad) || hinterDemLoch(pfad) || hinterDemCountdown(pfad);
 }
 
 /**

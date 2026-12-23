@@ -706,5 +706,18 @@
       "nichtGefunden": "WRONG|DOOR",
       "fehler": "LIGHTS|OUT"
     }
+  },
+  "countdown": {
+    "titel": "The ice breaks at 12",
+    "zeilen": "THE ICE BREAKS AT 12",
+    "wann": "The site opens {datum} at {zeit}.",
+    "std": "Hrs",
+    "min": "Min",
+    "sek": "Sec",
+    "tickets": "My tickets",
+    "impressum": "Legal notice",
+    "datenschutz": "Privacy",
+    "agb": "Terms",
+    "rechtliches": "Legal"
   }
 }

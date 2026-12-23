@@ -706,5 +706,18 @@
       "nichtGefunden": "FALSCHE|TÜR",
       "fehler": "KURZ|DUNKEL"
     }
+  },
+  "countdown": {
+    "titel": "Um 12 bricht das Eis",
+    "zeilen": "UM 12 BRICHT DAS EIS",
+    "wann": "Die Seite öffnet am {datum}, um {zeit} Uhr.",
+    "std": "Std",
+    "min": "Min",
+    "sek": "Sek",
+    "tickets": "Meine Tickets",
+    "impressum": "Impressum",
+    "datenschutz": "Datenschutz",
+    "agb": "AGB",
+    "rechtliches": "Rechtliches"
   }
 }

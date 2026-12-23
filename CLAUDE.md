@@ -239,6 +239,17 @@ unbenutzt im Code. Nichts davon ungefragt zurückholen.
   `NEXT_PUBLIC_SUPABASE_*` starten, dann gilt `beispieldaten.ts` (mit einem
   Event je Zustand). Vorher `/api/status` ansehen.
 
+### Countdown-Sperre (`src/lib/countdown.ts`, 23.12.2026)
+
+Bis `COUNTDOWN_BIS` zeigt jede öffentliche Seite nur `/countdown`: großer
+Eiswürfel mit der Sichel, Uhr, „Um 12 bricht das Eis“. Danach **öffnet die
+Seite von selbst**, ohne Deploy; im offenen Fenster zerspringt das Eis und
+sie lädt neu. Neuer Countdown: Zeitpunkt (mit Zeitzone) eintragen und
+deployen, sofort öffnen: `null`. Derselbe Weg im Proxy wie beim Loch, aber nur
+für GET, damit eine laufende Kasse zu Ende zahlen kann. **Solange er läuft,
+wird online nichts verkauft.** Offen bleiben Tickets, Bestätigungsseite,
+Warteliste-Links, Personal, Abmeldelinks und Pflichtseiten (`OFFEN`).
+
 ### „See you next year“ — die Seite hinter dem schwarzen Loch (29.11. bis 16.12.2026)
 
 **Seit 16.12.2026 aus** (`SCHWARZES_LOCH = false`, Wunsch Bobbo, damit Niklas
