@@ -8,6 +8,7 @@ import { preisText } from "@/lib/format";
 import { zaehle } from "../Zaehler";
 import { Knopf } from "../Knopf";
 import type { Eis } from "./eis/wuerfel";
+import { lamellenOffen } from "./Lamellen";
 import { Monogramm } from "./Monogramm";
 import { eisBuchstabe } from "./schrift";
 import {
@@ -132,7 +133,7 @@ export function Eisbuehne({
       delete titel.dataset.gefroren;
     };
 
-    void import("./eis/wuerfel").then(({ createIce }) => {
+    void Promise.all([import("./eis/wuerfel"), lamellenOffen()]).then(([{ createIce }]) => {
       if (weg) return;
       const c = document.createElement("canvas");
       document.querySelector("[data-eisplatz]")?.append(c);
@@ -155,14 +156,53 @@ export function Eisbuehne({
     });
     titel.addEventListener("animationend", neuMalen);
 
-    // Aufs Eis tippen: Es reißt. Ganz bricht es erst nach dem Kauf.
+    // Antippen: Es reißt. Halten: Es reißt weiter, bis es platzt, dann geht
+    // das Kaufblatt auf (24.12.2026). Höchstens drei Blitze in der Sekunde.
     let tipp: { x: number; y: number; t: number } | null = null;
-    const runter = (e: PointerEvent) => {
-      tipp = { x: e.clientX, y: e.clientY, t: e.timeStamp };
-    };
-    const hoch = (e: PointerEvent) => {
+    let halten = 0;
+    let danach = 0;
+    const platzt = () => {
       const s = eis.current;
-      if (!tipp || !s || Math.hypot(e.clientX - tipp.x, e.clientY - tipp.y) > 10 || e.timeStamp - tipp.t > 500) return;
+      if (!s) return;
+      navigator.vibrate?.([30, 50, 80]);
+      s.shatter();
+      const knopf = document.querySelector<HTMLElement>("[data-flyer-hero] [data-kaufen]");
+      danach = window.setTimeout(
+        () => {
+          eis.current?.freeze();
+          knopf?.click();
+        },
+        ruhig() ? 0 : knopf ? 620 : 1300,
+      );
+    };
+    const reissen = () => {
+      const s = eis.current;
+      if (!s?.frozen) return;
+      tipp = null; // ab jetzt ist es Halten, kein Tippen
+      if (s.level > 0.85) {
+        platzt();
+        return;
+      }
+      navigator.vibrate?.(18);
+      s.crack(Math.min(1, s.level + 0.32));
+      halten = window.setTimeout(reissen, 360);
+    };
+    const lassen = () => window.clearTimeout(halten);
+    const wandert = (e: PointerEvent) => {
+      if (tipp && Math.hypot(e.clientX - tipp.x, e.clientY - tipp.y) > 10) lassen();
+    };
+    const runter = (e: PointerEvent) => {
+      if (e.button !== 0 || !e.isPrimary) return;
+      tipp = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+      lassen();
+      halten = window.setTimeout(reissen, 260);
+    };
+    // Sonst öffnet Android beim langen Drücken sein Menü
+    const keinMenue = (e: Event) => e.preventDefault();
+    const hoch = (e: PointerEvent) => {
+      lassen();
+      const s = eis.current;
+      if (!tipp || !s?.frozen || Math.hypot(e.clientX - tipp.x, e.clientY - tipp.y) > 10 || e.timeStamp - tipp.t > 500) return;
       if (s.level > 0.6) {
         document.querySelector<HTMLElement>("[data-flyer-hero] [data-kaufen]")?.click();
         return;
@@ -172,12 +212,22 @@ export function Eisbuehne({
     };
     stelle.addEventListener("pointerdown", runter);
     stelle.addEventListener("pointerup", hoch);
+    stelle.addEventListener("pointermove", wandert);
+    stelle.addEventListener("pointercancel", lassen);
+    stelle.addEventListener("pointerleave", lassen);
+    stelle.addEventListener("contextmenu", keinMenue);
     return () => {
       weg = true;
+      lassen();
+      window.clearTimeout(danach);
       aus();
       titel.removeEventListener("animationend", neuMalen);
       stelle.removeEventListener("pointerdown", runter);
       stelle.removeEventListener("pointerup", hoch);
+      stelle.removeEventListener("pointermove", wandert);
+      stelle.removeEventListener("pointercancel", lassen);
+      stelle.removeEventListener("pointerleave", lassen);
+      stelle.removeEventListener("contextmenu", keinMenue);
     };
   }, [schluessel, inDenTitel, maleTicket]);
 

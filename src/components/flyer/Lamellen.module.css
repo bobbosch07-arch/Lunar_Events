@@ -1,0 +1,30 @@
+.lamellen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-meldung);
+  display: grid;
+  grid-auto-rows: 1fr;
+  pointer-events: none;
+}
+.lamellen i {
+  display: block;
+  /* Überlappt um einen Pixel, sonst blitzt es zwischen den Lamellen durch */
+  margin-bottom: -1px;
+  background: var(--schwarz);
+  transform-origin: 50% 0;
+  animation: zu 220ms var(--ease-aus) both;
+}
+.lamellen[data-stand="auf"] i {
+  transform-origin: 50% 100%;
+  animation: auf 300ms var(--ease-aus) both;
+}
+@keyframes zu {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes auf {
+  to {
+    transform: scaleY(0);
+  }
+}

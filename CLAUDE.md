@@ -199,6 +199,17 @@ unbenutzt im Code. Nichts davon ungefragt zurückholen.
   Buchstaben des Titels ein: ein C, sonst einen passenden aus der Mitte. Der
   Titel steht ohne JavaScript und ohne WebGL vollständig da. **Immer nur ein
   Würfel je Seite**, beim Verlassen `destroy()`.
+- **Eis halten** (24.12.2026): Wer den Würfel im Titel gedrückt hält, lässt
+  ihn reißen, bis er platzt, dann öffnet das Kaufblatt. Höchstens drei Blitze
+  je Sekunde. Der Hinweis „Halt das Eis fest“ steht nur, wenn der Würfel da ist
+  und frei verkauft wird.
+- **DJ-Namen** (`DjName`) entschlüsseln sich beim Scrollen, „???“ rattert
+  wiederholt. Der Zeichenvorrat ist bewusst so gewählt, dass zufällig keine
+  Wörter oder heiklen Kürzel entstehen: nicht erweitern.
+- **Lamellen** (`Lamellen`, im Layout) nur zwischen Start-, Termin- und
+  Eventseiten. Sie halten nie einen Link auf; der Würfel wartet auf
+  `lamellenOffen()`, sonst blockiert sein Anlaufen das Öffnen.
+- **Fotowelle** (`FlyerMedien`): reines CSS mit `animation-timeline: view()`.
 - **Kaufblatt** (`Eisbuehne`): Der Ticket-Knopf (`TicketKnopf`,
   `data-kaufen`) öffnet es nur im freien Verkauf und bleibt darunter ein
   echter Link auf `/events/<slug>#tickets`. Den Weg zur Kasse baut

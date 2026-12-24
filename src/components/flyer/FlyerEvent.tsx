@@ -9,6 +9,7 @@ import { istDjPlatzhalter, sichtbaresBild, type Phase, type Veranstaltung, type 
 import { Knopf } from "../Knopf";
 import { Streichpreis } from "../Streichpreis";
 import { TicketLeiste } from "../TicketLeiste";
+import { DjName } from "./DjName";
 import { Eisbuehne } from "./Eisbuehne";
 import { FlyerFragen } from "./FlyerFragen";
 import { FlyerMedien } from "./FlyerMedien";
@@ -62,13 +63,14 @@ export async function FlyerEvent({
   const bild = sichtbaresBild(event);
   const schluss = v.vergangen ? t("bisBald").split("|") : schlussZeilen(event.beginn, t);
 
-  const wo = (
+  const wo = (hinweis: boolean) => (
     <p className={css.wo}>
       <span>{event.ort.name}</span> <span>{event.ort.stadt}</span>
+      {hinweis ? <span className={css.halten} aria-hidden="true">{t("eisHalten")}</span> : null}
     </p>
   );
   const wann = (
-    <p className={css.wann} data-lang={v.zeiten.ab.length > 10 ? "" : undefined}>
+    <p className={css.wann} data-lang={v.zeiten.ab.length > 9 ? "" : undefined}>
       <span>{v.zeiten.tag}</span> <span>{v.zeiten.ab}</span>
     </p>
   );
@@ -120,7 +122,7 @@ export async function FlyerEvent({
         </h1>
         <div className={css.eisplatz} data-eisplatz="" aria-hidden="true" />
         <div className={css.angebot}>
-          {wo}
+          {wo(v.frei && masse !== null)}
           {wann}
           {v.knopf ? <TicketKnopf text={v.knopf} href={ziel} className={css.pass} data-messen={messen} data-kaufknopf="" {...zumEis} /> : null}
           <p className={css.danach}>
@@ -226,10 +228,8 @@ export async function FlyerEvent({
                       </span>
                     ) : null}
                     <span className="nur-sr">{offen ? t("djFolgt") : name}</span>
-                    {offen ? (
-                      <FlyerZeile text="???" className={css.djName} />
-                    ) : kannSetzen(name) && name.length <= 12 ? (
-                      <FlyerZeile text={name} className={css.djName} />
+                    {offen || (kannSetzen(name) && name.length <= 12) ? (
+                      <DjName text={offen ? "???" : name} offen={offen} nr={i} />
                     ) : (
                       <b className={css.djText} aria-hidden="true">{name}</b>
                     )}
@@ -294,7 +294,7 @@ export async function FlyerEvent({
           <Monogramm />
           <FlyerSchrift zeilen={schluss} />
           <div className={`${css.angebot} ${css.schluss}`}>
-            {wo}
+            {wo(false)}
             {wann}
             {v.knopf ? <TicketKnopf text={v.knopf} href={ziel} className={css.pass} data-messen={messen} data-kaufknopf="" {...zumEis} /> : null}
           </div>

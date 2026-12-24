@@ -46,6 +46,9 @@
   aspect-ratio: 1;
   translate: -50% -50%;
   touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 .titel[data-gefroren] .wuerfel {
   cursor: pointer;
@@ -80,6 +83,18 @@
 .wann span {
   display: block;
 }
+/* Nur, wenn der Würfel wirklich steht */
+.wo .halten {
+  margin-top: 5px;
+  font-size: 0.66rem;
+  font-weight: 500;
+  text-transform: none;
+  color: var(--auf-grund-2);
+  visibility: hidden;
+}
+.hero:has([data-gefroren]) .halten {
+  visibility: visible;
+}
 .wann {
   font-weight: 800;
   font-size: min(8vw, 3.4rem);
@@ -89,7 +104,7 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
-/* „Ab 22:30 Uhr“ ist länger als „Ab 22 Uhr“ */
+/* „Ab 22:30 Uhr“ und „From 22:00“ sind länger als „Ab 22 Uhr“ */
 .wann[data-lang] {
   zoom: 0.82;
 }
@@ -292,7 +307,7 @@
 }
 .fakten > div {
   display: grid;
-  grid-template-columns: 92px 1fr;
+  grid-template-columns: 112px 1fr;
   gap: 12px;
   padding: 16px 0;
   border-top: 3px solid var(--linie);
@@ -541,7 +556,7 @@
     column-gap: 40px;
   }
   .fakten > div {
-    grid-template-columns: 130px 1fr;
+    grid-template-columns: 168px 1fr;
     padding: 24px 0 36px;
   }
   .fakten dd b {

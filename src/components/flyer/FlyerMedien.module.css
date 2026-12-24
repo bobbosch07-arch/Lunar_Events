@@ -31,3 +31,29 @@
     margin-top: 90px;
   }
 }
+/* Welle beim Scrollen: Jedes Bild kippt herein und wieder hinaus, die
+   Spalten gegeneinander. Ohne Unterstützung stehen sie einfach da. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .raster li {
+      --kipp: -14deg;
+      animation: welle linear both;
+      animation-timeline: view();
+    }
+    .raster li:nth-child(even) {
+      --kipp: 14deg;
+    }
+    @keyframes welle {
+      from {
+        transform: perspective(900px) translateY(56px) rotateX(34deg) rotateY(var(--kipp)) scale(0.88);
+      }
+      42%,
+      62% {
+        transform: perspective(900px);
+      }
+      to {
+        transform: perspective(900px) translateY(-32px) rotateX(-22deg) rotateY(var(--kipp)) scale(0.94);
+      }
+    }
+  }
+}

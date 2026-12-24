@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Syne, DM_Sans, Unbounded, Instrument_Serif } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { BlackIceLook } from "@/components/BlackIceLook";
+import { Lamellen } from "@/components/flyer/Lamellen";
 import { istBlackIce } from "@/lib/look";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -109,6 +110,9 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
+      // Ohne das bleibt sanftes Scrollen beim Seitenwechsel an, und die neue
+      // Seite landet unten im Fuß statt oben (24.12.2026)
+      data-scroll-behavior="smooth"
       className={`${unbounded.variable} ${instrumentSerif.variable} ${syne.variable} ${dmSans.variable}`}
     >
       <body>
@@ -120,6 +124,7 @@ export default async function RootLayout({
           <Einwilligung />
           <BlackIceLook />
           {children}
+          <Lamellen />
         </NextIntlClientProvider>
       </body>
     </html>
