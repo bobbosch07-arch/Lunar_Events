@@ -30,13 +30,19 @@ export type VerkaufsDaten = {
   codeRabattCent: number;
   promoter: string | null;
   promoterWeg: string | null;
-  /** Bezahlte Online-Käufe des Events bis einschließlich dieser Bestellung */
+  /** Alle bezahlten Tickets des Events (samt Tür) bis zu dieser Bestellung */
   ticketsInsgesamt: number;
+  /** Kontingent aller Standardphasen, wie in der Event-Übersicht */
+  kontingentInsgesamt: number;
+  /** Nur Online-Käufe */
   umsatzCent: number;
   link: string;
 };
 
 const zeichen = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** „3/30“, ohne Kontingent nur „3“ */
+const stand = (verkauft: number, von: number | null) => (von === null ? `${verkauft}` : `${verkauft}/${von}`);
 
 const PROMOTER_WEG: Record<string, string> = { link: "Link", code: "Code", beides: "Link und Code" };
 
@@ -81,10 +87,11 @@ export function verkaufsText(d: VerkaufsDaten): string {
   }
   zeilen.push("");
   for (const p of d.phasen) {
-    zeilen.push(zeichen(`${p.name}: ${p.verkauft}${p.kontingent === null ? "" : ` von ${p.kontingent}`} verkauft`));
+    zeilen.push(zeichen(`${p.name}: ${stand(p.verkauft, p.kontingent)}`));
   }
   zeilen.push(
-    `Online insgesamt: ${d.ticketsInsgesamt} ${d.ticketsInsgesamt === 1 ? "Ticket" : "Tickets"}, ${preisText(d.umsatzCent)}`,
+    `<b>Gesamt: ${stand(d.ticketsInsgesamt, d.kontingentInsgesamt || null)}</b>`,
+    `Umsatz online: ${preisText(d.umsatzCent)}`,
     `<a href="${d.link}">Bestellung ${zeichen(d.nummer)} ansehen</a>`,
   );
   return zeilen.join("\n");
@@ -183,8 +190,9 @@ export async function meldeVerkauf(bestellungId: string): Promise<void> {
     if (!b) return;
     const bis = (b.bezahlt_am as string | null) ?? new Date().toISOString();
 
-    const [event, positionen, promoter, insgesamt, umsatzCent, weg] = await Promise.all([
+    const [event, alle, positionen, promoter, insgesamt, umsatzCent, weg] = await Promise.all([
       db.from("events").select("titel").eq("id", b.event_id).single(),
+      db.from("phasen").select("kontingent").eq("event_id", b.event_id).eq("art", "standard"),
       db
         .from("bestellpositionen")
         .select("phase_id, phase_name, menge, phase:phasen(kontingent)")
@@ -219,6 +227,7 @@ export async function meldeVerkauf(bestellungId: string): Promise<void> {
       promoter: (promoter?.data?.name as string | undefined) ?? null,
       promoterWeg: b.promoter_weg as string | null,
       ticketsInsgesamt: insgesamt,
+      kontingentInsgesamt: (alle.data ?? []).reduce((s, p) => s + ((p.kontingent as number | null) ?? 0), 0),
       umsatzCent,
       link: `${eigeneAdresse()}/backoffice/bestellungen?suche=${encodeURIComponent(b.nummer as string)}`,
     });
@@ -242,14 +251,13 @@ export async function meldeVerkauf(bestellungId: string): Promise<void> {
   }
 }
 
-/** Gültige Tickets aus bezahlten Online-Käufen, ohne Tür, Gästeliste und VIP. */
+/** Gültige Tickets aus bezahlten Käufen, online und Tür, ohne Gästeliste und VIP. */
 async function zaehleTickets(eventId: string, bis: string, phaseId?: string): Promise<number> {
   let frage = dienstClient()
     .from("tickets")
     .select("id, bestellung:bestellungen!inner(id)", { count: "exact", head: true })
     .eq("bestellung.event_id", eventId)
     .eq("bestellung.status", "bezahlt")
-    .eq("bestellung.abendkasse", false)
     .lte("bestellung.bezahlt_am", bis)
     .neq("status", "storniert");
   if (phaseId) frage = frage.eq("phase_id", phaseId);
