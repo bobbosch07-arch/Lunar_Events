@@ -1741,6 +1741,18 @@ Dort meldet nur ein **POST** ab (so schicken es Gmail und Apple Mail); ein
 GET leitet auf die Seite mit dem Knopf weiter, damit ein Vorschau-Abruf
 niemanden abmeldet.
 
+## Verkaufsmeldung aufs Handy (Migration 0054, 24.12.2026)
+
+Jeder bezahlte Online-Kauf geht per Telegram-Bot an Bobbo
+(`src/lib/verkaufsmeldung.ts`, aufgerufen in `verschickeTickets`, weil dort
+jeder Bezahlweg vorbeikommt). **Ohne Name und Mailadresse, ohne Abendkasse**
+(entschieden 24.12.): Telegram bekäme sonst Kundendaten, das müsste in die
+Datenschutzerklärung. Genau einmal je Bestellung über `verkauf_gemeldet_am`,
+gesetzt vor dem Senden. Ein Fehler hält weder Verkauf noch Ticketmail auf.
+`TELEGRAM_BOT_TOKEN` und `TELEGRAM_CHAT_ID` (mehrere mit Komma), sonst aus;
+`/api/status` zeigt unter `versand.verkaufsmeldung`, ob Telegram beide
+annimmt. Einrichten: `node scripts/telegram.mjs chats | test`.
+
 ## Umgebungsvariablen
 
 **Beide Namen für den öffentlichen Supabase-Schlüssel werden akzeptiert**

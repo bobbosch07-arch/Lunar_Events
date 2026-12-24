@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { dienstClient, serverClient } from "@/lib/supabase/server";
 import { eigeneAdresse } from "@/lib/stripe";
 import { sendeTickets } from "@/lib/mail";
+import { meldeVerkauf } from "@/lib/verkaufsmeldung";
 import { appleEingerichtet, erzeugeApplePass } from "@/lib/wallet/apple";
 import { ladePassDaten } from "@/lib/wallet/laden";
 
@@ -23,9 +24,16 @@ export type TicketMailErgebnis =
  * versucht es erneut — aber der Kauf gilt trotzdem. Tickets existieren
  * unabhängig davon, ob eine Mail ankommt. Nachschicken lässt es sich im
  * Backoffice unter „Bestellungen" (`sendeTicketMailNach`).
+ *
+ * Hier hängt auch die Verkaufsmeldung aufs Handy, weil jeder Bezahlweg hier
+ * vorbeikommt. Sie hat ihren eigenen Vermerk und scheitert für sich allein.
  */
 export async function verschickeTickets(bestellungId: string): Promise<TicketMailErgebnis> {
-  return schickeTicketMail(bestellungId, false);
+  const [ergebnis] = await Promise.all([
+    schickeTicketMail(bestellungId, false),
+    meldeVerkauf(bestellungId),
+  ]);
+  return ergebnis;
 }
 
 /**

@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { datenbankVerbunden, serverClient } from "@/lib/supabase/server";
 import { gefundeneNamen, verwandteNamen } from "@/lib/supabase/umgebung";
 import { pruefeVersand, versandEingerichtet } from "@/lib/mail";
+import { pruefeVerkaufsmeldung } from "@/lib/verkaufsmeldung";
 import { appleEingerichtet, zertifikatLaeuftAb } from "@/lib/wallet/apple";
 import { googleEingerichtet } from "@/lib/wallet/google";
 
@@ -38,11 +39,12 @@ export async function GET() {
     }
   }
 
-  const [passAblauf, mailPruefung] = await Promise.all([
+  const [passAblauf, mailPruefung, verkaufsmeldung] = await Promise.all([
     appleEingerichtet() ? zertifikatLaeuftAb() : null,
     // Gesetzt heißt nicht angenommen: Bis 01.10.2026 stand hier
     // „mail: true", während der Anbieter jede Mail abwies.
     pruefeVersand(),
+    pruefeVerkaufsmeldung(),
   ]);
 
   function schluesselArt(wert: string | undefined, testPraefix: string) {
@@ -85,6 +87,7 @@ export async function GET() {
             ? "resend"
             : null,
         mailPruefung,
+        verkaufsmeldung,
         appleWallet: appleEingerichtet(),
         appleZertifikatBis: passAblauf ? passAblauf.toISOString() : null,
         googleWallet: googleEingerichtet(),
