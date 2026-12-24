@@ -45,8 +45,8 @@ async function schickeTicketMail(
     .select(
       `id, nummer, status, zugangstoken, mail_gesendet_am, nachbuchung_zu,
        kunde:kunden(email, vorname),
-       event:events(titel, beginn, ort:orte(name, stadt)),
-       tickets(id, code),
+       event:events(slug, titel, beginn, ort:orte(name, stadt)),
+       tickets(id, code, status, gast_name, phase_name, fastlane, erstellt_am),
        garderobe_marken(id)`,
     )
     .eq("id", bestellungId)
@@ -61,6 +61,7 @@ async function schickeTicketMail(
     vorname: string | null;
   } | null;
   const event = bestellung.event as unknown as {
+    slug: string;
     titel: string;
     beginn: string;
     ort: { name: string; stadt: string };
@@ -78,7 +79,23 @@ async function schickeTicketMail(
     minute: "2-digit",
   }).format(new Date(event.beginn));
 
-  const tickets = (bestellung.tickets ?? []) as Array<{ code: string }>;
+  // Stornierte Tickets gehören nicht in die Mail: Ihr QR-Code stünde darin
+  // wie ein gültiger. Reihenfolge wie auf der Ticketseite.
+  const alle = (bestellung.tickets ?? []) as Array<{
+    id: string;
+    code: string;
+    status: string;
+    gast_name: string | null;
+    phase_name: string | null;
+    fastlane: boolean;
+    erstellt_am: string;
+  }>;
+  const tickets = alle
+    .filter((t) => t.status !== "storniert")
+    .sort((a, b) => a.erstellt_am.localeCompare(b.erstellt_am) || a.id.localeCompare(b.id));
+  if (alle.length > 0 && tickets.length === 0) {
+    return { ok: false, grund: "Alle Tickets dieser Bestellung sind storniert." };
+  }
   const marken = ((bestellung.garderobe_marken ?? []) as Array<{ id: string }>).length;
 
   // Nachgebuchte Garderobe (0027) hat keine eigene Ticketseite: Die Marken
@@ -135,6 +152,13 @@ async function schickeTicketMail(
     ticketLink: `${eigeneAdresse()}/tickets/${seitenToken}`,
     paesse,
     garderobe: marken,
+    slug: event.slug,
+    tickets: tickets.map((t) => ({
+      code: t.code,
+      name: t.gast_name,
+      art: t.phase_name ?? "Ticket",
+      fastlane: t.fastlane,
+    })),
   });
 
   if (!geschickt.ok) return geschickt;

@@ -1700,6 +1700,21 @@ nach CommonJS übersetzen, `fetch` abfangen, HTML in einen 390 px breiten
 iframe legen und mit Chrome ohne Fenster aufnehmen (Chrome rechnet sonst
 unter etwa 500 px kein Handy-Layout).
 
+### Ticketmail mit QR-Codes (`src/lib/mail-eis.ts`, 24.12.2026)
+
+Nur in Black Ice und nur für gekaufte Tickets: oben ein drehender Eiswürfel,
+darunter je Person das Ticket mit Name und QR-Code (Wunsch Bobbo).
+Reine Garderobe, Erinnerung, VIP und Gästeliste nehmen weiter `huelle()`.
+- Der Würfel ist `public/mail/eis.gif`, gerechnet von `node
+  scripts/mail_eis.mjs` aus demselben `wuerfel.js` wie auf der Seite.
+- QR und Titel sind PNGs von `/api/mailbild/qr/<code>` und
+  `/api/mailbild/titel/<slug>`, weil Gmail weder SVG noch eingebettete
+  Bilder zeigt. Die QR-Adresse fragt keine Datenbank und nimmt nur Zeichen
+  aus dem Ticketalphabet. Unter `/api`, damit keine Sperre sie verdeckt.
+- Unbounded lädt nur in Apple Mail, sonst Arial.
+- Stornierte Tickets kommen nicht in die Mail. Ein später geänderter Name
+  steht dort nicht, maßgeblich ist der Scanner.
+
 ### Newsletter verschicken (Migration 0039)
 
 Backoffice-Reiter **„Newsletter“**: Kennzahlen (bestätigt, wartet,

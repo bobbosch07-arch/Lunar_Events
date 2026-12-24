@@ -1,4 +1,5 @@
 import { inEisFarben, istBlackIce } from "@/lib/look";
+import { ticketMailEis, type MailTicket } from "./mail-eis";
 import { eigeneAdresse } from "./stripe";
 import { ANGEBOT_STUNDEN } from "./typen";
 
@@ -373,6 +374,9 @@ export type TicketMail = {
    * Marken und keine Tickets — dann heißt die Mail „Garderobe gebucht".
    */
   garderobe?: number;
+  /** Mit Slug und Tickets stehen in Black Ice die QR-Codes in der Mail (mail-eis.ts). */
+  slug?: string;
+  tickets?: MailTicket[];
 };
 
 export async function sendeTickets(daten: TicketMail): Promise<Versandergebnis> {
@@ -394,7 +398,10 @@ export async function sendeTickets(daten: TicketMail): Promise<Versandergebnis> 
         marken > 0 ? `, dazu ${markenText}. Der QR-Code steht auf derselben Seite` : ""
       }.`;
 
-  const html = huelle(`
+  const mitCodes = istBlackIce && daten.slug && daten.tickets?.length;
+  const html = mitCodes
+    ? ticketMailEis({ ...daten, slug: daten.slug!, tickets: daten.tickets! })
+    : huelle(`
 ${kopfBalken(nurGarderobe ? "Garderobe gebucht" : "Tickets sind da")}
 <tr><td style="padding:28px;font-size:15px;line-height:1.7;">
 <p style="margin:0 0 16px;">${anredeHtml}</p>
