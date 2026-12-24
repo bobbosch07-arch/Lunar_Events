@@ -26,13 +26,12 @@
   min-height: 120px;
   display: grid;
   place-items: center;
+  container-type: size;
   padding: 14px 0;
 }
 .ticket {
   position: relative;
-  height: 100%;
-  max-width: 88vw;
-  min-height: 0;
+  height: min(100cqh, 88vw * 1600 / 1080);
   aspect-ratio: 1080 / 1600;
 }
 .ticket canvas {
@@ -198,7 +197,7 @@
     padding: 4dvh 0;
   }
   .ticket {
-    max-width: 50vw;
+    height: min(100cqh, 50vw * 1600 / 1080);
   }
   .blatt {
     position: absolute;

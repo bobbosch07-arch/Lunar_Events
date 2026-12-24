@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { bildUrl } from "@/lib/bilder";
 import { preisText } from "@/lib/format";
 import { versandEingerichtet } from "@/lib/mail";
@@ -98,7 +98,13 @@ export async function FlyerEvent({
   return (
     <>
       <section className={css.hero} aria-labelledby="titel" data-flyer-hero="" data-zeilen={zeilen.length}>
-        <h1 id="titel" className={css.titel} data-flyer-titel="" data-zeilen={zeilen.length}>
+        <h1
+          id="titel"
+          className={css.titel}
+          style={{ "--zeilen": zeilen.length } as CSSProperties}
+          data-flyer-titel=""
+          data-zeilen={zeilen.length}
+        >
           <span className="nur-sr">{event.titel}</span>
           {zeilen.map((z, i) => (
             <FlyerZeile key={i} text={z} eisIndex={i === zeilen.length - 1 ? eis?.index : undefined} />

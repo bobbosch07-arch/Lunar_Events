@@ -26,11 +26,13 @@
 .titel[data-zeilen="1"] {
   max-height: 92vw;
 }
+/* Nicht 100%: Manche Safaris rechnen das gegen den ganzen Titel statt gegen
+   die eigene Zeile, dann läuft „ICE“ über Datum und Knopf (24.12.2026). */
 .titel svg {
   display: block;
   width: 100%;
   max-width: none;
-  height: 100%;
+  height: calc((100cqh - (var(--zeilen) - 1) * 2.3cqh) / var(--zeilen));
   min-height: 0;
   fill: currentColor;
   overflow: visible;
