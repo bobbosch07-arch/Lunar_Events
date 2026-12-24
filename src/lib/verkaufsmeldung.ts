@@ -30,7 +30,7 @@ export type VerkaufsDaten = {
   codeRabattCent: number;
   promoter: string | null;
   promoterWeg: string | null;
-  /** Alle bezahlten Online-Käufe des Events, diese Bestellung eingeschlossen */
+  /** Bezahlte Online-Käufe des Events bis einschließlich dieser Bestellung */
   ticketsInsgesamt: number;
   umsatzCent: number;
   link: string;
@@ -48,6 +48,11 @@ export function verkaufsText(d: VerkaufsDaten): string {
     hour: "2-digit",
     minute: "2-digit",
   }).format(new Date(d.bezahltAm));
+  // Nachgemeldete Käufe sind nicht von heute, dann gehört das Datum dazu
+  const tag = (z: Date) =>
+    new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit" }).format(z);
+  const am = tag(new Date(d.bezahltAm));
+  const wann = am === tag(new Date()) ? `${uhr} Uhr` : `${am} um ${uhr} Uhr`;
   const was =
     tickets > 0
       ? `🎟 ${tickets} ${tickets === 1 ? "Ticket" : "Tickets"} verkauft`
@@ -58,7 +63,7 @@ export function verkaufsText(d: VerkaufsDaten): string {
   const zeilen = [
     `<b>${was}, ${preisText(d.gesamtCent)}</b>`,
     zeichen([d.event, ...d.phasen.map((p) => `${p.menge} × ${p.name}`)].join(", ")),
-    zeichen(`${d.weg}, ${uhr} Uhr`),
+    zeichen(`${d.weg}, ${wann}`),
   ];
   const extras = [
     d.fastlane > 0 ? `${d.fastlane} × Fast Lane` : null,
@@ -176,6 +181,7 @@ export async function meldeVerkauf(bestellungId: string): Promise<void> {
       .maybeSingle();
     if (error) throw new Error(error.message);
     if (!b) return;
+    const bis = (b.bezahlt_am as string | null) ?? new Date().toISOString();
 
     const [event, positionen, promoter, insgesamt, umsatzCent, weg] = await Promise.all([
       db.from("events").select("titel").eq("id", b.event_id).single(),
@@ -184,8 +190,8 @@ export async function meldeVerkauf(bestellungId: string): Promise<void> {
         .select("phase_id, phase_name, menge, phase:phasen(kontingent)")
         .eq("bestellung_id", bestellungId),
       b.promoter_id ? db.from("promoter").select("name").eq("id", b.promoter_id).maybeSingle() : null,
-      zaehleTickets(b.event_id as string),
-      summiereUmsatz(b.event_id as string),
+      zaehleTickets(b.event_id as string, bis),
+      summiereUmsatz(b.event_id as string, bis),
       zahlweg(b.zahlungsart as string | null, b.zahlung_ref as string | null),
     ]);
 
@@ -193,7 +199,7 @@ export async function meldeVerkauf(bestellungId: string): Promise<void> {
       (positionen.data ?? []).map(async (p) => ({
         name: p.phase_name as string,
         menge: p.menge as number,
-        verkauft: await zaehleTickets(b.event_id as string, p.phase_id as string),
+        verkauft: await zaehleTickets(b.event_id as string, bis, p.phase_id as string),
         kontingent: (p.phase as unknown as { kontingent: number | null } | null)?.kontingent ?? null,
       })),
     );
@@ -202,7 +208,7 @@ export async function meldeVerkauf(bestellungId: string): Promise<void> {
       nummer: b.nummer as string,
       gesamtCent: b.gesamt_cent as number,
       weg,
-      bezahltAm: (b.bezahlt_am as string | null) ?? new Date().toISOString(),
+      bezahltAm: bis,
       event: (event.data?.titel as string | undefined) ?? "Event",
       phasen,
       fastlane: b.fastlane_menge as number,
@@ -237,13 +243,14 @@ export async function meldeVerkauf(bestellungId: string): Promise<void> {
 }
 
 /** Gültige Tickets aus bezahlten Online-Käufen, ohne Tür, Gästeliste und VIP. */
-async function zaehleTickets(eventId: string, phaseId?: string): Promise<number> {
+async function zaehleTickets(eventId: string, bis: string, phaseId?: string): Promise<number> {
   let frage = dienstClient()
     .from("tickets")
     .select("id, bestellung:bestellungen!inner(id)", { count: "exact", head: true })
     .eq("bestellung.event_id", eventId)
     .eq("bestellung.status", "bezahlt")
     .eq("bestellung.abendkasse", false)
+    .lte("bestellung.bezahlt_am", bis)
     .neq("status", "storniert");
   if (phaseId) frage = frage.eq("phase_id", phaseId);
   const { count, error } = await frage;
@@ -251,7 +258,7 @@ async function zaehleTickets(eventId: string, phaseId?: string): Promise<number>
   return count ?? 0;
 }
 
-async function summiereUmsatz(eventId: string): Promise<number> {
+async function summiereUmsatz(eventId: string, bis: string): Promise<number> {
   let summe = 0;
   // Die Schnittstelle liefert höchstens 1000 Zeilen auf einmal
   for (let ab = 0; ; ab += 1000) {
@@ -261,6 +268,7 @@ async function summiereUmsatz(eventId: string): Promise<number> {
       .eq("event_id", eventId)
       .eq("status", "bezahlt")
       .eq("abendkasse", false)
+      .lte("bezahlt_am", bis)
       .order("id")
       .range(ab, ab + 999);
     if (error) throw new Error(error.message);
