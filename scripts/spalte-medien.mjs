@@ -7,10 +7,12 @@
  *   node scripts/spalte-medien.mjs liste
  *   node scripts/spalte-medien.mjs hoch <datei> [<datei> …]
  *   node scripts/spalte-medien.mjs hoch <datei> --dj 2     # Foto oder Clip für DJ 2
+ *   node scripts/spalte-medien.mjs probe <datei…>          # nur lokal, nach public/spalte-test
  *   node scripts/spalte-medien.mjs weg <name>              # samt Standbild
  *
  * Fotos werden auf höchstens 1600 px verkleinert, Clips auf 720 px Breite,
- * höchstens 15 Sekunden, **ohne Ton**, mit Standbild (`name-poster.jpg`).
+ * höchstens 15 Sekunden, **ohne Ton**, mit Standbild (`name-poster.jpg`,
+ * aus `<clip>.jpg` daneben, sonst aus dem Clip).
  * Metadaten (Ort, Kamera, Uhrzeit) fliegen raus. Braucht ffmpeg im Pfad,
  * unter `C:\xampp\ffmpeg\bin` oder in `FFMPEG`.
  *
@@ -19,7 +21,7 @@
  */
 import { createClient } from "@supabase/supabase-js";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
@@ -71,7 +73,15 @@ function sauberName(datei) {
   );
 }
 
+/** Mit `probe` geht nichts in den Speicher, sondern in den lokalen Testordner */
+let nurProbe = false;
+
 async function lade(datei, ziel, typ) {
+  if (nurProbe) {
+    mkdirSync("public/spalte-test", { recursive: true });
+    copyFileSync(datei, `public/spalte-test/${ziel}`);
+    return console.log("  probe:", ziel, `(${Math.round(readFileSync(datei).length / 1024)} KB)`);
+  }
   const { error } = await dienst.storage
     .from(SPEICHER)
     .upload(`${ORDNER}/${ziel}`, readFileSync(datei), { contentType: typ, upsert: true, cacheControl: "3600" });
@@ -103,8 +113,11 @@ async function hoch(dateien, dj) {
         const mp4 = path.join(arbeit, `${name}.mp4`);
         const bild = path.join(arbeit, `${name}-poster.jpg`);
         execFileSync(ff, ["-v", "error", "-y", "-i", datei, "-t", "15", "-an", "-map_metadata", "-1",
-          "-vf", "scale='min(720,iw)':-2,fps=30", ...h264(ff), "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4]);
-        execFileSync(ff, ["-v", "error", "-y", "-ss", "0.5", "-i", mp4, "-frames:v", "1", "-q:v", "4", bild]);
+          "-vf", "scale='min(720,iw)':-2", "-fpsmax", "30", ...h264(ff), "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4]);
+        // Liegt neben dem Clip ein gleichnamiges .jpg, ist das sein Standbild
+        const eigenes = datei.replace(VIDEO, ".jpg");
+        execFileSync(ff, ["-v", "error", "-y", ...(existsSync(eigenes) ? ["-i", eigenes] : ["-ss", "0.5", "-i", mp4]),
+          "-map_metadata", "-1", "-vf", "scale='min(720,iw)':-2", "-frames:v", "1", "-q:v", "4", bild]);
         await lade(mp4, `${name}.mp4`, "video/mp4");
         await lade(bild, `${name}-poster.jpg`, "image/jpeg");
       } else if (BILD.test(datei)) {
@@ -119,7 +132,7 @@ async function hoch(dateien, dj) {
   } finally {
     rmSync(arbeit, { recursive: true, force: true });
   }
-  console.log("Fertig. Auf der Startseite spätestens in fünf Minuten zu sehen.");
+  if (!nurProbe) console.log("Fertig. Auf der Startseite spätestens in fünf Minuten zu sehen.");
 }
 
 async function weg(name) {
@@ -143,8 +156,11 @@ if (djStelle >= 0 && !(dj >= 1 && dj <= 20)) throw new Error("--dj braucht eine 
 try {
   if (befehl === "liste") await liste();
   else if (befehl === "hoch") await hoch(rest, dj);
-  else if (befehl === "weg") await weg(rest[0]);
-  else console.log("node scripts/spalte-medien.mjs liste | hoch <datei…> [--dj n] | weg <name>");
+  else if (befehl === "probe") {
+    nurProbe = true;
+    await hoch(rest, dj);
+  } else if (befehl === "weg") await weg(rest[0]);
+  else console.log("node scripts/spalte-medien.mjs liste | hoch <datei…> [--dj n] | probe <datei…> | weg <name>");
 } catch (fehler) {
   console.error("Fehler:", fehler.message);
   process.exit(1);
