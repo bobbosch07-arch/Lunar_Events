@@ -210,6 +210,10 @@ unbenutzt im Code. Nichts davon ungefragt zurückholen.
   Eventseiten. Sie halten nie einen Link auf; der Würfel wartet auf
   `lamellenOffen()`, sonst blockiert sein Anlaufen das Öffnen.
 - **Fotowelle** (`FlyerMedien`): reines CSS mit `animation-timeline: view()`.
+- **Clips werden beim Antippen farbig** (25.12.2026), mit der Maus beim
+  Darüberfahren: `name.mp4` ist schwarz-weiß, `name-farbe.mp4` die bildgleiche
+  farbige Fassung. Immer nur einer, die farbige Datei lädt erst dann. Der
+  Speicher nimmt MP4 seit Migration 0055.
 - **Kaufblatt** (`Eisbuehne`): Der Ticket-Knopf (`TicketKnopf`,
   `data-kaufen`) öffnet es nur im freien Verkauf und bleibt darunter ein
   echter Link auf `/events/<slug>#tickets`. Den Weg zur Kasse baut

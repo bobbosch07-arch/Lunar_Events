@@ -21,8 +21,35 @@
   filter: grayscale(1) contrast(1.08);
 }
 /* Bis zum ersten Bild steht das Standbild da */
-.raster video:not([data-laeuft]) {
+.raster li:not([data-laeuft]) video[data-grau] {
   opacity: 0;
+}
+/* Die farbige Fassung liegt darüber und blendet ein, sobald sie läuft */
+.raster video[data-farbe] {
+  opacity: 0;
+  filter: none;
+  transition: opacity 0.3s;
+}
+.raster li[data-bunt] video[data-farbe] {
+  opacity: 1;
+}
+.raster button {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Innen, weil die schrägen Ecken außen alles abschneiden */
+.raster button:focus-visible {
+  outline: 4px solid var(--papier);
+  outline-offset: -10px;
+}
+.hinweis {
+  margin-top: 14px;
+  font-size: var(--fs-body-s);
 }
 @media (min-width: 960px) and (min-height: 500px) {
   .raster {

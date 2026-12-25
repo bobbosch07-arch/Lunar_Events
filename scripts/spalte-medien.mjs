@@ -13,6 +13,8 @@
  * Fotos werden auf höchstens 1600 px verkleinert, Clips auf 720 px Breite,
  * höchstens 15 Sekunden, **ohne Ton**, mit Standbild (`name-poster.jpg`,
  * aus `<clip>.jpg` daneben, sonst aus dem Clip).
+ * Eine farbige Fassung heißt wie der Clip mit `-farbe` und erscheint beim
+ * Antippen (`party.mp4` und `party-farbe.mp4`).
  * Metadaten (Ort, Kamera, Uhrzeit) fliegen raus. Braucht ffmpeg im Pfad,
  * unter `C:\xampp\ffmpeg\bin` oder in `FFMPEG`.
  *

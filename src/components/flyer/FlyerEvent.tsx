@@ -264,7 +264,14 @@ export async function FlyerEvent({
             />
           </div>
         ) : null}
-        {medien.allgemein.length > 0 ? <FlyerMedien medien={medien.allgemein} label={t("medien")} /> : null}
+        {medien.allgemein.length > 0 ? (
+          <FlyerMedien
+            medien={medien.allgemein}
+            label={t("medien")}
+            farbeLabel={t("medienFarbe")}
+            farbeHinweis={t("medienHinweis")}
+          />
+        ) : null}
       </section>
 
       {mehr}
